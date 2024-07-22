@@ -1,0 +1,740 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03F772B62C4EE9DE0068151A /* AntiSmokeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */; };
+		03F772B82C4EE9DE0068151A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772B72C4EE9DE0068151A /* ContentView.swift */; };
+		03F772BA2C4EE9E00068151A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 03F772B92C4EE9E00068151A /* Assets.xcassets */; };
+		03F772BD2C4EE9E00068151A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 03F772BC2C4EE9E00068151A /* Preview Assets.xcassets */; };
+		03F772BF2C4EE9E00068151A /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772BE2C4EE9E00068151A /* Persistence.swift */; };
+		03F772C22C4EE9E00068151A /* AntiSmoke.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 03F772C02C4EE9E00068151A /* AntiSmoke.xcdatamodeld */; };
+		03F772CC2C4EE9E00068151A /* AntiSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772CB2C4EE9E00068151A /* AntiSmokeTests.swift */; };
+		03F772D62C4EE9E00068151A /* AntiSmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772D52C4EE9E00068151A /* AntiSmokeUITests.swift */; };
+		03F772D82C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772D72C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift */; };
+		03F772E72C4EEB540068151A /* Level.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E62C4EEB540068151A /* Level.swift */; };
+		03F772E92C4EEC9A0068151A /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E82C4EEC9A0068151A /* GameState.swift */; };
+		03F772EB2C4EF3E20068151A /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772EA2C4EF3E20068151A /* ColorExtensions.swift */; };
+		03F772ED2C4EF4110068151A /* CustomRetroButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772EC2C4EF4110068151A /* CustomRetroButtonStyle.swift */; };
+		03F772EF2C5101040068151A /* PlayfairDisplay-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03F772EE2C5101040068151A /* PlayfairDisplay-Regular.ttf */; };
+		03F772F22C5117E00068151A /* RetroOutlinedButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772F12C5117E00068151A /* RetroOutlinedButtonStyle.swift */; };
+		03F772F42C512E610068151A /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772F32C512E610068151A /* TimerView.swift */; };
+		03F772F62C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772F52C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift */; };
+		03F7731A2C551EC40068151A /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03F773192C551EC40068151A /* AppIntents.framework */; };
+		03F7734C2C552A770068151A /* UserDefaultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7734B2C552A770068151A /* UserDefaultsManager.swift */; };
+		03F773502C5530B40068151A /* StartseiteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7734F2C5530B40068151A /* StartseiteView.swift */; };
+		03F773532C5531570068151A /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773522C5531570068151A /* HistoryView.swift */; };
+		03F773562C5534A40068151A /* LevelAnzeige.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773552C5534A40068151A /* LevelAnzeige.swift */; };
+		03F773582C5534E20068151A /* PunkteAnzeige.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773572C5534E20068151A /* PunkteAnzeige.swift */; };
+		03F7735A2C5535090068151A /* HighscoreAnzeige.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773592C5535090068151A /* HighscoreAnzeige.swift */; };
+		03F7735C2C5535640068151A /* PunkteGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7735B2C5535640068151A /* PunkteGrid.swift */; };
+		03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7735D2C5535810068151A /* ButtonBereich.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		03F772C82C4EE9E00068151A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 03F772AA2C4EE9DE0068151A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 03F772B12C4EE9DE0068151A;
+			remoteInfo = AntiSmoke;
+		};
+		03F772D22C4EE9E00068151A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 03F772AA2C4EE9DE0068151A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 03F772B12C4EE9DE0068151A;
+			remoteInfo = AntiSmoke;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		03F7730F2C5151800068151A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03F772B22C4EE9DE0068151A /* AntiSmoke.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AntiSmoke.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeApp.swift; sourceTree = "<group>"; };
+		03F772B72C4EE9DE0068151A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		03F772B92C4EE9E00068151A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		03F772BC2C4EE9E00068151A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		03F772BE2C4EE9E00068151A /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		03F772C12C4EE9E00068151A /* AntiSmoke.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = AntiSmoke.xcdatamodel; sourceTree = "<group>"; };
+		03F772C72C4EE9E00068151A /* AntiSmokeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AntiSmokeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		03F772CB2C4EE9E00068151A /* AntiSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeTests.swift; sourceTree = "<group>"; };
+		03F772D12C4EE9E00068151A /* AntiSmokeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AntiSmokeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		03F772D52C4EE9E00068151A /* AntiSmokeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeUITests.swift; sourceTree = "<group>"; };
+		03F772D72C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		03F772E62C4EEB540068151A /* Level.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level.swift; sourceTree = "<group>"; };
+		03F772E82C4EEC9A0068151A /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		03F772EA2C4EF3E20068151A /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
+		03F772EC2C4EF4110068151A /* CustomRetroButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomRetroButtonStyle.swift; sourceTree = "<group>"; };
+		03F772EE2C5101040068151A /* PlayfairDisplay-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PlayfairDisplay-Regular.ttf"; sourceTree = "<group>"; };
+		03F772F02C5102110068151A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		03F772F12C5117E00068151A /* RetroOutlinedButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetroOutlinedButtonStyle.swift; sourceTree = "<group>"; };
+		03F772F32C512E610068151A /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		03F772F52C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetroBeigeOutlinedButtonStyle.swift; sourceTree = "<group>"; };
+		03F772FD2C51517D0068151A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		03F772FF2C51517D0068151A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		03F773192C551EC40068151A /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		03F773242C5521190068151A /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
+		03F7732F2C5521190068151A /* IntentsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IntentsUI.framework; path = System/Library/Frameworks/IntentsUI.framework; sourceTree = SDKROOT; };
+		03F773492C5529340068151A /* AntiSmoke.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AntiSmoke.entitlements; sourceTree = "<group>"; };
+		03F7734A2C5529820068151A /* AntiSmokeWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AntiSmokeWidgetExtension.entitlements; sourceTree = "<group>"; };
+		03F7734B2C552A770068151A /* UserDefaultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsManager.swift; sourceTree = "<group>"; };
+		03F7734F2C5530B40068151A /* StartseiteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartseiteView.swift; sourceTree = "<group>"; };
+		03F773522C5531570068151A /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		03F773552C5534A40068151A /* LevelAnzeige.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelAnzeige.swift; sourceTree = "<group>"; };
+		03F773572C5534E20068151A /* PunkteAnzeige.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PunkteAnzeige.swift; sourceTree = "<group>"; };
+		03F773592C5535090068151A /* HighscoreAnzeige.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighscoreAnzeige.swift; sourceTree = "<group>"; };
+		03F7735B2C5535640068151A /* PunkteGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PunkteGrid.swift; sourceTree = "<group>"; };
+		03F7735D2C5535810068151A /* ButtonBereich.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonBereich.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		03F772AF2C4EE9DE0068151A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03F7731A2C551EC40068151A /* AppIntents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03F772C42C4EE9E00068151A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03F772CE2C4EE9E00068151A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03F772A92C4EE9DE0068151A = {
+			isa = PBXGroup;
+			children = (
+				03F7734A2C5529820068151A /* AntiSmokeWidgetExtension.entitlements */,
+				03F772B42C4EE9DE0068151A /* AntiSmoke */,
+				03F772CA2C4EE9E00068151A /* AntiSmokeTests */,
+				03F772D42C4EE9E00068151A /* AntiSmokeUITests */,
+				03F772FC2C51517D0068151A /* Frameworks */,
+				03F772B32C4EE9DE0068151A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		03F772B32C4EE9DE0068151A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				03F772B22C4EE9DE0068151A /* AntiSmoke.app */,
+				03F772C72C4EE9E00068151A /* AntiSmokeTests.xctest */,
+				03F772D12C4EE9E00068151A /* AntiSmokeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		03F772B42C4EE9DE0068151A /* AntiSmoke */ = {
+			isa = PBXGroup;
+			children = (
+				03F773542C55348F0068151A /* Components */,
+				03F773512C5530CF0068151A /* Views */,
+				03F773492C5529340068151A /* AntiSmoke.entitlements */,
+				03F772F02C5102110068151A /* Info.plist */,
+				03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */,
+				03F772EA2C4EF3E20068151A /* ColorExtensions.swift */,
+				03F772EE2C5101040068151A /* PlayfairDisplay-Regular.ttf */,
+				03F772E82C4EEC9A0068151A /* GameState.swift */,
+				03F772EC2C4EF4110068151A /* CustomRetroButtonStyle.swift */,
+				03F772F52C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift */,
+				03F772F12C5117E00068151A /* RetroOutlinedButtonStyle.swift */,
+				03F772E62C4EEB540068151A /* Level.swift */,
+				03F772B92C4EE9E00068151A /* Assets.xcassets */,
+				03F772BE2C4EE9E00068151A /* Persistence.swift */,
+				03F772C02C4EE9E00068151A /* AntiSmoke.xcdatamodeld */,
+				03F772BB2C4EE9E00068151A /* Preview Content */,
+				03F7734B2C552A770068151A /* UserDefaultsManager.swift */,
+			);
+			path = AntiSmoke;
+			sourceTree = "<group>";
+		};
+		03F772BB2C4EE9E00068151A /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				03F772BC2C4EE9E00068151A /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		03F772CA2C4EE9E00068151A /* AntiSmokeTests */ = {
+			isa = PBXGroup;
+			children = (
+				03F772CB2C4EE9E00068151A /* AntiSmokeTests.swift */,
+			);
+			path = AntiSmokeTests;
+			sourceTree = "<group>";
+		};
+		03F772D42C4EE9E00068151A /* AntiSmokeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				03F772D52C4EE9E00068151A /* AntiSmokeUITests.swift */,
+				03F772D72C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift */,
+			);
+			path = AntiSmokeUITests;
+			sourceTree = "<group>";
+		};
+		03F772FC2C51517D0068151A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				03F773192C551EC40068151A /* AppIntents.framework */,
+				03F772FD2C51517D0068151A /* WidgetKit.framework */,
+				03F772FF2C51517D0068151A /* SwiftUI.framework */,
+				03F773242C5521190068151A /* Intents.framework */,
+				03F7732F2C5521190068151A /* IntentsUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		03F773512C5530CF0068151A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				03F772B72C4EE9DE0068151A /* ContentView.swift */,
+				03F7734F2C5530B40068151A /* StartseiteView.swift */,
+				03F772F32C512E610068151A /* TimerView.swift */,
+				03F773522C5531570068151A /* HistoryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		03F773542C55348F0068151A /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				03F773552C5534A40068151A /* LevelAnzeige.swift */,
+				03F773572C5534E20068151A /* PunkteAnzeige.swift */,
+				03F773592C5535090068151A /* HighscoreAnzeige.swift */,
+				03F7735B2C5535640068151A /* PunkteGrid.swift */,
+				03F7735D2C5535810068151A /* ButtonBereich.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		03F772B12C4EE9DE0068151A /* AntiSmoke */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03F772DB2C4EE9E00068151A /* Build configuration list for PBXNativeTarget "AntiSmoke" */;
+			buildPhases = (
+				03F772AE2C4EE9DE0068151A /* Sources */,
+				03F772AF2C4EE9DE0068151A /* Frameworks */,
+				03F772B02C4EE9DE0068151A /* Resources */,
+				03F7730F2C5151800068151A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AntiSmoke;
+			productName = AntiSmoke;
+			productReference = 03F772B22C4EE9DE0068151A /* AntiSmoke.app */;
+			productType = "com.apple.product-type.application";
+		};
+		03F772C62C4EE9E00068151A /* AntiSmokeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03F772DE2C4EE9E00068151A /* Build configuration list for PBXNativeTarget "AntiSmokeTests" */;
+			buildPhases = (
+				03F772C32C4EE9E00068151A /* Sources */,
+				03F772C42C4EE9E00068151A /* Frameworks */,
+				03F772C52C4EE9E00068151A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				03F772C92C4EE9E00068151A /* PBXTargetDependency */,
+			);
+			name = AntiSmokeTests;
+			productName = AntiSmokeTests;
+			productReference = 03F772C72C4EE9E00068151A /* AntiSmokeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		03F772D02C4EE9E00068151A /* AntiSmokeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03F772E12C4EE9E00068151A /* Build configuration list for PBXNativeTarget "AntiSmokeUITests" */;
+			buildPhases = (
+				03F772CD2C4EE9E00068151A /* Sources */,
+				03F772CE2C4EE9E00068151A /* Frameworks */,
+				03F772CF2C4EE9E00068151A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				03F772D32C4EE9E00068151A /* PBXTargetDependency */,
+			);
+			name = AntiSmokeUITests;
+			productName = AntiSmokeUITests;
+			productReference = 03F772D12C4EE9E00068151A /* AntiSmokeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		03F772AA2C4EE9DE0068151A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					03F772B12C4EE9DE0068151A = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					03F772C62C4EE9E00068151A = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 03F772B12C4EE9DE0068151A;
+					};
+					03F772D02C4EE9E00068151A = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 03F772B12C4EE9DE0068151A;
+					};
+				};
+			};
+			buildConfigurationList = 03F772AD2C4EE9DE0068151A /* Build configuration list for PBXProject "AntiSmoke" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 03F772A92C4EE9DE0068151A;
+			productRefGroup = 03F772B32C4EE9DE0068151A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				03F772B12C4EE9DE0068151A /* AntiSmoke */,
+				03F772C62C4EE9E00068151A /* AntiSmokeTests */,
+				03F772D02C4EE9E00068151A /* AntiSmokeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		03F772B02C4EE9DE0068151A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03F772BD2C4EE9E00068151A /* Preview Assets.xcassets in Resources */,
+				03F772BA2C4EE9E00068151A /* Assets.xcassets in Resources */,
+				03F772EF2C5101040068151A /* PlayfairDisplay-Regular.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03F772C52C4EE9E00068151A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03F772CF2C4EE9E00068151A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		03F772AE2C4EE9DE0068151A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03F772F42C512E610068151A /* TimerView.swift in Sources */,
+				03F772E72C4EEB540068151A /* Level.swift in Sources */,
+				03F772BF2C4EE9E00068151A /* Persistence.swift in Sources */,
+				03F772F62C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift in Sources */,
+				03F772ED2C4EF4110068151A /* CustomRetroButtonStyle.swift in Sources */,
+				03F7734C2C552A770068151A /* UserDefaultsManager.swift in Sources */,
+				03F772C22C4EE9E00068151A /* AntiSmoke.xcdatamodeld in Sources */,
+				03F773532C5531570068151A /* HistoryView.swift in Sources */,
+				03F773582C5534E20068151A /* PunkteAnzeige.swift in Sources */,
+				03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */,
+				03F772E92C4EEC9A0068151A /* GameState.swift in Sources */,
+				03F773502C5530B40068151A /* StartseiteView.swift in Sources */,
+				03F772F22C5117E00068151A /* RetroOutlinedButtonStyle.swift in Sources */,
+				03F772B82C4EE9DE0068151A /* ContentView.swift in Sources */,
+				03F773562C5534A40068151A /* LevelAnzeige.swift in Sources */,
+				03F772B62C4EE9DE0068151A /* AntiSmokeApp.swift in Sources */,
+				03F772EB2C4EF3E20068151A /* ColorExtensions.swift in Sources */,
+				03F7735C2C5535640068151A /* PunkteGrid.swift in Sources */,
+				03F7735A2C5535090068151A /* HighscoreAnzeige.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03F772C32C4EE9E00068151A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03F772CC2C4EE9E00068151A /* AntiSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03F772CD2C4EE9E00068151A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03F772D82C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift in Sources */,
+				03F772D62C4EE9E00068151A /* AntiSmokeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		03F772C92C4EE9E00068151A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 03F772B12C4EE9DE0068151A /* AntiSmoke */;
+			targetProxy = 03F772C82C4EE9E00068151A /* PBXContainerItemProxy */;
+		};
+		03F772D32C4EE9E00068151A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 03F772B12C4EE9DE0068151A /* AntiSmoke */;
+			targetProxy = 03F772D22C4EE9E00068151A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03F772D92C4EE9E00068151A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		03F772DA2C4EE9E00068151A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		03F772DC2C4EE9E00068151A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AntiSmoke/AntiSmoke.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"AntiSmoke/Preview Content\"";
+				DEVELOPMENT_TEAM = 67PM36PA38;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AntiSmoke/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmoke;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		03F772DD2C4EE9E00068151A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AntiSmoke/AntiSmoke.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"AntiSmoke/Preview Content\"";
+				DEVELOPMENT_TEAM = 67PM36PA38;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AntiSmoke/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmoke;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		03F772DF2C4EE9E00068151A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 67PM36PA38;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmokeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AntiSmoke.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AntiSmoke";
+			};
+			name = Debug;
+		};
+		03F772E02C4EE9E00068151A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 67PM36PA38;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmokeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AntiSmoke.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AntiSmoke";
+			};
+			name = Release;
+		};
+		03F772E22C4EE9E00068151A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 67PM36PA38;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmokeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AntiSmoke;
+			};
+			name = Debug;
+		};
+		03F772E32C4EE9E00068151A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 67PM36PA38;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmokeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AntiSmoke;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		03F772AD2C4EE9DE0068151A /* Build configuration list for PBXProject "AntiSmoke" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03F772D92C4EE9E00068151A /* Debug */,
+				03F772DA2C4EE9E00068151A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03F772DB2C4EE9E00068151A /* Build configuration list for PBXNativeTarget "AntiSmoke" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03F772DC2C4EE9E00068151A /* Debug */,
+				03F772DD2C4EE9E00068151A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03F772DE2C4EE9E00068151A /* Build configuration list for PBXNativeTarget "AntiSmokeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03F772DF2C4EE9E00068151A /* Debug */,
+				03F772E02C4EE9E00068151A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03F772E12C4EE9E00068151A /* Build configuration list for PBXNativeTarget "AntiSmokeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03F772E22C4EE9E00068151A /* Debug */,
+				03F772E32C4EE9E00068151A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		03F772C02C4EE9E00068151A /* AntiSmoke.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				03F772C12C4EE9E00068151A /* AntiSmoke.xcdatamodel */,
+			);
+			currentVersion = 03F772C12C4EE9E00068151A /* AntiSmoke.xcdatamodel */;
+			path = AntiSmoke.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 03F772AA2C4EE9DE0068151A /* Project object */;
+}
