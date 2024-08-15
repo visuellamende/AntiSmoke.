@@ -72,87 +72,6 @@ struct StartseiteView: View {
                 }
     }
     
-    func incrementPoints() {
-        gameState.points += 1
-        if gameState.points >= gameState.targetPoints {
-            levelUp()
-        }
-        if gameState.points > highscore {
-            highscore = gameState.points
-            saveHighscore(newScore: highscore)
-        }
-        showTimer = true
-
-        if currentHistoryEntryUUIDString == nil {
-            saveHistoryEntry(startTime: Date())
-        } else {
-            // Wenn bereits ein Eintrag existiert, aktualisieren wir den Punktestand
-            if let uuidString = currentHistoryEntryUUIDString, let uuid = UUID(uuidString: uuidString) { // Platzhalter durch Code ersetzt
-                updateHistoryEntry(uuid: uuid)
-            } else {
-                print("Fehler beim Extrahieren der UUID")
-            }
-        }
-    }
-    
-    func updateHistoryEntry(uuid: UUID) {
-            let fetchRequest = NSFetchRequest<HistoryEntry>(entityName: "HistoryEntry")
-            fetchRequest.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-
-            do {
-                let results = try viewContext.fetch(fetchRequest)
-                if let entry = results.first {
-                    entry.endTime = Date()
-                    entry.score = Int32(gameState.points)
-                    try viewContext.save()
-                }
-            } catch {
-                // Fehlerbehandlung
-            }
-        }
-
-
-    
-    private func saveHistoryEntry(startTime: Date) {
-        let newEntry = HistoryEntry(context: viewContext)
-        newEntry.timestamp = startTime
-        newEntry.score = Int32(gameState.points) // Punktestand direkt setzen
-
-
-        do {
-            try viewContext.save()
-
-            // UUID aus NSManagedObjectID extrahieren (nach dem Speichern)
-            if let uuidString = newEntry.objectID.uriRepresentation().absoluteString.components(separatedBy: "/").last {
-                currentHistoryEntryUUIDString = uuidString
-            } else {
-                print("Fehler beim Extrahieren der UUID")
-            }
-        } catch {
-            print("Fehler beim Speichern des HistoryEntry: \(error)")
-        }
-    }
-    
-    
-    
-    // Öffentlich machen der resetPoints()-Funktion
-    public func resetPoints() {
-        gameState.points = 0
-        gameState.currentLevel = 1
-
-        // Aktuellen Verlaufseintrag aktualisieren und beenden
-        if let uuidString = currentHistoryEntryUUIDString,
-           let uuid = UUID(uuidString: uuidString) {
-            updateHistoryEntry(uuid: uuid) // uuid übergeben
-            currentHistoryEntryUUIDString = nil
-        }
-        do {
-            try viewContext.save() // Kontext speichern
-        } catch {
-            // Fehlerbehandlung
-        }
-    }
-    
     // Korrigierte levelUp()-Funktion
     func levelUp() {
         gameState.currentLevel += 1
@@ -205,4 +124,71 @@ struct StartseiteView: View {
             }
         }
     }
+    
+    func incrementPoints() {
+            gameState.points += 1
+            if gameState.points >= gameState.targetPoints {
+                levelUp()
+            }
+            if gameState.points > highscore {
+                highscore = gameState.points
+                saveHighscore(newScore: highscore)
+            }
+            showTimer = true // TimerView anzeigen
+
+            if currentHistoryEntryUUIDString == nil { // prüfen ob currentHistoryEntryUUIDString nil ist
+                saveHistoryEntry(startTime: Date())
+            }
+        }
+    
+    // Öffentlich machen der resetPoints()-Funktion
+        public func resetPoints() {
+            if let uuidString = currentHistoryEntryUUIDString,
+               let uuid = UUID(uuidString: uuidString) {
+                updateHistoryEntry(uuid: uuid)
+                currentHistoryEntryUUIDString = nil
+            }
+
+            gameState.points = 0
+            gameState.currentLevel = 1
+        }
+    
+    private func saveHistoryEntry(startTime: Date) {
+            let newEntry = HistoryEntry(context: viewContext)
+            newEntry.timestamp = startTime
+            newEntry.score = Int32(gameState.points) // Punktestand direkt setzen
+
+            do {
+                try viewContext.save()
+                // UUID aus NSManagedObjectID extrahieren (nach dem Speichern)
+                if let uuidString = newEntry.objectID.uriRepresentation().absoluteString.components(separatedBy: "/").last {
+                    currentHistoryEntryUUIDString = uuidString
+                } else {
+                    print("Fehler beim Extrahieren der UUID")
+                }
+            } catch {
+                print("Fehler beim Speichern des HistoryEntry: \(error)")
+            }
+        }
+    
+    func updateHistoryEntry(uuid: UUID) {
+            let fetchRequest = NSFetchRequest<HistoryEntry>(entityName: "HistoryEntry")
+            fetchRequest.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+
+            do {
+                let results = try viewContext.fetch(fetchRequest)
+                if let entry = results.first {
+                    entry.endTime = Date()
+                    entry.score = Int32(gameState.points)
+                    try viewContext.save()
+                }
+            } catch {
+                // Fehlerbehandlung
+            }
+        }
+
+    
+    
+    
+ 
     }
