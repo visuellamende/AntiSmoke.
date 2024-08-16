@@ -33,6 +33,7 @@
 		03F7735A2C5535090068151A /* HighscoreAnzeige.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773592C5535090068151A /* HighscoreAnzeige.swift */; };
 		03F7735C2C5535640068151A /* PunkteGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7735B2C5535640068151A /* PunkteGrid.swift */; };
 		03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7735D2C5535810068151A /* ButtonBereich.swift */; };
+		03F773702C6F5F930068151A /* HistoryEntryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7736F2C6F5F930068151A /* HistoryEntryManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -102,6 +103,7 @@
 		03F773592C5535090068151A /* HighscoreAnzeige.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighscoreAnzeige.swift; sourceTree = "<group>"; };
 		03F7735B2C5535640068151A /* PunkteGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PunkteGrid.swift; sourceTree = "<group>"; };
 		03F7735D2C5535810068151A /* ButtonBereich.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonBereich.swift; sourceTree = "<group>"; };
+		03F7736F2C6F5F930068151A /* HistoryEntryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntryManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -155,18 +157,13 @@
 		03F772B42C4EE9DE0068151A /* AntiSmoke */ = {
 			isa = PBXGroup;
 			children = (
+				03F773712C6F5FA90068151A /* Style */,
+				03F7736E2C6F5F680068151A /* Logic */,
 				03F773542C55348F0068151A /* Components */,
 				03F773512C5530CF0068151A /* Views */,
 				03F773492C5529340068151A /* AntiSmoke.entitlements */,
 				03F772F02C5102110068151A /* Info.plist */,
 				03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */,
-				03F772EA2C4EF3E20068151A /* ColorExtensions.swift */,
-				03F772EE2C5101040068151A /* PlayfairDisplay-Regular.ttf */,
-				03F772E82C4EEC9A0068151A /* GameState.swift */,
-				03F772EC2C4EF4110068151A /* CustomRetroButtonStyle.swift */,
-				03F772F52C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift */,
-				03F772F12C5117E00068151A /* RetroOutlinedButtonStyle.swift */,
-				03F772E62C4EEB540068151A /* Level.swift */,
 				03F772B92C4EE9E00068151A /* Assets.xcassets */,
 				03F772BE2C4EE9E00068151A /* Persistence.swift */,
 				03F772C02C4EE9E00068151A /* AntiSmoke.xcdatamodeld */,
@@ -234,6 +231,28 @@
 				03F7735D2C5535810068151A /* ButtonBereich.swift */,
 			);
 			path = Components;
+			sourceTree = "<group>";
+		};
+		03F7736E2C6F5F680068151A /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				03F7736F2C6F5F930068151A /* HistoryEntryManager.swift */,
+				03F772E62C4EEB540068151A /* Level.swift */,
+				03F772E82C4EEC9A0068151A /* GameState.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		03F773712C6F5FA90068151A /* Style */ = {
+			isa = PBXGroup;
+			children = (
+				03F772EA2C4EF3E20068151A /* ColorExtensions.swift */,
+				03F772EC2C4EF4110068151A /* CustomRetroButtonStyle.swift */,
+				03F772F52C51396F0068151A /* RetroBeigeOutlinedButtonStyle.swift */,
+				03F772F12C5117E00068151A /* RetroOutlinedButtonStyle.swift */,
+				03F772EE2C5101040068151A /* PlayfairDisplay-Regular.ttf */,
+			);
+			path = Style;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -375,6 +394,7 @@
 				03F772ED2C4EF4110068151A /* CustomRetroButtonStyle.swift in Sources */,
 				03F7734C2C552A770068151A /* UserDefaultsManager.swift in Sources */,
 				03F772C22C4EE9E00068151A /* AntiSmoke.xcdatamodeld in Sources */,
+				03F773702C6F5F930068151A /* HistoryEntryManager.swift in Sources */,
 				03F773532C5531570068151A /* HistoryView.swift in Sources */,
 				03F773582C5534E20068151A /* PunkteAnzeige.swift in Sources */,
 				03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */,

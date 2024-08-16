@@ -6,12 +6,13 @@
 //
 
 import SwiftUI
-import CoreData 
+import CoreData
 
 class GameState: ObservableObject {
     @Published var points: Int = 0
     @Published var currentLevel: Int = 1
     @Published var highscore: Int = 0
+    @Published var currentHistoryEntry: HistoryEntry? // Aktuellen Verlaufseintrag speichern
 
     // Berechnet die Zielpunkte für das aktuelle Level
     var targetPoints: Int {
