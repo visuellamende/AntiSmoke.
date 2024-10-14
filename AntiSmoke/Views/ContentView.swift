@@ -11,28 +11,40 @@ import CoreData
 struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @StateObject private var
- gameState = GameState()
-    @State private var showTimer = false // State-Variable für TimerView
+    gameState = GameState()
+    @State private var showTimer = false
+    @State private var showHistory = false
     
-    var body: some View { // Body-Eigenschaft hinzugefügt
-        TabView {
-            StartseiteView(gameState: gameState, showTimer: $showTimer)
-                .tabItem {
-                    Label("Home", systemImage: "house.fill")
+    
+    var body: some View {
+        ZStack {
+            Color.bhWhite.ignoresSafeArea()
+            
+            VStack {
+                HStack {
+                    Spacer()
+                    Toggle(isOn: $showHistory) {
+                        // Leere Beschriftung, nur Icons
+                    }
+                    .toggleStyle(BauhausToggleStyle())
+                    .labelsHidden()
+                    Spacer()
                 }
-                .tag(0)
-                .background(Color.retroBeige) // Beige Hintergrund für StartseiteView
-            HistoryView()
-                .tabItem {
-                    Label("Verlauf", systemImage: "clock.arrow.circlepath")
+                .padding()
+                
+                // Bedingte Anzeige der Views
+                if showHistory {
+                    HistoryView()
+                        .environment(\.managedObjectContext, viewContext)
+                } else {
+                    StartseiteView(gameState: gameState, showTimer: $showTimer, viewContext: viewContext) // viewContext übergeben
+                        .frame(maxHeight: .infinity)
                 }
-                .tag(1)
-                .background(Color.retroBeige) // Beige Hintergrund für HistoryView
+            }
         }
-        .environment(\.managedObjectContext, viewContext)
         .sheet(isPresented: $showTimer) {
             TimerView()
         }
+        .environment(\.managedObjectContext, viewContext)
     }
-
-  }
+}

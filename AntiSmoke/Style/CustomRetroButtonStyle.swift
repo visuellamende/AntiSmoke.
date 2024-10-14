@@ -11,14 +11,14 @@ struct CustomRetroButtonStyle: ButtonStyle {
     let backgroundColor: Color
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        configuration.label // Nur das Label anzeigen, keine zusätzlichen Elemente
             .padding()
-            .frame(minWidth: 312, minHeight: 66) // Mindestbreite und -höhe hinzufügen
+            .frame(minWidth: 312, minHeight: 60)
             .background(
-                RoundedRectangle(cornerRadius: 18)
-                    .fill(configuration.isPressed ? backgroundColor.opacity(0.7) : backgroundColor)
+                RoundedRectangle(cornerRadius: 15)
+                    .fill(configuration.isPressed ? backgroundColor.opacity(0.7) : backgroundColor) // Farbänderung beim Drücken
             )
             .foregroundColor(.white)
-            .font(.custom("PlayfairDisplay-Regular", size: 18))
+            .font(.custom("Staatliches-Regular", size: 18))
     }
 }

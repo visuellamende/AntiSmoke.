@@ -10,14 +10,14 @@ import SwiftUI
 
 struct RetroBeigeOutlinedButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        configuration.label // Nur das Label anzeigen (ohne Icon)
             .padding()
-            .frame(minWidth: 300, minHeight: 56) // Mindestbreite und -höhe hinzufügen
-            .background(
-                RoundedRectangle(cornerRadius: 18)
-                    .stroke(configuration.isPressed ? Color.retroBeige.opacity(0.5) : Color.retroBeige, lineWidth: 2)
+            .frame(minWidth: 312, minHeight: 60)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(Color.bhWhite, lineWidth: 2)
             )
-            .foregroundColor(configuration.isPressed ? Color.retroBeige.opacity(0.5) : Color.retroBeige)
-            .font(.custom("PlayfairDisplay-Regular", size: 18))
+            .foregroundColor(configuration.isPressed ? Color.bhWhite.opacity(0.5) : Color.bhWhite)
+            .font(.custom("Staatliches-Regular", size: 18))
     }
 }

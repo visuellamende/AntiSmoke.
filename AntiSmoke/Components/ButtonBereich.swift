@@ -12,34 +12,35 @@ struct ButtonBereich: View {
     @ObservedObject var gameState: GameState
     @Binding var showTimer: Bool
     let onIncrementPoints: () -> Void
-    let onResetPoints: () -> Void
+    let onRauchenEingabe: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            Button {
+        VStack(spacing: 12) {
+            Button(action: {
                 onIncrementPoints()
                 showTimer = true
-            } label: {
-                Label("Keine Kippe für mich!", systemImage: "face.smiling.inverse")
-                    .font(.custom("PlayfairDisplay-Regular", size: 18))
+            }) {
+                Text("Ich werde nicht rauchen") // Entfernen des Icons
+                    .font(.custom("Staatliches-Regular", size: 18))
             }
-            .buttonStyle(CustomRetroButtonStyle(backgroundColor: .retroDarkGray))
-            .frame(maxWidth: .infinity, minHeight: 66)
-            .cornerRadius(25)
+            .buttonStyle(ButtonPrimary(backgroundColor: .bhBlack))
+            .frame(maxWidth: .infinity, minHeight: 60)
+            .cornerRadius(15)
 
-            Button {
-                onResetPoints()
-                showTimer = false
-            } label: {
-                Label("Ich habe geraucht", systemImage: "lungs.fill")
-                    .font(.custom("PlayfairDisplay-Regular", size: 18))
-            }
-            .buttonStyle(RetroOutlinedButtonStyle())
-            .tint(.retroRed)
-            .frame(maxWidth: .infinity, minHeight: 64)
-            .cornerRadius(25)
+            Button(action: {
+                           onRauchenEingabe() // Neue Funktion aufrufen
+                       }) {
+                           Text("Ich werde eine rauchen")
+                               .font(.custom("Staatliches-Regular", size: 18))
+                       }
+                       .buttonStyle(ButtonSecondary(strokeColor: .bhRed, labelColor: .bhRed)) 
+                       .tint(.bhRed)
+                       .frame(maxWidth: .infinity, minHeight: 60)
+                       .cornerRadius(15)
+                   }
+                    .padding()
         }
-        .padding()
+
     }
-}
+
 

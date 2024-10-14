@@ -13,6 +13,13 @@ class GameState: ObservableObject {
     @Published var currentLevel: Int = 1
     @Published var highscore: Int = 0
     @Published var currentHistoryEntry: HistoryEntry? // Aktuellen Verlaufseintrag speichern
+    
+    @FetchRequest(
+        entity: HistoryEntry.entity(),
+        sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
+        predicate: NSPredicate(format: "endTime == nil"), // Filter für Einträge ohne endTime
+        animation: .default)
+    private var historyEntries: FetchedResults<HistoryEntry>
 
     // Berechnet die Zielpunkte für das aktuelle Level
     var targetPoints: Int {
@@ -33,4 +40,11 @@ class GameState: ObservableObject {
     func savePointsToCoreData(context: NSManagedObjectContext) {
         // ... (Implementierung zum Speichern der Punkte in Core Data)
     }
+    
+    func serieBeendet(punkte: Int) {
+            self.points = 0
+            if punkte > highscore {
+                highscore = punkte
+            }
+        }
 }

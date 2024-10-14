@@ -13,11 +13,11 @@ struct PunkteAnzeige: View {
     var body: some View {
         VStack(alignment: .center) {
             Text("\(points)")
-                .font(.custom("PlayfairDisplay-Bold", size: 56))
-                .foregroundColor(.retroDarkGray)
+                .font(.custom("Staatliches-Regular", size: 72))
+                .foregroundColor(.bhBlack)
             Text("Punkte")
-                .font(.custom("PlayfairDisplay-Regular", size: 16))
-                .foregroundColor(.retroDarkGray.opacity(0.6))
+                .font(.custom("DidactGothic-Regular", size: 12))
+                .foregroundColor(.bhBlack.opacity(0.6))
         }
     }
 }

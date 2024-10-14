@@ -9,68 +9,83 @@ import SwiftUI
 import CoreData
 
 struct HistoryView: View {
-    @Environment(\.managedObjectContext) private var viewContext
     @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp,
- ascending: false)],
+        sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
 
     var body: some View {
-        ZStack {
-            Color.retroBeige.ignoresSafeArea()
+            ZStack {
+                Color.bhWhite.ignoresSafeArea()
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Verlauf")
-                        .font(.custom("PlayfairDisplay-Bold", size: 24))
-                        .foregroundColor(.retroDarkGray)
-                        .padding()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        Text("Verlauf")
+                            .font(.custom("Staatliches-Regular", size: 48))
+                            .foregroundColor(.bhBlack)
+                            .padding()
 
-                    ForEach(historyEntries) { entry in
-                        HistoryEntryView(entry: entry)
-                            .id(entry.id) // Eindeutige ID für ForEach-Elemente
+                        ForEach(historyEntries) { entry in
+                            HistoryEntryView(entry: entry)
+                                .id(entry.id)
+                        }
                     }
+                    .padding(.horizontal)
                 }
             }
         }
     }
-}
 
 struct HistoryEntryView: View {
     var entry: HistoryEntry
-    
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Divider() // Trennstrich
-                .background(Color.retroDarkGray) // Beige Farbe für den Trennstrich
-                .padding(.bottom, 5)
-            
-            HStack {
-                Text("\(entry.timestamp!, formatter: dateFormatter)") // Zeitraum (Startzeitpunkt)
-                    .font(.custom("PlayfairDisplay-Regular", size: 16))
-                    .foregroundColor(.retroDarkGray)
-                Spacer()
-                Text("\(entry.score)") // Punktzahl
-                    .font(.custom("PlayfairDisplay-Regular", size: 16))
-                    .foregroundColor(.retroDarkGray)
+        HStack(alignment: .top, spacing: 0) {
+            Divider()
+                .frame(width: 4)
+                .background(Color.bhYellow)
+                .padding(.trailing, 20)
+
+            VStack(alignment: .leading, spacing: 10) {
+                // Score: Prominent platziert, große Schrift
+                Text("\(entry.score)")
+                    .font(.custom("Staatliches-Regular", size: 48))
+                    .foregroundColor(.bhBlue)
+
+                // Notiz: Volle Breite, etwas kleinere Schrift, in einer Box
+                if let note = entry.note, !note.isEmpty {
+                    Text(note) // Entfernen der Anführungszeichen
+                        .font(.custom("DidactGothic-Regular", size: 18))
+                        .foregroundColor(.bhBlack)
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            RoundedRectangle(cornerRadius: 15)
+                                .fill(Color(white: 0.95))
+                        )
+                }
+
+                // Datum: Dezente Darstellung, ohne Labels, mit Bindestrich
+                HStack {
+                    Text(entry.timestamp!, formatter: euroDateFormatter)
+                    if let endTime = entry.endTime {
+                        Text(" - ") + Text(endTime, formatter: euroDateFormatter)
+                    }
+                }
+                .font(.custom("DidactGothic-Regular", size: 14))
+                .foregroundColor(.bhBlack.opacity(0.5))
             }
-            
-            // Hier kommt später der Text, den der Benutzer eingeben kann
-            Text("Platzhalter für Benutzereingabe")
-                .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(.retroDarkGray)
-                .padding(.bottom, 10)
         }
-        .padding(.horizontal) // Horizontaler Abstand für das gesamte Element
+        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 8)
+                .fill(Color.bhWhite)
+        )
     }
 }
-
-// DateFormatter für die Anzeige des Zeitraums
-private let dateFormatter: DateFormatter = {
-    let formatter = DateFormatter()
-    formatter.dateStyle = .medium
-    formatter.timeStyle = .short
-    return formatter
-    
-}()
+    // EuroDateFormatter (unverändert)
+    private let euroDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd.MM.yyyy HH:mm"
+        return formatter
+    }()
