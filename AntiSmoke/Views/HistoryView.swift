@@ -13,45 +13,45 @@ struct HistoryView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
-
+    
     var body: some View {
-            ZStack {
-                Color.bhWhite.ignoresSafeArea()
-
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        Text("Verlauf")
-                            .font(.custom("Staatliches-Regular", size: 48))
-                            .foregroundColor(.bhBlack)
-                            .padding()
-
-                        ForEach(historyEntries) { entry in
-                            HistoryEntryView(entry: entry)
-                                .id(entry.id)
-                        }
+        ZStack {
+            Color.bhWhite.ignoresSafeArea()
+            
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("Verlauf")
+                        .font(.custom("Staatliches-Regular", size: 48))
+                        .foregroundColor(.bhBlack)
+                        .padding()
+                    
+                    ForEach(historyEntries) { entry in
+                        HistoryEntryView(entry: entry)
+                            .id(entry.id)
                     }
-                    .padding(.horizontal)
                 }
+                .padding(.horizontal)
             }
         }
     }
+}
 
 struct HistoryEntryView: View {
     var entry: HistoryEntry
-
+    
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            Divider()
+            Rectangle()
+                .fill(Color.bhYellow)
                 .frame(width: 4)
-                .background(Color.bhYellow)
                 .padding(.trailing, 20)
-
+            
             VStack(alignment: .leading, spacing: 10) {
                 // Score: Prominent platziert, große Schrift
                 Text("\(entry.score)")
                     .font(.custom("Staatliches-Regular", size: 48))
                     .foregroundColor(.bhBlue)
-
+                
                 // Notiz: Volle Breite, etwas kleinere Schrift, in einer Box
                 if let note = entry.note, !note.isEmpty {
                     Text(note) // Entfernen der Anführungszeichen
@@ -64,7 +64,7 @@ struct HistoryEntryView: View {
                                 .fill(Color(white: 0.95))
                         )
                 }
-
+                
                 // Datum: Dezente Darstellung, ohne Labels, mit Bindestrich
                 HStack {
                     Text(entry.timestamp!, formatter: euroDateFormatter)
@@ -83,9 +83,9 @@ struct HistoryEntryView: View {
         )
     }
 }
-    // EuroDateFormatter (unverändert)
-    private let euroDateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "dd.MM.yyyy HH:mm"
-        return formatter
-    }()
+// EuroDateFormatter (unverändert)
+private let euroDateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "dd.MM.yyyy HH:mm"
+    return formatter
+}()

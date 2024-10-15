@@ -10,16 +10,14 @@ import CoreData
 
 struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
-    @StateObject private var
-    gameState = GameState()
+    @StateObject private var gameState = GameState()
     @State private var showTimer = false
-    @State private var showHistory = false
-    
-    
+    @State private var showHistory = false // Wird jetzt auch für die Swipe-Navigation verwendet
+
     var body: some View {
         ZStack {
             Color.bhWhite.ignoresSafeArea()
-            
+
             VStack {
                 HStack {
                     Spacer()
@@ -31,14 +29,26 @@ struct ContentView: View {
                     Spacer()
                 }
                 .padding()
-                
-                // Bedingte Anzeige der Views
-                if showHistory {
-                    HistoryView()
-                        .environment(\.managedObjectContext, viewContext)
-                } else {
-                    StartseiteView(gameState: gameState, showTimer: $showTimer, viewContext: viewContext) // viewContext übergeben
-                        .frame(maxHeight: .infinity)
+
+                GeometryReader { geometry in
+                    HStack(spacing: 0) {
+                        StartseiteView(gameState: gameState, showTimer: $showTimer, viewContext: viewContext)
+                            .frame(width: geometry.size.width)
+                        HistoryView()
+                            .environment(\.managedObjectContext, viewContext)
+                            .frame(width: geometry.size.width)
+                    }
+                    .offset(x: showHistory ? -geometry.size.width : 0) // Verschiebung basierend auf showHistory
+                    .gesture(
+                        DragGesture()
+                            .onEnded { value in
+                                if value.predictedEndTranslation.width < -geometry.size.width / 2 {
+                                    showHistory = true
+                                } else if value.predictedEndTranslation.width > geometry.size.width / 2 {
+                                    showHistory = false
+                                }
+                            }
+                    )
                 }
             }
         }

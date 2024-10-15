@@ -10,7 +10,7 @@ import CoreData
 
 struct ButtonBereich: View {
     @ObservedObject var gameState: GameState
-    @Binding var showTimer: Bool
+    @Binding var showMotivationsView: Bool //
     let onIncrementPoints: () -> Void
     let onRauchenEingabe: () -> Void
 
@@ -18,12 +18,12 @@ struct ButtonBereich: View {
         VStack(spacing: 12) {
             Button(action: {
                 onIncrementPoints()
-                showTimer = true
+                showMotivationsView = true
             }) {
                 Text("Ich werde nicht rauchen") // Entfernen des Icons
                     .font(.custom("Staatliches-Regular", size: 18))
             }
-            .buttonStyle(ButtonPrimary(backgroundColor: .bhBlack))
+            .buttonStyle(ButtonPrimary(backgroundColor: .bhBlue))
             .frame(maxWidth: .infinity, minHeight: 60)
             .cornerRadius(15)
 
@@ -33,7 +33,7 @@ struct ButtonBereich: View {
                            Text("Ich werde eine rauchen")
                                .font(.custom("Staatliches-Regular", size: 18))
                        }
-                       .buttonStyle(ButtonSecondary(strokeColor: .bhRed, labelColor: .bhRed)) 
+                       .buttonStyle(ButtonSecondary(strokeColor: .bhBlack, labelColor: .bhBlack))
                        .tint(.bhRed)
                        .frame(maxWidth: .infinity, minHeight: 60)
                        .cornerRadius(15)

@@ -10,18 +10,20 @@ import CoreData
 
 struct StartseiteView: View {
     @ObservedObject var gameState: GameState
+    @StateObject private var textModell: TextModell
     @StateObject private var historyEntryManager: HistoryEntryManager // historyEntryManager als StateObject deklarieren
     @State private var highscore: Int = 0
     @State private var showRauchenEingabe = false
-    @Binding var showTimer: Bool
+    @State private var showMotivationsView = false
     @Environment(\.managedObjectContext) private var viewContext
     
     private let topSectionHeight: CGFloat = 60
     
     init(gameState: GameState, showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
         self.gameState = gameState
-        self._showTimer = showTimer
-        self._historyEntryManager = StateObject(wrappedValue: HistoryEntryManager(viewContext: viewContext))
+        _textModell = StateObject(wrappedValue: TextModell()) // gameState entfernen
+        _historyEntryManager = StateObject(wrappedValue: HistoryEntryManager(viewContext: viewContext))
+        print("TextModell wurde initialisiert.")
     }
     
     var body: some View {
@@ -53,7 +55,7 @@ struct StartseiteView: View {
             
             ButtonBereich(
                 gameState: gameState,
-                showTimer: $showTimer,
+                showMotivationsView: $showMotivationsView,
                 onIncrementPoints: incrementPoints,
                 onRauchenEingabe: {
                     showRauchenEingabe = true
@@ -63,8 +65,11 @@ struct StartseiteView: View {
             .padding()
         }
         .sheet(isPresented: $showRauchenEingabe) {
-            RauchenEingabeView(gameState: gameState)
+            ReflectionsView(gameState: gameState)
                 .environmentObject(historyEntryManager)
+        }
+        .sheet(isPresented: $showMotivationsView) {
+            MotivationsView(textModell: textModell, gameState: gameState) // gameState übergeben
         }
         .onAppear {
             highscore = loadHighscore()
@@ -115,7 +120,7 @@ struct StartseiteView: View {
             highscore = gameState.points
             saveHighscore(newScore: highscore)
         }
-        showTimer = true
+        showMotivationsView = true
         
         historyEntryManager.updateHistoryEntry(with: gameState.points)
     }

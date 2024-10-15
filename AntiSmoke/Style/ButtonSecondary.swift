@@ -22,5 +22,6 @@ struct ButtonSecondary: ButtonStyle {
             )
             .foregroundColor(configuration.isPressed ? labelColor.opacity(0.5) : labelColor) // labelColor verwenden
             .font(.custom("Staatliches-Regular", size: 18))
+            .contentShape(Rectangle()) //  Hier wird die contentShape auf ein Rechteck gesetzt
     }
 }

@@ -1,5 +1,5 @@
 //
-//  RauchenEingabeView.swift
+//  ReflectionsView.swift
 //  AntiSmoke
 //
 //  Created by Erik Lolies on 21.08.24.
@@ -8,7 +8,7 @@
 import SwiftUI
 import CoreData
 
-struct RauchenEingabeView: View {
+struct ReflectionsView: View {
     @Environment(\.dismiss) var dismiss
         @Environment(\.managedObjectContext) private var viewContext
         @State private var userInputText: String = ""
@@ -36,16 +36,12 @@ struct RauchenEingabeView: View {
                             .padding()
                             .frame(width: geometry.size.width * 0.92, alignment: .center)
                         
-                        Text("""
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                            sed do eiusmod tempor incididunt ut labore et dolore
-                            magna aliqua.
-                            """)
-                        .font(.custom("DidactGothic-Regular",size: 18))
-                        .foregroundColor(Color.bhBlack)
-                        .lineSpacing(9)
-                        .frame(width: geometry.size.width * 0.92, alignment: .center)
-                        .padding(.bottom, 40)
+                        Text("Du hast schon \(gameState.points) Mal Nein zu einer Zigarette gesagt, möchtest du jetzt wieder bei 0 anfangen?")
+                            .font(.custom("DidactGothic-Regular",size: 18))
+                            .foregroundColor(Color.bhBlack)
+                            .lineSpacing(9)
+                            .frame(width: geometry.size.width * 0.92, alignment: .center)
+                            .padding(.bottom, 40)
                         
                         TextEditorWithPlaceholder(text: $userInputText)
                             .frame(height: 100)
