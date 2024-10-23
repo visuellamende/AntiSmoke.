@@ -16,7 +16,7 @@ struct TextEditorWithPlaceholder: View {
             if text.isEmpty {
                 VStack
  {
-                    Text("Notiere dir, warum du geraucht hast")
+                    Text("Notiere dir, warum du eine rauchst...")
                         .padding(.top, 10)
                         .padding(.leading, 6)
                         .opacity(0.99)

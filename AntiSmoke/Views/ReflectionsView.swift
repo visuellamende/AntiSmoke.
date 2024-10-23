@@ -31,22 +31,22 @@ struct ReflectionsView: View {
                 GeometryReader { geometry in
                     VStack(spacing: 12) {
                         Text("Bist du dir sicher?")
-                            .font(.custom("Staatliches-Regular", size: 27))
+                            .font(.custom("Staatliches-Regular", size: 36))
                             .foregroundColor(Color.bhBlack)
                             .padding()
                             .frame(width: geometry.size.width * 0.92, alignment: .center)
                         
                         Text("Du hast schon \(gameState.points) Mal Nein zu einer Zigarette gesagt, möchtest du jetzt wieder bei 0 anfangen?")
-                            .font(.custom("DidactGothic-Regular",size: 18))
+                            .font(.custom("DidactGothic-Regular",size: 20))
                             .foregroundColor(Color.bhBlack)
                             .lineSpacing(9)
                             .frame(width: geometry.size.width * 0.92, alignment: .center)
                             .padding(.bottom, 40)
                         
                         TextEditorWithPlaceholder(text: $userInputText)
-                            .frame(height: 100)
+                            .frame(height: 200)
                             .font(.custom("DidactGothic-Regular",size: 18))
-                            .frame(width: geometry.size.width * 0.92)
+                            .frame(width: geometry.size.width * 0.88)
                             .padding()
                         
                         Spacer() // Spacer innerhalb des GeometryReaders
@@ -66,12 +66,12 @@ struct ReflectionsView: View {
                             print("viewContext: \(viewContext)")
                             print("userInputText: \(userInputText)")
                             if let entry = historyEntryManager.currentHistoryEntry {
-                                           entry.note = userInputText
-                                       }
-                                       historyEntryManager.beendeSerie(grund: userInputText, punkte: gameState.points)
-                                       gameState.serieBeendet(punkte: gameState.points)
-                                       dismiss()
-                                   }
+                                entry.note = userInputText
+                            }
+                            historyEntryManager.beendeSerie(grund: userInputText, punkte: gameState.points)
+                            gameState.serieBeendet(punkte: gameState.points)
+                            dismiss()
+                        }
                         .buttonStyle(ButtonSecondary(strokeColor: .bhRed, labelColor: .bhRed))
                         .frame(width: geometry.size.width * 0.92)
                         .padding(.bottom, 16)

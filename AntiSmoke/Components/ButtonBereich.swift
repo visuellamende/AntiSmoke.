@@ -17,8 +17,11 @@ struct ButtonBereich: View {
     var body: some View {
         VStack(spacing: 12) {
             Button(action: {
+                print("Button in ButtonBereich wurde gedrückt")
                 onIncrementPoints()
+                print("showMotivationsView vor Änderung: \(showMotivationsView)")
                 showMotivationsView = true
+                print("showMotivationsView nach Änderung: \(showMotivationsView)")
             }) {
                 Text("Ich werde nicht rauchen") // Entfernen des Icons
                     .font(.custom("Staatliches-Regular", size: 18))

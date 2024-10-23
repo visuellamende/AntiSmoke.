@@ -13,6 +13,15 @@ class GameState: ObservableObject {
     @Published var currentLevel: Int = 1
     @Published var highscore: Int = 0
     @Published var currentHistoryEntry: HistoryEntry? // Aktuellen Verlaufseintrag speichern
+    @ObservedObject var historyEntryManager: HistoryEntryManager
+    
+    init(historyEntryManager: HistoryEntryManager, viewContext: NSManagedObjectContext) {
+        self.historyEntryManager = historyEntryManager
+        self.viewContext = viewContext // viewContext in GameState speichern
+        highscore = loadHighscore() // Highscore beim Initialisieren laden
+    }
+    
+    private var viewContext: NSManagedObjectContext!
     
     @FetchRequest(
         entity: HistoryEntry.entity(),
@@ -20,31 +29,63 @@ class GameState: ObservableObject {
         predicate: NSPredicate(format: "endTime == nil"), // Filter für Einträge ohne endTime
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
-
+    
     // Berechnet die Zielpunkte für das aktuelle Level
     var targetPoints: Int {
-        return currentLevel * currentLevel
+        let calculatedPoints = currentLevel * currentLevel
+        return calculatedPoints > 0 ? calculatedPoints : 1 // Mindestens 1 zurückgeben
     }
-
+    
     // Berechnet die Anzahl der Punkte pro Zeile/Spalte im Grid
     var gridSize: Int {
         return currentLevel
     }
-
+    
     // Funktion zum Laden des aktuellen Punktestands aus Core Data
     func loadPointsFromCoreData(context: NSManagedObjectContext) {
         // ... (Implementierung zum Laden der Punkte aus Core Data)
     }
-
+    
     // Funktion zum Speichern des aktuellen Punktestands in Core Data
     func savePointsToCoreData(context: NSManagedObjectContext) {
         // ... (Implementierung zum Speichern der Punkte in Core Data)
     }
     
     func serieBeendet(punkte: Int) {
-            self.points = 0
-            if punkte > highscore {
-                highscore = punkte
-            }
+        self.points = 0
+        self.currentLevel = 1
+        historyEntryManager.resetPoints(with: punkte) // Aufruf auf der Instanz von historyEntryManager
+        if punkte > highscore {
+            highscore = punkte
         }
+        // UserDefaults zurücksetzen
+        let defaults = UserDefaults.standard
+        defaults.set(0, forKey: "gespeicherterPunktestand")
+        defaults.set(1, forKey: "gespeichertesLevel")
+    }
+    
+    func saveHighscore(newScore: Int) {
+        let newHighscore = Highscore(context: viewContext)
+        newHighscore.score = Int64(newScore)
+        
+        do {
+            try viewContext.save()
+        } catch {
+            // Fehlerbehandlung
+        }
+    }
+    
+    func loadHighscore() -> Int {
+        let request = NSFetchRequest<Highscore>(entityName: "Highscore")
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \Highscore.score, ascending: false)]
+        
+        do {
+            let highscores = try viewContext.fetch(request)
+            return Int(highscores.first?.score ?? 0)
+        } catch {
+            print("Fehler beim Laden des Highscores: \(error)")
+            return 0
+        }
+    }
 }
+ 

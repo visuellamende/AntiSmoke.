@@ -19,7 +19,6 @@
 		03F772E72C4EEB540068151A /* Level.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E62C4EEB540068151A /* Level.swift */; };
 		03F772E92C4EEC9A0068151A /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E82C4EEC9A0068151A /* GameState.swift */; };
 		03F772EB2C4EF3E20068151A /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772EA2C4EF3E20068151A /* ColorExtensions.swift */; };
-		03F772F42C512E610068151A /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772F32C512E610068151A /* TimerView.swift */; };
 		03F7731A2C551EC40068151A /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03F773192C551EC40068151A /* AppIntents.framework */; };
 		03F7734C2C552A770068151A /* UserDefaultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7734B2C552A770068151A /* UserDefaultsManager.swift */; };
 		03F773502C5530B40068151A /* StartseiteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7734F2C5530B40068151A /* StartseiteView.swift */; };
@@ -40,6 +39,8 @@
 		03F773832CBD21EA0068151A /* Texte.json in Resources */ = {isa = PBXBuildFile; fileRef = 03F773822CBD21EA0068151A /* Texte.json */; };
 		03F773852CBD23CB0068151A /* TextManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773842CBD23CB0068151A /* TextManager.swift */; };
 		03F773872CBD42220068151A /* MotivationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773862CBD42220068151A /* MotivationsView.swift */; };
+		03F773892CC1297E0068151A /* dkrMarcel1-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03F773882CC1297E0068151A /* dkrMarcel1-Regular.ttf */; };
+		03F7738B2CC27EF20068151A /* Initializer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7738A2CC27EF20068151A /* Initializer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,7 +90,6 @@
 		03F772E82C4EEC9A0068151A /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
 		03F772EA2C4EF3E20068151A /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 		03F772F02C5102110068151A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		03F772F32C512E610068151A /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
 		03F772FD2C51517D0068151A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		03F772FF2C51517D0068151A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		03F773192C551EC40068151A /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
@@ -116,6 +116,8 @@
 		03F773822CBD21EA0068151A /* Texte.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Texte.json; sourceTree = "<group>"; };
 		03F773842CBD23CB0068151A /* TextManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextManager.swift; sourceTree = "<group>"; };
 		03F773862CBD42220068151A /* MotivationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationsView.swift; sourceTree = "<group>"; };
+		03F773882CC1297E0068151A /* dkrMarcel1-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "dkrMarcel1-Regular.ttf"; sourceTree = "<group>"; };
+		03F7738A2CC27EF20068151A /* Initializer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Initializer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -228,7 +230,6 @@
 			children = (
 				03F772B72C4EE9DE0068151A /* ContentView.swift */,
 				03F7734F2C5530B40068151A /* StartseiteView.swift */,
-				03F772F32C512E610068151A /* TimerView.swift */,
 				03F773522C5531570068151A /* HistoryView.swift */,
 				03F773782C761F460068151A /* ReflectionsView.swift */,
 				03F773862CBD42220068151A /* MotivationsView.swift */,
@@ -245,6 +246,7 @@
 				03F7735B2C5535640068151A /* PunkteGrid.swift */,
 				03F7735D2C5535810068151A /* ButtonBereich.swift */,
 				03F7737C2CAD5A350068151A /* TextEditorWithPlaceholder.swift */,
+				03F7738A2CC27EF20068151A /* Initializer.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -266,6 +268,7 @@
 				03F772EA2C4EF3E20068151A /* ColorExtensions.swift */,
 				03F773742C71FA830068151A /* Staatliches-Regular.ttf */,
 				03F773762C71FA930068151A /* DidactGothic-Regular.ttf */,
+				03F773882CC1297E0068151A /* dkrMarcel1-Regular.ttf */,
 				03F773722C6F8C880068151A /* BauhausToggleStyle.swift */,
 				03F7737E2CBD11900068151A /* ButtonPrimary.swift */,
 				03F773802CBD11C10068151A /* ButtonSecondary.swift */,
@@ -379,6 +382,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				03F773832CBD21EA0068151A /* Texte.json in Resources */,
+				03F773892CC1297E0068151A /* dkrMarcel1-Regular.ttf in Resources */,
 				03F772BD2C4EE9E00068151A /* Preview Assets.xcassets in Resources */,
 				03F772BA2C4EE9E00068151A /* Assets.xcassets in Resources */,
 				03F773772C71FA930068151A /* DidactGothic-Regular.ttf in Resources */,
@@ -407,7 +411,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				03F772F42C512E610068151A /* TimerView.swift in Sources */,
 				03F772E72C4EEB540068151A /* Level.swift in Sources */,
 				03F772BF2C4EE9E00068151A /* Persistence.swift in Sources */,
 				03F773812CBD11C10068151A /* ButtonSecondary.swift in Sources */,
@@ -416,6 +419,7 @@
 				03F772C22C4EE9E00068151A /* AntiSmoke.xcdatamodeld in Sources */,
 				03F773702C6F5F930068151A /* HistoryEntryManager.swift in Sources */,
 				03F773532C5531570068151A /* HistoryView.swift in Sources */,
+				03F7738B2CC27EF20068151A /* Initializer.swift in Sources */,
 				03F773582C5534E20068151A /* PunkteAnzeige.swift in Sources */,
 				03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */,
 				03F772E92C4EEC9A0068151A /* GameState.swift in Sources */,

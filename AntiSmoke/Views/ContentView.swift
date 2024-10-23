@@ -10,9 +10,11 @@ import CoreData
 
 struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
-    @StateObject private var gameState = GameState()
     @State private var showTimer = false
-    @State private var showHistory = false // Wird jetzt auch für die Swipe-Navigation verwendet
+    @State private var showHistory = false
+
+    @StateObject private var initializer = Initializer(viewContext: PersistenceController.shared.container.viewContext) // Initializer verwenden
+
 
     var body: some View {
         ZStack {
@@ -32,13 +34,13 @@ struct ContentView: View {
 
                 GeometryReader { geometry in
                     HStack(spacing: 0) {
-                        StartseiteView(gameState: gameState, showTimer: $showTimer, viewContext: viewContext)
+                        StartseiteView(initializer: initializer, showTimer: $showTimer, viewContext: viewContext)
                             .frame(width: geometry.size.width)
                         HistoryView()
                             .environment(\.managedObjectContext, viewContext)
                             .frame(width: geometry.size.width)
                     }
-                    .offset(x: showHistory ? -geometry.size.width : 0) // Verschiebung basierend auf showHistory
+                    .offset(x: showHistory ? -geometry.size.width : 0)
                     .gesture(
                         DragGesture()
                             .onEnded { value in
@@ -51,9 +53,6 @@ struct ContentView: View {
                     )
                 }
             }
-        }
-        .sheet(isPresented: $showTimer) {
-            TimerView()
         }
         .environment(\.managedObjectContext, viewContext)
     }

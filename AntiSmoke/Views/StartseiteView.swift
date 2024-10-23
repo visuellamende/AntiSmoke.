@@ -9,20 +9,20 @@ import SwiftUI
 import CoreData
 
 struct StartseiteView: View {
-    @ObservedObject var gameState: GameState
+    @StateObject var gameState: GameState
     @StateObject private var textModell: TextModell
     @StateObject private var historyEntryManager: HistoryEntryManager // historyEntryManager als StateObject deklarieren
     @State private var highscore: Int = 0
-    @State private var showRauchenEingabe = false
+    @State private var showReflectionsView = false
     @State private var showMotivationsView = false
     @Environment(\.managedObjectContext) private var viewContext
     
     private let topSectionHeight: CGFloat = 60
     
-    init(gameState: GameState, showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
-        self.gameState = gameState
-        _textModell = StateObject(wrappedValue: TextModell()) // gameState entfernen
-        _historyEntryManager = StateObject(wrappedValue: HistoryEntryManager(viewContext: viewContext))
+    init(initializer: Initializer, showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
+        self._gameState = StateObject(wrappedValue: initializer.gameState) // Zugriff auf _gameState
+        self._textModell = StateObject(wrappedValue: TextModell())
+        self._historyEntryManager = StateObject(wrappedValue: initializer.gameState.historyEntryManager)
         print("TextModell wurde initialisiert.")
     }
     
@@ -31,7 +31,7 @@ struct StartseiteView: View {
             Spacer()
                 .frame(height: 8)
             HStack {
-                LevelAnzeige(level: gameState.currentLevel)
+                LevelAnzeige(level: $gameState.currentLevel) // $gameState.currentLevel verwenden
                     .frame(maxWidth: .infinity, alignment: .center)
                 PunkteAnzeige(points: gameState.points)
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -56,15 +56,18 @@ struct StartseiteView: View {
             ButtonBereich(
                 gameState: gameState,
                 showMotivationsView: $showMotivationsView,
-                onIncrementPoints: incrementPoints,
+                onIncrementPoints: {
+                    print("incrementPoints() in StartseiteView wird aufgerufen")
+                    incrementPoints()
+                },
                 onRauchenEingabe: {
-                    showRauchenEingabe = true
+                    showReflectionsView = true
                 }
             )
             .frame(height: 120)
             .padding()
         }
-        .sheet(isPresented: $showRauchenEingabe) {
+        .sheet(isPresented: $showReflectionsView) {
             ReflectionsView(gameState: gameState)
                 .environmentObject(historyEntryManager)
         }
@@ -72,83 +75,61 @@ struct StartseiteView: View {
             MotivationsView(textModell: textModell, gameState: gameState) // gameState übergeben
         }
         .onAppear {
-            highscore = loadHighscore()
+            highscore = gameState.loadHighscore()
             if let currentEntry = historyEntryManager.currentHistoryEntry {
                 updateHighscoreIfNecessary(entry: currentEntry)
             }
+            ladeFortschritt() // Fortschritt beim Erscheinen der View laden
+        }
+        .onChange(of: gameState.points) { _, newPoints in
+            print("onChange triggered with newPoints: \(newPoints)")
+            speichereFortschritt() // Fortschritt bei Änderung der Punkte speichern
         }
     }
     
-    // Korrigierte levelUp()-Funktion
+    func speichereFortschritt() {
+        let defaults = UserDefaults.standard
+        defaults.set(gameState.points, forKey: "gespeicherterPunktestand")
+        defaults.set(gameState.currentLevel, forKey: "gespeichertesLevel")
+    }
+    
+    func ladeFortschritt() {
+        let defaults = UserDefaults.standard
+        gameState.points = defaults.integer(forKey: "gespeicherterPunktestand")
+        gameState.currentLevel = defaults.integer(forKey: "gespeichertesLevel")
+    }
+    
     func levelUp() {
         gameState.currentLevel += 1
-    }
-    
-    func saveHighscore(newScore: Int) {
-        let newHighscore = Highscore(context: viewContext)
-        newHighscore.score = Int64(newScore)
-        
-        do {
-            try viewContext.save()
-        } catch {
-            // Fehlerbehandlung
-        }
-    }
-    
-    func loadHighscore() -> Int {
-        let request = NSFetchRequest<Highscore>(entityName: "Highscore")
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \Highscore.score, ascending: false)]
-        
-        do {
-            let highscores = try viewContext.fetch(request)
-            return Int(highscores.first?.score ?? 0)
-        } catch {
-            print("Fehler beim Laden des Highscores: \(error)")
-            return 0
-        }
     }
     
     
     func incrementPoints() {
         gameState.points += 1
-        print("gameState.points nach Erhöhung: \(gameState.points)")
         
+        // Level-Up Logik
         if gameState.points >= gameState.targetPoints {
-            levelUp()
+            gameState.currentLevel += 1
         }
+        
+        // Highscore Logik
         if gameState.points > highscore {
             highscore = gameState.points
-            saveHighscore(newScore: highscore)
+            gameState.saveHighscore(newScore: highscore)
         }
-        showMotivationsView = true
         
+        // History Entry aktualisieren
         historyEntryManager.updateHistoryEntry(with: gameState.points)
+        
     }
     
     
     
-    public func resetPoints() {
-        historyEntryManager.resetPoints(with: gameState.points)
-        
-        gameState.points = 0
-        gameState.currentLevel = 1
-        
-        do {
-            try viewContext.save()
-        } catch {
-            // Fehlerbehandlung
-        }
-        
-        showRauchenEingabe = true
-    }
-    
-    
-    
-    private func updateHighscoreIfNecessary(entry: HistoryEntry) {
+    private func updateHighscoreIfNecessary(entry: HistoryEntry) { // In StartseiteView verschoben
         let score = Int(entry.score)
-        if score > highscore {
-            saveHighscore(newScore: score)
-            highscore = score
+        if score > gameState.highscore {
+            gameState.saveHighscore(newScore: score)
+            gameState.highscore = score
         }
     }
 }

@@ -26,12 +26,11 @@ class HistoryEntryManager: ObservableObject {
             do {
                 try viewContext.save()
             } catch {
-                print("Fehler beim Speichern des HistoryEntry in resetPoints: \(error)") // Fehlermeldung ausgeben
+                print("Fehler beim Speichern des HistoryEntry in resetPoints: \(error)")
             }
-        }
 
-        currentHistoryEntry = nil
-        createNewHistoryEntry(with: 0) // Neue Funktion zum Erstellen eines Eintrags
+            currentHistoryEntry = nil  // currentHistoryEntry zurücksetzen
+        }
     }
 
     func createNewHistoryEntry(with points: Int) {
@@ -86,23 +85,33 @@ class HistoryEntryManager: ObservableObject {
     }
     
     func beendeSerie(grund: String, punkte: Int) {
-            print("beendeSerie Funktion aufgerufen")
+        print("beendeSerie Funktion aufgerufen")
 
-            if let currentEntry = currentHistoryEntry {
-                currentEntry.endTime = Date()
-                currentEntry.note = grund
-                currentEntry.score = Int32(punkte)
+        if let currentEntry = currentHistoryEntry {
+            currentEntry.endTime = Date()
+            currentEntry.note = grund
+            currentEntry.score = Int32(punkte)
 
-                do {
-                    try viewContext.save()
-                    print("HistoryEntry aktualisiert und gespeichert")
-                    currentHistoryEntry = nil
-                } catch {
-                    print("Fehler beim Speichern des HistoryEntry in beendeSerie: \(error)") // Fehlermeldung ausgeben
+            do {
+                try viewContext.save()
+                print("HistoryEntry aktualisiert und gespeichert")
+                currentHistoryEntry = nil
+            } catch {
+                print("Fehler beim Speichern des HistoryEntry in beendeSerie: \(error)")
+            }
+        } else {
+            // Überprüfe, ob bereits ein Eintrag mit endTime == nil existiert
+            let fetchRequest: NSFetchRequest<HistoryEntry> = HistoryEntry.fetchRequest()
+            fetchRequest.predicate = NSPredicate(format: "endTime == nil")
+            do {
+                let existingEntries = try viewContext.fetch(fetchRequest)
+                if existingEntries.isEmpty {
+                    createNewHistoryEntry(with: punkte)  // Neuen Eintrag erstellen, nur wenn keiner mit endTime == nil existiert
                 }
-            } else {
-                createNewHistoryEntry(with: punkte) // Neuen Eintrag erstellen, falls keiner existiert
-                currentHistoryEntry?.note = grund // Note im neuen Eintrag setzen
+                currentHistoryEntry?.note = grund  // Note im neuen Eintrag setzen
+            } catch {
+                print("Fehler beim Abrufen von HistoryEntry in beendeSerie: \(error)")
             }
         }
+    }
     }

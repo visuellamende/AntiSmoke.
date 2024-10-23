@@ -66,7 +66,7 @@ class TextModell: ObservableObject {
 
     func textFuerAktuelleStufe(gameState: GameState) -> String {
         let aktuelleStufe = gameState.points
-        print("Aktuelle Stufe: \(aktuelleStufe)")
+        print("textFuerAktuelleStufe called with gameState.points: \(aktuelleStufe)")
         if aktuelleStufe > 0 && aktuelleStufe <= punkte.count {
             let varianten = punkte[aktuelleStufe - 1].varianten
             let text = varianten.randomElement() ?? "Bleib stark!"

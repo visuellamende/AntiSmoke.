@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct LevelAnzeige: View {
-    let level: Int
+    @Binding var level: Int // @Binding hinzufügen
 
     var body: some View {
         VStack(alignment: .center) {
-            Text("\(level)")
+            Text("\(level)") // level wird jetzt als Binding verwendet
                 .font(.custom("Staatliches-Regular", size: 72))
                 .foregroundColor(.bhBlack)
             Text("Level")

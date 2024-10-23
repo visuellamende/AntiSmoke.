@@ -13,8 +13,8 @@ struct AntiSmokeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            ContentView() // Kein viewContext als Parameter
+                .environment(\.managedObjectContext, persistenceController.container.viewContext) // viewContext über environment
         }
     }
 }
