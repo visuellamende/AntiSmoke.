@@ -3,122 +3,482 @@
     {
       "punkte": 1,
       "varianten": [
-        "Super! Du hast den ersten Schritt gewagt! Wusstest du, dass schon 20 Minuten nach der letzten Zigarette dein Blutdruck und Puls sinken?",
-        "Gratulation! Du hast dich gegen die Zigarette entschieden. Dein Körper wird es dir danken!",
-        "Wow, stark! Jede nicht gerauchte Zigarette ist ein Gewinn für deine Gesundheit!"
+        "Super! Der erste Schritt ist immer der schwerste. Du hast ihn geschafft!",
+        "Gratulation! Du hast dich gegen die Zigarette entschieden. Ein kleiner Schritt für dich, ein großer Schritt für deine Gesundheit!",
+        "Wow, stark! Jede nicht gerauchte Zigarette ist ein Sieg!"
       ]
     },
     {
       "punkte": 2,
       "varianten": [
-        "Toll gemacht! Zweimal NEIN gesagt! Dein Risiko für Herzinfarkt sinkt mit jeder Zigarette, die du nicht rauchst.",
-        "Weiter so! Schon nach wenigen Stunden ohne Zigarette verbessert sich deine Sauerstoffversorgung.",
-        "Wusstest du, dass dein Geschmacks- und Geruchssinn sich schon bald verbessern werden?"
+        "Weiter so! Schon zwei Punkte! Wusstest du, dass nach 8 Stunden rauchfrei der Kohlenmonoxidspiegel in deinem Blut sinkt?",
+        "Toll! Du bist auf dem richtigen Weg. Denk daran, warum du aufgehört hast!",
+        "Zwei Punkte! Du baust eine neue, gesunde Gewohnheit auf. Sei stolz auf dich!"
       ]
     },
     {
       "punkte": 3,
       "varianten": [
-        "Dreimal ist Bremer Recht! Du zeigst der Sucht, wer der Boss ist!",
-        "Unglaublich! Du bist dabei, deine Gesundheit zurückzuerobern.",
-        "Spürst du es schon? Dein Körper beginnt sich zu regenerieren."
+        "Drei Punkte! Du bist ja richtig gut dabei! Schon nach 24 Stunden ohne Zigarette sinkt dein Herzinfarktrisiko.",
+        "Super! Bleib dran! Belohne dich für deine Erfolge, z.B. mit einem schönen Bad oder einem guten Buch.",
+        "Drei Punkte! Gewohnheiten ändern sich nicht über Nacht. Aber jeder Punkt bringt dich deinem Ziel näher."
       ]
     },
     {
       "punkte": 4,
       "varianten": [
-        "Viermal geschafft! Du bist auf dem richtigen Weg!",
-        "Dein Körper erholt sich mit jeder nicht gerauchten Zigarette. Die Durchblutung verbessert sich und deine Haut wird strahlender.",
-        "Stell dir vor, wie du frei durchatmest und voller Energie bist!"
+        "Vier Punkte! Du rockst das! Wusstest du, dass deine Lungenfunktion nach 2-12 Wochen rauchfrei deutlich verbessert ist?",
+        "Klasse! Mit jedem Punkt wird es leichter. Denk an die Vorteile: mehr Energie, besserer Geschmackssinn...",
+        "Vier Punkte!  Vermeide Orte und Situationen, die dich zum Rauchen verleiten. Such dir neue Routinen!"
       ]
     },
     {
       "punkte": 5,
       "varianten": [
-        "Fünfmal stark geblieben! Gib dir selbst ein High Five! Wusstest du, dass Rauchen das Risiko für 13 verschiedene Krebsarten erhöht?",
-        "Du bist stärker als du denkst! Mit jedem Tag ohne Zigarette stärkst du deine Willenskraft.",
-        "Schon fünf Zigaretten weniger – und es werden immer mehr!"
+        "Fünf Punkte! High Five! Dein Körper regeneriert sich mit jeder nicht gerauchten Zigarette. Schon nach 1-9 Monaten verbessert sich dein Husten und die Kurzatmigkeit.",
+        "Wow, fünf Punkte! Du hast den Dreh raus! Gönn dir etwas Schönes!",
+        "Fünf Punkte!  Kleine Schritte führen zum großen Ziel.  Feiere deine Erfolge!"
       ]
     },
     {
       "punkte": 6,
       "varianten": [
-        "Sechsmal standhaft! Du machst das großartig!",
-        "Du sparst nicht nur Geld, sondern auch Lebenszeit! Ex-Raucher leben im Durchschnitt 10 Jahre länger.",
-        "Mit jedem Tag ohne Zigarette fühlst du dich besser."
+        "Sechs Punkte geschafft! Wusstest du, dass sich dein Geschmacks- und Geruchssinn nach 48 Stunden deutlich verbessert?",
+        "Weiter so! Du bist auf dem besten Weg zu einem rauchfreien Leben!",
+        "Jede nicht gerauchte Zigarette ist ein Gewinn für deine Gesundheit und dein Wohlbefinden."
       ]
     },
     {
       "punkte": 7,
       "varianten": [
-        "Sieben Mal NEIN gesagt! Du bist nicht zu stoppen!",
-        "Deine Lunge beginnt sich zu erholen. Die Flimmerhärchen in deinen Bronchien regenerieren sich und können wieder Schleim abtransportieren.",
-        "Schon sieben Mal nicht geraucht - Du bist einfach klasse!"
+        "Sieben Punkte! Klasse! Dein Immunsystem wird stärker und du bist weniger anfällig für Krankheiten.",
+        "Du bist wirklich stark! Lass dich nicht entmutigen, du schaffst das!",
+        "Konzentriere dich auf die positiven Aspekte der Rauchentwöhnung, z.B. mehr Energie und bessere Ausdauer."
       ]
     },
     {
       "punkte": 8,
       "varianten": [
-        "Achtmal durchgehalten! Du bist ein echtes Vorbild!",
-        "Bald hast du den Dreh raus! Dein Gehirn entwöhnt sich langsam vom Nikotin.",
-        "Denk an all die Vorteile eines rauchfreien Lebens! Besserer Schlaf, mehr Energie, weniger Stress..."
+        "Acht Punkte! Hervorragend! Deine Haut wird wieder strahlender und gesünder.",
+        "Spitze! Glaub an dich und deine Fähigkeit, mit dem Rauchen aufzuhören!",
+        "Vermeide Stresssituationen, die dich zum Rauchen verleiten könnten. Entspannungstechniken wie Yoga oder Meditation können helfen."
       ]
     },
     {
       "punkte": 9,
       "varianten": [
-        "Neunmal stark! Beeindruckend!",
-        "Du investierst in deine Gesundheit und dein Wohlbefinden.",
-        "Du bist ein Gewinner! Du hast dich für das Leben entschieden!"
+        "Neun Punkte! Wahnsinn! Dein Blutkreislauf verbessert sich und dein Herz wird entlastet.",
+        "Du bist auf der Zielgeraden! Bald hast du die ersten zehn Punkte erreicht!",
+        "Such dir Unterstützung bei Freunden, Familie oder einer Selbsthilfegruppe. Gemeinsam ist es leichter!"
       ]
     },
     {
       "punkte": 10,
       "varianten": [
-        "Yeah! Du hast den ersten Meilenstein erreicht!",
-        "Feiere deinen Erfolg! Du hast allen Grund dazu!",
-        "Zehn Zigaretten weniger – das ist ein Grund zum Jubeln! Dein Körper dankt es dir!"
+        "Zehn Punkte! Unglaublich! Dein Risiko für eine koronare Herzkrankheit hat sich nach einem Jahr halbiert!",
+        "Was für eine Leistung! Du hast schon so viel geschafft. Bleib dran!",
+        "Erinnere dich an deine Erfolge und motiviere dich damit in schwierigen Momenten."
       ]
     },
     {
       "punkte": 11,
       "varianten": [
-        "Elfmal standhaft geblieben - du bist einfach super!",
-        "Du hast schon so viel erreicht! Dein Immunsystem wird langsam stärker.",
-        "Jeder Tag ohne Zigarette ist ein Geschenk an dich selbst."
+        "Elf Punkte! Super! Wusstest du, dass dein Schlaganfallrisiko nach 5-15 Jahren rauchfrei dem eines Nichtrauchers gleicht?",
+        "Toll gemacht! Motiviere auch andere, mit dem Rauchen aufzuhören.",
+        "Vergiss nicht: Auch kleine Erfolge sind Erfolge."
       ]
     },
     {
       "punkte": 12,
       "varianten": [
-        "Zwölfmal NEIN gesagt! Du bist ein wahrer Held!",
-        "Dein Risiko für Herzkrankheiten sinkt mit jedem rauchfreien Tag.",
-        "Du bist ein Inspiration für andere!"
+        "Zwölf Punkte! Ausgezeichnet! Deine Lunge erholt sich jeden Tag mehr.",
+        "Du bist auf der Siegerstraße! Denk an all die positiven Veränderungen, die du schon erreicht hast.",
+        "Such dir Verbündete! Sprich mit Freunden und Familie über deine Rauchentwöhnung."
       ]
     },
     {
       "punkte": 13,
       "varianten": [
-        "Achtmal durchgehalten! Du bist ein echtes Vorbild!",
-        "Bald hast du den Dreh raus! Dein Gehirn entwöhnt sich langsam vom Nikotin.",
-        "Denk an all die Vorteile eines rauchfreien Lebens! Besserer Schlaf, mehr Energie, weniger Stress..."
+        "Dreizehn Punkte! Spitze! Dein Risiko für Lungenkrebs sinkt nach 10 Jahren um die Hälfte!",
+        "Klasse! Belohne dich für deine Willensstärke!",
+        "Lenk dich ab, wenn du Heißhunger auf eine Zigarette hast. Mach einen Spaziergang oder triff dich mit Freunden."
       ]
     },
     {
       "punkte": 14,
       "varianten": [
-        "Neunmal stark! Beeindruckend!",
-        "Du investierst in deine Gesundheit und dein Wohlbefinden.",
-        "Du bist ein Gewinner! Du hast dich für das Leben entschieden!"
+        "Vierzehn Punkte! Fantastisch! Dein Körper dankt es dir jeden Tag!",
+        "Du bist ein Held! Gib niemals auf!",
+        "Achte auf deine Gedanken! Negative Gedankenmuster können dich zurückwerfen."
       ]
     },
     {
       "punkte": 15,
       "varianten": [
-        "Neun Punkte! Gleich hast du es geschafft!",
-        "Der letzte Punkt ist in Sicht!",
-        "Du bist unglaublich stark!"
+        "Fünfzehn Punkte! Wahnsinn! Nach 15 Jahren rauchfrei ist dein Risiko für eine koronare Herzkrankheit gleich dem eines Nichtrauchers!",
+        "Du bist nicht zu bremsen! Feiere deinen Erfolg!",
+        "Du hast es fast geschafft! Bleib am Ball und genieße dein rauchfreies Leben."
       ]
-    }
+    },
+    {
+      "punkte": 16,
+      "varianten": [
+        "Sechzehn Punkte erreicht! Du hast allen Grund, stolz auf dich zu sein!",
+        "Du bist eine Inspiration! Mit jedem Tag ohne Zigarette stärkst du deine Gesundheit.",
+        "Du hast die Kontrolle über dein Leben zurückgewonnen! Genieße deine neu gewonnene Freiheit!"
+      ]
+    },
+    {
+      "punkte": 17,
+      "varianten": [
+        "Siebzehn Punkte! Phänomenal! Du investierst in deine Zukunft und in ein langes, gesundes Leben.",
+        "Du bist unaufhaltsam! Lass dich von Rückschlägen nicht entmutigen, jeder neue Tag ist eine neue Chance.",
+        "Fokussiere dich auf deine Ziele und visualisiere dein rauchfreies Leben."
+      ]
+    },
+    {
+      "punkte": 18,
+      "varianten": [
+        "Achtzehn Punkte! Exzellent! Du hast bewiesen, dass du stark bist und deine Ziele erreichen kannst.",
+        "Weiter so! Dein Körper regeneriert sich weiter und du fühlst dich immer besser.",
+        "Nutze die gewonnene Zeit für neue Hobbys und Interessen. Entdecke die Welt neu!"
+      ]
+    },
+    {
+      "punkte": 19,
+      "varianten": [
+        "Neunzehn Punkte! Super Leistung! Du bist kurz davor, die zwanzig Punkte zu knacken!",
+        "Du bist ein echtes Vorbild! Teile deine Erfahrungen und hilf anderen, mit dem Rauchen aufzuhören.",
+        "Denk daran, warum du mit dem Rauchen aufgehört hast. Halte deine Motivation hoch!"
+      ]
+    },
+    {
+      "punkte": 20,
+      "varianten": [
+        "Zwanzig Punkte! Unglaublich! Du hast es so weit geschafft! Dein Risiko für Mund-, Kehlkopf-, Speiseröhren-, Blasen-, Nieren- und Bauchspeicheldrüsenkrebs sinkt kontinuierlich.",
+        "Du bist eine Inspiration! Teile deine Geschichte und motiviere andere!",
+        "Du hast bewiesen, dass du stark bist! Vertraue auf deine Fähigkeiten!"
+      ]
+    },
+    {
+          "punkte": 21,
+          "varianten": [
+            "Einundzwanzig Punkte! Weiter so! Wusstest du, dass dein Risiko für Herz-Kreislauf-Erkrankungen mit jedem rauchfreien Tag sinkt?",
+            "Du inspirierst andere! Zeige der Welt, wie stark du bist!",
+            "Eine wichtige Entscheidung für deine Gesundheit! Genieße die Vorteile!"
+          ]
+        },
+        {
+          "punkte": 22,
+          "varianten": [
+            "Zweiundzwanzig Punkte! Fantastisch! Du hast allen Grund, stolz auf dich zu sein!",
+            "Ein wahrer Gesundheitsheld! Mit jedem Tag ohne Zigarette stärkst du dein Immunsystem.",
+            "Geschafft! Eine ungesunde Gewohnheit überwunden. Das ist eine großartige Leistung!"
+          ]
+        },
+        {
+          "punkte": 23,
+          "varianten": [
+            "Dreiundzwanzig Punkte! Unglaublich! Dein Körper regeneriert sich immer weiter. Schon bald wirst du die ersten positiven Veränderungen spüren!",
+            "Toll! Teile deine Geschichte und motiviere andere, auch mit dem Rauchen aufzuhören.",
+            "Mehr Energie und Lebensfreude! Nutze die gewonnene Zeit für Dinge, die dir Spaß machen."
+          ]
+        },
+        {
+          "punkte": 24,
+          "varianten": [
+            "Vierundzwanzig Punkte! Sensationell! Du hast dein Leben in die Hand genommen und positive Veränderungen bewirkt.",
+            "Stark! Genieße dein rauchfreies Leben und all seine Vorteile!",
+            "Du hast dir selbst bewiesen, dass du alles schaffen kannst, wenn du es wirklich willst!"
+          ]
+        },
+        {
+          "punkte": 25,
+          "varianten": [
+            "Fünfundzwanzig Punkte! Beeindruckend! Du lebst gesünder und hast mehr Energie!",
+            "Ein echter Kämpfer! Genieße dein rauchfreies Leben in vollen Zügen!",
+            "Du hast dir ein neues Leben aufgebaut! Sei stolz auf dich!"
+          ]
+        },
+        {
+          "punkte": 26,
+          "varianten": [
+            "Sechsundzwanzig Punkte! Herausragend! Du hast eine wichtige Hürde genommen und bist deinem Ziel ein großes Stück näher gekommen!",
+            "Eine Inspiration für alle, die mit dem Rauchen aufhören wollen!",
+            "Du hast gelernt, mit Herausforderungen umzugehen und deine Willenskraft zu stärken."
+          ]
+        },
+        {
+          "punkte": 27,
+          "varianten": [
+            "Siebenundzwanzig Punkte! Phänomenal! Dein Körper dankt es dir jeden Tag!",
+            "Unaufhaltsam! Du hast bewiesen, dass du deine Gewohnheiten ändern kannst.",
+            "Du bist stärker als du denkst! Glaub an dich und deine Fähigkeiten."
+          ]
+        },
+        {
+          "punkte": 28,
+          "varianten": [
+            "Achtundzwanzig Punkte! Ausgezeichnet! Du bist auf dem besten Weg zu einem langen und gesunden Leben!",
+            "Ein echter Held! Du hast die Kontrolle über dein Leben zurückerobert.",
+            "Du hast gelernt, auf deinen Körper zu hören und ihm Gutes zu tun."
+          ]
+        },
+        {
+          "punkte": 29,
+          "varianten": [
+            "Neunundzwanzig Punkte! Fantastisch! Kurz davor, die magische Grenze von 30 Punkten zu erreichen!",
+            "Super! Feiere deine Erfolge und genieße dein rauchfreies Leben.",
+            "Ein neues, gesünderes Leben geschaffen. Bleib dran und genieße die Vorteile!"
+          ]
+        },
+        {
+          "punkte": 30,
+          "varianten": [
+            "Dreißig Punkte! Sensationell! Du hast dein Leben zum Positiven verändert!",
+            "Ein Vorbild für andere! Zeig der Welt, dass es möglich ist!",
+            "Du hast es geschafft! Herzlichen Glückwunsch!"
+          ]
+        },
+        {
+          "punkte": 31,
+          "varianten": [
+            "Einunddreißig Punkte! Unglaublich! Du hast eine unglaubliche Willenskraft bewiesen!",
+            "Eine Inspiration für uns alle! Danke, dass du uns zeigst, dass es möglich ist!",
+            "Ein Geschenk für die Zukunft gemacht! Genieße dein gesundes und glückliches Leben."
+          ]
+        },
+        {
+          "punkte": 32,
+          "varianten": [
+            "Zweiunddreißig Punkte! Hervorragend! Du meisterst diese Herausforderung mit Bravour!",
+            "Wusstest du, dass dein Risiko für bestimmte Krebsarten, wie Lungenkrebs und Kehlkopfkrebs, mit jedem rauchfreien Tag sinkt?",
+            "Eine der größten Herausforderungen deines Lebens gemeistert!"
+          ]
+        },
+        {
+          "punkte": 33,
+          "varianten": [
+            "Dreiunddreißig Punkte! Spitze! Ein echtes Vorbild an Durchhaltevermögen!",
+            "Ein Held des Alltags! Mit deiner Willenskraft kannst du alles erreichen!",
+            "Du hast dir ein neues Leben erschaffen, voller Energie und Gesundheit!"
+          ]
+        },
+        {
+          "punkte": 34,
+          "varianten": [
+            "Vierunddreißig Punkte! Grandios! Du hast bewiesen, dass du deine Ziele erreichen kannst!",
+            "Toll! Genieße die Früchte deiner harten Arbeit!",
+            "Du hast dir selbst den größten Gefallen getan, den du dir tun konntest!"
+          ]
+        },
+        {
+          "punkte": 35,
+          "varianten": [
+            "Fünfunddreißig Punkte! Phänomenal! Du hast eine unglaubliche Reise hinter dir!",
+            "Eine Inspiration für alle, die ein gesünderes Leben führen wollen!",
+            "Du hast dir ein Leben voller Gesundheit und Lebensfreude geschaffen!"
+          ]
+        },
+        {
+          "punkte": 36,
+          "varianten": [
+            "Sechsunddreißig Punkte! Sagenhaft! Du hast die Erwartungen übertroffen!",
+            "Du bist ein wahrer Champion der Gesundheit! Weiter so!",
+            "Genieße dein neues Lebensgefühl voller Energie und Vitalität!"
+          ]
+        },
+        {
+          "punkte": 37,
+          "varianten": [
+            "Siebenunddreißig Punkte! Du hast eine unglaubliche Leistung vollbracht!",
+            "Dein Körper ist dir unendlich dankbar für deine Entscheidung!",
+            "Du bist ein Vorbild für alle, die ein gesünderes Leben anstreben!"
+          ]
+        },
+        {
+          "punkte": 38,
+          "varianten": [
+            "Achtunddreißig Punkte! Atemberaubend! Du hast bewiesen, dass du alles erreichen kannst!",
+            "Mit jedem Tag ohne Zigarette investierst du in deine Gesundheit!",
+            "Du hast die Ketten des Rauchens gesprengt und bist frei!"
+          ]
+        },
+        {
+          "punkte": 39,
+          "varianten": [
+            "Neununddreißig Punkte! Außergewöhnlich! Du hast eine bewundernswerte Willenskraft!",
+            "Du hast es geschafft, eine Sucht zu besiegen!",
+            "Dein Leben ist jetzt reicher und erfüllter!"
+          ]
+        },
+        {
+          "punkte": 40,
+          "varianten": [
+            "Vierzig Punkte! Herzlichen Glückwunsch! Du hast einen Meilenstein erreicht!",
+            "Vierzig Punkte - eine unglaubliche Leistung!",
+            "Du hast dir ein Leben voller Gesundheit und Wohlbefinden geschenkt!"
+          ]
+        },
+                  {
+                    "punkte": 41,
+                    "varianten": [
+                      "Du bist eine Inspiration für alle, die mit dem Rauchen aufhören wollen!",
+                      "Dein Erfolg ist ein Beweis für deine Stärke und Entschlossenheit!",
+                      "Du hast die Kontrolle über dein Leben übernommen!"
+                    ]
+                  },
+                  {
+                    "punkte": 42,
+                    "varianten": [
+                      "Beeindruckend! Du hast eine lange Reise hinter dir und bist am Ziel angekommen!",
+                      "Du hast bewiesen, dass du deine Gewohnheiten ändern kannst!",
+                      "Genieße die Früchte deiner harten Arbeit und dein rauchfreies Leben!"
+                    ]
+                  },
+                  {
+                    "punkte": 43,
+                    "varianten": [
+                      "Du bist ein wahrer Held des Alltags!",
+                      "Dein Körper regeneriert sich Tag für Tag und wird immer stärker!",
+                      "Du hast dir selbst den größten Gefallen getan!"
+                    ]
+                  },
+                  {
+                    "punkte": 44,
+                    "varianten": [
+                      "Sensationell! Du hast eine unglaubliche Transformation durchgemacht!",
+                      "Du strahlst Gesundheit und Lebensfreude aus!",
+                      "Du bist ein Vorbild für ein gesundes und glückliches Leben!"
+                    ]
+                  },
+                  {
+                    "punkte": 45,
+                    "varianten": [
+                      "Fünfundvierzig Punkte! Du hast es geschafft! Ein Hoch auf dich!",
+                      "Du hast die Ziellinie überquert und den Sieg errungen!",
+                      "Belohne dich für deine außergewöhnliche Leistung!"
+                    ]
+                  },
+                  {
+                    "punkte": 46,
+                    "varianten": [
+                      "Du bist ein Meister der Selbstdisziplin!",
+                      "Deine Willenskraft ist unübertroffen!",
+                      "Du hast dir ein Leben voller Möglichkeiten eröffnet!"
+                    ]
+                  },
+                  {
+                    "punkte": 47,
+                    "varianten": [
+                      "Du hast alle Hürden überwunden und bist stärker als je zuvor!",
+                      "Dein Körper und Geist sind im Einklang!",
+                      "Du lebst ein Leben in Freiheit und Gesundheit!"
+                    ]
+                  },
+                  {
+                    "punkte": 48,
+                    "varianten": [
+                      "Du hast Großartiges geleistet und kannst stolz auf dich sein!",
+                      "Du bist ein leuchtendes Beispiel für ein gesundes Leben!",
+                      "Die Welt ist voller neuer Möglichkeiten für dich!"
+                    ]
+                  },
+                  {
+                    "punkte": 49,
+                    "varianten": [
+                      "Du bist unaufhaltsam auf dem Weg zu einem noch besseren Leben!",
+                      "Deine Gesundheit und dein Wohlbefinden stehen an erster Stelle!",
+                      "Du inspirierst andere, ihrem Beispiel zu folgen!"
+                    ]
+                  },
+                  {
+                    "punkte": 50,
+                    "varianten": [
+                      "Herzlichen Glückwunsch zum Erreichen der 50 Punkte!",
+                      "Du hast einen unglaublichen Erfolg erzielt!",
+                      "Feiere diesen besonderen Moment und genieße deine Freiheit!"
+                    ]
+                  },
+                  {
+                    "punkte": 51,
+                    "varianten": [
+                      "Du hast bewiesen, dass du deine Träume verwirklichen kannst!",
+                      "Dein Leben ist jetzt erfüllt von Gesundheit und Energie!",
+                      "Du bist ein Vorbild für ein selbstbestimmtes Leben!"
+                    ]
+                  },
+                  {
+                    "punkte": 52,
+                    "varianten": [
+                      "Du hast die Kraft, alles zu erreichen, was du dir vornimmst!",
+                      "Dein Körper ist dein Tempel, und du behandelst ihn mit Respekt!",
+                      "Du bist ein wahrer Meister der Veränderung!"
+                    ]
+                  },
+                  {
+                    "punkte": 53,
+                    "varianten": [
+                      "Du hast die Vergangenheit hinter dir gelassen und blickst in eine strahlende Zukunft!",
+                      "Du bist ein Beweis dafür, dass man seine Gewohnheiten ändern kann!",
+                      "Du hast dir ein Leben voller Freude und Gesundheit erschaffen!"
+                    ]
+                  },
+                  {
+                    "punkte": 54,
+                    "varianten": [
+                      "Du bist ein Champion des Lebens!",
+                      "Dein Erfolg ist eine Quelle der Inspiration für andere!",
+                      "Du hast die Kontrolle über deine Gesundheit übernommen!"
+                    ]
+                  },
+                  {
+                    "punkte": 55,
+                    "varianten": [
+                      "Du hast einen Meilenstein erreicht, der dich mit Stolz erfüllt!",
+                      "Du bist ein Vorbild für ein gesundes und aktives Leben!",
+                      "Du hast dir ein Leben voller Energie und Vitalität geschenkt!"
+                    ]
+                  },
+                  {
+                    "punkte": 56,
+                    "varianten": [
+                      "Du bist ein wahrer Sieger im Kampf gegen die Sucht!",
+                      "Dein Körper dankt dir für deine Ausdauer und Disziplin!",
+                      "Du hast dir ein Leben voller Freiheit und Glück verdient!"
+                    ]
+                  },
+                  {
+                    "punkte": 57,
+                    "varianten": [
+                      "Du bist eine Inspiration für alle, die ein gesünderes Leben führen wollen!",
+                      "Dein Erfolg zeigt, dass alles möglich ist, wenn man es wirklich will!",
+                      "Du hast dir ein Leben voller Gesundheit und Wohlbefinden geschaffen!"
+                    ]
+                  },
+                  {
+                    "punkte": 58,
+                    "varianten": [
+                      "Du hast bewiesen, dass du stärker bist als jede Sucht!",
+                      "Dein Körper und Geist sind in perfekter Harmonie!",
+                      "Du lebst ein Leben voller Energie und Lebensfreude!"
+                    ]
+                  },
+                  {
+                    "punkte": 59,
+                    "varianten": [
+                      "Du bist ein wahrer Meister der Selbstkontrolle!",
+                      "Dein Erfolg ist ein Beweis für deine außergewöhnliche Willenskraft!",
+                      "Du hast dir ein Leben voller Gesundheit und Zufriedenheit erschaffen!"
+                    ]
+                  },
+                  {
+                    "punkte": 60,
+                    "varianten": [
+                      "Sechzig Punkte! Herzlichen Glückwunsch zu diesem unglaublichen Erfolg!",
+                      "Du hast einen Marathon der Gesundheit gewonnen!",
+                      "Feiere diesen Meilenstein und genieße dein neues Leben in vollen Zügen!"
+                    ]
+                  }
   ]
 }
