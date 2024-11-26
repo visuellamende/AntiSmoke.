@@ -21,48 +21,71 @@ struct MotivationsView: View {
     
     var body: some View {
         ZStack {
-            Color.bhBlue.ignoresSafeArea()
-            
-            VStack(spacing: 20) {
-                GeometryReader { geometry in
-                    VStack {
-                        Spacer()
-                        
-                        HStack {
-                            Text("\(gameState.points)")
-                                .font(.custom("dkrMarcel1-Regular", size: 200))
-                                .foregroundColor(Color.bhWhite)
-                                .padding(.bottom, 10)
-                        }
-                        .frame(width: geometry.size.width * 0.92)
-                        .frame(maxWidth: .infinity)
-                        
-                        if showText {
-                            MotivationTextView(textModell: textModell, gameState: gameState, geometry: geometry) // Geometry übergeben
-                        }
-                        
-                        Spacer()
+            Color.bhWhite.ignoresSafeArea()
+
+            GeometryReader { geometry in
+                VStack(spacing: 20) {
+                    
+                    VStack { // Neuer VStack für Divider
+                        Divider(width: geometry.size.width * 0.2, height: 12, cornerRadius: 25, mainColor: .bhWhite, darkShadowColor: .bhWhiteShadow, lightShadowColor: .bhWhiteLight)
+                            .padding(.top, 40)
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
+                    
+                    Spacer()
                 
-                Spacer()
-                
-                Button("Schließen") {
-                    dismiss()
-                }
-                .buttonStyle(ButtonSecondary(strokeColor: .bhWhite, labelColor: .bhWhite))
-                .padding(.bottom, 16)
-            }
-            .padding()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
+                    VintageDisplayView( // Aufruf von VintageDisplayView
+                        cornerRadius: 8,
+                        frameCornerRadius: 12,
+                        mainColor: .bhWhite,
+                        darkShadowColor: .bhWhiteShadow,
+                        lightShadowColor: .bhWhiteLight,
+                        width: geometry.size.width * 0.8, // Breite übergeben
+                        height: 96, // Höhe übergeben
+                        points: gameState.points
+                    )
+                    
+                    Spacer()
+                                        
+                    // Zentrierter Bereich für Text und Button
+                    VStack(spacing: 20) {
+                        VintageTextView(
+                            cornerRadius: 8,
+                            frameCornerRadius: 12,
+                            mainColor: .bhWhite,
+                            darkShadowColor: .bhWhiteShadow,
+                            lightShadowColor: .bhWhiteLight,
+                            width: geometry.size.width * 0.8, // Breite übergeben
+                            height: 300, // Höhe übergeben
+                            textModell: textModell,
+                            gameState: gameState
+                        )
+                        .padding(.top, 2)
+                        
+                        Spacer()
+                        
+                        // Dein ButtonPrimary
+                        Button(action: { dismiss() }) {
+                            Text("Schließen")
+                                .font(.custom("Staatliches-Regular", size: 18))
+                                .foregroundColor(.bhBlack)
+                        }
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite))
+                        .compositingGroup()
+                        .padding(.bottom, 16)
+                        .frame(height: 60)
+                        .frame(width: geometry.size.width * 0.8)
+                    } // Ende des zentrierten VStack
+                    .frame(maxWidth: .infinity)
+                    
+                    Spacer()
+                    
+                } // VStack Ende
+                .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            } // GeometryReader Ende
+        } // ZStack Ende
         .onAppear {
-            print("MotivationsView wird angezeigt")
             showText = true
-        }
-        .onDisappear {
-            print("MotivationsView wird ausgeblendet")
         }
     }
 }
@@ -70,19 +93,18 @@ struct MotivationsView: View {
 struct MotivationTextView: View {
     @ObservedObject var textModell: TextModell
     @ObservedObject var gameState: GameState
-    var geometry: GeometryProxy // GeometryProxy empfangen
     
     var body: some View {
-        let motivationText = textModell.textFuerAktuelleStufe(gameState: gameState) // Text zwischenspeichern
+        let motivationText = textModell.textFuerAktuelleStufe(gameState: gameState)
         
-        Text(motivationText) // Gespeicherten Text verwenden
-            .font(.custom("DidactGothic-Regular", size: 20))
-            .foregroundColor(Color.bhWhite)
-            .multilineTextAlignment(.center)
+        Text(motivationText)
+            .font(.custom("PixeloidSans", size: 18))
+            .foregroundColor(Color.bhBlack)
+            .multilineTextAlignment(.leading) // Linksbündig ausrichten
             .minimumScaleFactor(0.5)
             .lineSpacing(10)
             .lineLimit(nil)
-            .frame(width: geometry.size.width * 0.92)
+            .frame(maxWidth: .infinity, alignment: .leading) // Links ausrichten
             .onAppear {
                 print("Text in MotivationsView wird angezeigt")
             }

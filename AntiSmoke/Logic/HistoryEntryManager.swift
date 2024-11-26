@@ -17,7 +17,6 @@ class HistoryEntryManager: ObservableObject {
         self.viewContext = viewContext
         lastHistoryEntryID = loadLastHistoryEntryID() + 1
     }
-
     func resetPoints(with points: Int) {
         if let currentEntry = currentHistoryEntry {
             currentEntry.score = Int32(points)

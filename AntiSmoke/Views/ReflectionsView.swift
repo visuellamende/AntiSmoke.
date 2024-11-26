@@ -24,63 +24,92 @@ struct ReflectionsView: View {
     private var historyEntries: FetchedResults<HistoryEntry>
     
     var body: some View {
-        ZStack {
-            Color.bhWhite.ignoresSafeArea()
-            
-            VStack(spacing: 20) {
+            ZStack {
+                Color.bhWhite.ignoresSafeArea()
+
                 GeometryReader { geometry in
-                    VStack(spacing: 12) {
-                        Text("Bist du dir sicher?")
-                            .font(.custom("Staatliches-Regular", size: 36))
-                            .foregroundColor(Color.bhBlack)
-                            .padding()
-                            .frame(width: geometry.size.width * 0.92, alignment: .center)
-                        
-                        Text("Du hast schon \(gameState.points) Mal Nein zu einer Zigarette gesagt, möchtest du jetzt wieder bei 0 anfangen?")
-                            .font(.custom("DidactGothic-Regular",size: 20))
-                            .foregroundColor(Color.bhBlack)
-                            .lineSpacing(9)
-                            .frame(width: geometry.size.width * 0.92, alignment: .center)
-                            .padding(.bottom, 40)
-                        
-                        TextEditorWithPlaceholder(text: $userInputText)
-                            .frame(height: 200)
-                            .font(.custom("DidactGothic-Regular",size: 18))
-                            .frame(width: geometry.size.width * 0.88)
-                            .padding()
-                        
-                        Spacer() // Spacer innerhalb des GeometryReaders
-                        
-                        Button("Ich rauche doch nicht") {
-                            print("Button 'Ja, ich rauche eine' wurde geklickt.") // Print-Anweisung 1
-                            print("userInputText: \(userInputText)") // Print-Anweisung 2
-                            gameState.points += 1
-                                        historyEntryManager.updateHistoryEntry(with: gameState.points)
-                                        dismiss()
-                                    }
-                        .buttonStyle(ButtonPrimary(backgroundColor: .bhBlack))
-                        .frame(width: geometry.size.width * 0.92)
-                        .padding(.bottom, 16)
-                        
-                        Button("Ja, ich rauche eine") {
-                            print("viewContext: \(viewContext)")
-                            print("userInputText: \(userInputText)")
-                            if let entry = historyEntryManager.currentHistoryEntry {
-                                entry.note = userInputText
-                            }
-                            historyEntryManager.beendeSerie(grund: userInputText, punkte: gameState.points)
-                            gameState.serieBeendet(punkte: gameState.points)
-                            dismiss()
+                    VStack(spacing: 20) {
+
+                        VStack(spacing: 0) { // Text
+                            VintageReflectionsText(
+                                cornerRadius: 8, // Passe die Werte nach Bedarf an
+                                frameCornerRadius: 12,
+                                mainColor: .bhWhite,
+                                darkShadowColor: .bhWhiteShadow,
+                                lightShadowColor: .bhWhiteLight,
+                                width: geometry.size.width * 0.8,
+                                height: 240, // Passe die Höhe nach Bedarf an
+                                gameState: gameState
+                            )
                         }
-                        .buttonStyle(ButtonSecondary(strokeColor: .bhRed, labelColor: .bhRed))
-                        .frame(width: geometry.size.width * 0.92)
-                        .padding(.bottom, 16)
+                        .padding(.top, 20)
+
+                        VStack { // Neuer VStack für Divider
+                            Divider(width: geometry.size.width * 0.2, height: 12, cornerRadius: 25, mainColor: .bhWhite, darkShadowColor: .bhWhiteShadow, lightShadowColor: .bhWhiteLight)
+                                .padding(.top, 6)
+                                .padding(.bottom, 6)
+                        }
+                        
+                        VStack(spacing: 0) { // TextEditor
+                            NeumorphicCard(cardWidth: geometry.size.width * 0.8) {
+                                TextEditorWithPlaceholder(text: $userInputText)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(minHeight: 120, maxHeight: 240)
+                                    .padding(20)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 8) // Abgerundetes Rechteck als Hintergrund
+                                            .fill(Color.bhWhite)
+                                    )
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        Spacer()
+
+                        VStack(spacing: 20) { // Buttons
+                            Button(action: {
+                                print("Button 'Ich rauche doch nicht' wurde geklickt.")
+                                print("userInputText: \(userInputText)")
+
+                                // incrementPoints() in GameState aufrufen
+                                gameState.incrementPoints()
+
+                                historyEntryManager.updateHistoryEntry(with: gameState.points)
+                                dismiss()
+                            }) {
+                                Text("Ich rauche doch nicht")
+                                    .font(.custom("Staatliches-Regular", size: 18))
+                                    .foregroundColor(.bhBlue)
+                            }
+                            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite))
+                            .compositingGroup()
+                            .frame(width: geometry.size.width * 0.8)
+
+                            Button(action: {
+                                print("viewContext:")
+                                print("userInputText: \(userInputText)")
+                                if let entry = historyEntryManager.currentHistoryEntry {
+                                    entry.note = userInputText
+                                }
+                                historyEntryManager.beendeSerie(grund: userInputText, punkte: gameState.points)
+                                gameState.serieBeendet(punkte: gameState.points)
+                                dismiss()
+                            }) {
+                                Text("Ja, ich rauche eine")
+                                    .font(.custom("Staatliches-Regular", size: 18))
+                                    .foregroundColor(.bhRed)
+                            }
+                            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite))
+                            .compositingGroup()
+                            .frame(width: geometry.size.width * 0.8)
+                        }
+                        .padding(.bottom)
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .padding(.horizontal)
+                }
+                .onTapGesture {
+                    // Tastatur ausblenden
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
-            .padding()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
-}

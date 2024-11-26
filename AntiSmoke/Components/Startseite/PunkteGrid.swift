@@ -1,0 +1,67 @@
+//
+//  PunkteGrid.swift
+//  AntiSmoke
+//
+//  Created by Erik Lolies on 27.07.24.
+//
+
+import SwiftUI
+
+struct PunkteGrid: View {
+    @ObservedObject var gameState: GameState
+    let gridWidth: CGFloat // Übergebene Breite
+    private let maxPunktGroesse: CGFloat = 150 // Maximale Punktgröße
+
+    var body: some View {
+        let numColumns = Int(floor(sqrt(Double(gameState.targetPoints))))
+        let numRows = numColumns
+
+        let gridSpacing = calculateGridSpacing(numColumns: numColumns, gridWidth: gridWidth)
+
+        // Berechne die tatsächliche verfügbare Breite für das Grid,
+        // unter Berücksichtigung des horizontalen Spacing
+        let totalHorizontalSpacing = CGFloat(numColumns - 1) * gridSpacing
+        let availableGridWidth = gridWidth - totalHorizontalSpacing
+
+        // Berechne die maximale Punktgröße basierend auf der verfügbaren Breite und Anzahl der Spalten
+        let maxPossibleItemSize = availableGridWidth / CGFloat(numColumns)
+
+        // Verwende die kleinere der beiden Größen (maximale mögliche Größe oder festgelegte maximale Größe)
+        let itemSize = min(maxPossibleItemSize, maxPunktGroesse)
+
+        // Berechne die Höhe eines Elements inklusive Spacing
+        let itemHeight = itemSize + gridSpacing
+
+        // Berechne die Gesamthöhe des Grids basierend auf der Element Höhe
+        let gridHeight = CGFloat(numRows) * itemHeight
+
+        VStack(spacing: 0) {
+                   LazyVGrid(columns: Array(repeating: GridItem(.fixed(itemSize), spacing: gridSpacing), count: numColumns), spacing: gridSpacing) {
+                       ForEach(0..<gameState.targetPoints, id: \.self) { index in
+                           NeumorphicPunkt(size: itemSize, color: index < gameState.points ? .bhBlue : .bhBlack)
+                       }
+                   }
+                   .frame(width: gridWidth, height: gridHeight)
+               }
+               .padding()
+           }
+    private func calculateGridSpacing(numColumns: Int, gridWidth: CGFloat) -> CGFloat {
+        // Berechne den Abstand basierend auf der Anzahl der Spalten und der Grid-Breite
+        if numColumns <= 5 {
+            return 20 // Großer Abstand für wenige Punkte
+        } else if numColumns <= 10 {
+            return 10
+        } else if numColumns <= 15 {
+            return 5
+        } else {
+            // Für mehr als 15 Spalten wird der Abstand dynamisch berechnet,
+            // um sicherzustellen, dass die Punkte nicht zu klein werden.
+            let maxSpacing: CGFloat = 10
+            let minSpacing: CGFloat = 2
+            let spacingRange = maxSpacing - minSpacing
+            let columnFactor = CGFloat(numColumns - 15) / 185 // Faktor basierend auf der Anzahl der Spalten (200 - 15 = 185)
+            let dynamicSpacing = maxSpacing - (spacingRange * columnFactor)
+            return max(dynamicSpacing, minSpacing)
+        }
+    }
+}

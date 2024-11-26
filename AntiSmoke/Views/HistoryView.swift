@@ -13,24 +13,27 @@ struct HistoryView: View {
         sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
-    
+
     var body: some View {
         ZStack {
             Color.bhWhite.ignoresSafeArea()
-            
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Verlauf")
-                        .font(.custom("Staatliches-Regular", size: 48))
-                        .foregroundColor(.bhBlack)
-                        .padding()
-                    
-                    ForEach(historyEntries) { entry in
-                        HistoryEntryView(entry: entry)
-                            .id(entry.id)
-                    }
+
+            GeometryReader { geometry in
+                VStack(spacing: 0) {
+                    VintageHistoryDisplay(
+                        cornerRadius: 8,
+                        frameCornerRadius: 12,
+                        mainColor: .bhWhite,
+                        darkShadowColor: .bhWhiteShadow,
+                        lightShadowColor: .bhWhiteLight,
+                        width: geometry.size.width * 0.8,
+                        height: geometry.size.height - 24
+                    )
+                    .frame(maxWidth: .infinity)
+
+                    Spacer()
+                        .frame(height: 24)
                 }
-                .padding(.horizontal)
             }
         }
     }
@@ -38,51 +41,45 @@ struct HistoryView: View {
 
 struct HistoryEntryView: View {
     var entry: HistoryEntry
-    
+
     var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            Rectangle()
-                .fill(Color.bhYellow)
-                .frame(width: 4)
-                .padding(.trailing, 20)
-            
-            VStack(alignment: .leading, spacing: 10) {
-                // Score: Prominent platziert, große Schrift
-                Text("\(entry.score)")
-                    .font(.custom("Staatliches-Regular", size: 48))
-                    .foregroundColor(.bhBlue)
-                
-                // Notiz: Volle Breite, etwas kleinere Schrift, in einer Box
-                if let note = entry.note, !note.isEmpty {
-                    Text(note) // Entfernen der Anführungszeichen
-                        .font(.custom("DidactGothic-Regular", size: 18))
-                        .foregroundColor(.bhBlack)
-                        .padding()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(
-                            RoundedRectangle(cornerRadius: 15)
-                                .fill(Color(white: 0.95))
-                        )
-                }
-                
-                // Datum: Dezente Darstellung, ohne Labels, mit Bindestrich
-                HStack {
-                    Text(entry.timestamp!, formatter: euroDateFormatter)
-                    if let endTime = entry.endTime {
-                        Text(" - ") + Text(endTime, formatter: euroDateFormatter)
-                    }
-                }
-                .font(.custom("DidactGothic-Regular", size: 14))
-                .foregroundColor(.bhBlack.opacity(0.5))
+        VStack(alignment: .leading, spacing: 10) {
+            DashedDivider()
+
+            Text("Punkte: \(entry.score)")
+                .font(.custom("PixeloidSans", size: 24))
+                .foregroundColor(.bhBlack) // Farbe korrigiert
+
+            if let note = entry.note, !note.isEmpty {
+                Text(note)
+                    .font(.custom("PixeloidSans", size: 18))
+                    .foregroundColor(.bhBlack)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+
+            Text(entry.timestamp!, formatter: euroDateFormatter)
+                .font(.custom("PixeloidSans", size: 14))
+                .foregroundColor(.bhBlack.opacity(0.5))
         }
-        .padding()
-        .background(
-            RoundedRectangle(cornerRadius: 8)
-                .fill(Color.bhWhite)
-        )
+        .padding(.horizontal)
     }
 }
+
+struct DashedDivider: View {
+    var body: some View {
+        GeometryReader { geometry in
+            HStack(spacing: 2) {
+                let numberOfDashes = Int(geometry.size.width) / 6
+                ForEach(0..<numberOfDashes, id: \.self) { _ in
+                    Rectangle()
+                        .fill(Color.bhBlack)
+                        .frame(width: 4, height: 1)
+                }
+            }
+        }
+    }
+}
+
 // EuroDateFormatter (unverändert)
 private let euroDateFormatter: DateFormatter = {
     let formatter = DateFormatter()

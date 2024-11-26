@@ -12,13 +12,13 @@ class GameState: ObservableObject {
     @Published var points: Int = 0
     @Published var currentLevel: Int = 1
     @Published var highscore: Int = 0
-    @Published var currentHistoryEntry: HistoryEntry? // Aktuellen Verlaufseintrag speichern
+    @Published var currentHistoryEntry: HistoryEntry?
     @ObservedObject var historyEntryManager: HistoryEntryManager
     
     init(historyEntryManager: HistoryEntryManager, viewContext: NSManagedObjectContext) {
         self.historyEntryManager = historyEntryManager
-        self.viewContext = viewContext // viewContext in GameState speichern
-        highscore = loadHighscore() // Highscore beim Initialisieren laden
+        self.viewContext = viewContext
+        highscore = loadHighscore()
     }
     
     private var viewContext: NSManagedObjectContext!
@@ -26,20 +26,59 @@ class GameState: ObservableObject {
     @FetchRequest(
         entity: HistoryEntry.entity(),
         sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
-        predicate: NSPredicate(format: "endTime == nil"), // Filter für Einträge ohne endTime
+        predicate: NSPredicate(format: "endTime == nil"),
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
     
     // Berechnet die Zielpunkte für das aktuelle Level
     var targetPoints: Int {
         let calculatedPoints = currentLevel * currentLevel
-        return calculatedPoints > 0 ? calculatedPoints : 1 // Mindestens 1 zurückgeben
+        return calculatedPoints > 0 ? calculatedPoints : 1
     }
+    
     
     // Berechnet die Anzahl der Punkte pro Zeile/Spalte im Grid
     var gridSize: Int {
         return currentLevel
     }
+    
+    func levelUp() {
+        currentLevel += 1
+    }
+    
+    func updateHighscoreIfNecessary(entry: HistoryEntry) {
+        let score = Int(entry.score)
+        if score > highscore {
+            saveHighscore(newScore: score)
+            highscore = score
+        }
+    }
+    
+    func incrementPoints() {
+        points += 1
+        
+        print("Current points: \(points), Target points: \(targetPoints)")
+        
+        if points >= targetPoints {
+            currentLevel += 1
+            print("Level up! New level: \(currentLevel)")
+        }
+        
+        // Highscore Logik
+        if points > highscore {
+            highscore = points
+            saveHighscore(newScore: highscore)
+            
+            // updateHighscoreIfNecessary(entry:) aufrufen
+            if let currentEntry = historyEntryManager.currentHistoryEntry {
+                updateHighscoreIfNecessary(entry: currentEntry) // Aufruf innerhalb von GameState
+            }
+        }
+        
+        // History Entry aktualisieren
+        historyEntryManager.updateHistoryEntry(with: points)
+    }
+    
     
     // Funktion zum Laden des aktuellen Punktestands aus Core Data
     func loadPointsFromCoreData(context: NSManagedObjectContext) {
@@ -67,9 +106,10 @@ class GameState: ObservableObject {
     func saveHighscore(newScore: Int) {
         let newHighscore = Highscore(context: viewContext)
         newHighscore.score = Int64(newScore)
-        
+
         do {
             try viewContext.save()
+            self.highscore = newScore // highscore aktualisieren
         } catch {
             // Fehlerbehandlung
         }
@@ -88,4 +128,4 @@ class GameState: ObservableObject {
         }
     }
 }
- 
+
