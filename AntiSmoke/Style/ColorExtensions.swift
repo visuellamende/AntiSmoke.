@@ -8,15 +8,16 @@
 import SwiftUI
 
 extension Color {
-    static let retroBeige = Color(red: 248/255, green: 237/255, blue: 217/255)
-    static let retroOrange = Color(red: 240/255, green: 190/255, blue: 73/255)
-    static let retroRed = Color(red: 221/255, green: 92/255, blue: 54/255)
-    static let retroDarkGray = Color(red: 70/255, green: 60/255, blue: 60/255)
-    static let retroLightGray = Color(red: 158/255, green: 145/255, blue: 145/255)
     static let bhBlue = Color(red: 0/255, green: 121/255, blue: 198/255)
     static let bhRed = Color(red: 240/255, green: 89/255, blue: 71/255)
+    static let bhGreen = Color(red: 110/255, green: 117/255, blue: 87/255)
     static let bhYellow = Color(red: 255/255, green: 214/255, blue: 65/255)
-    static let bhWhite = Color(red: 250/255, green: 250/255, blue: 250/255)
+    static let bhWhite = Color(red: 229/255, green: 229/255, blue: 229/255)
     static let bhBlack = Color(red: 38/255, green: 38/255, blue: 38/255)
-
+    static let bhWhiteLight = Color(red: 255/255, green: 255/255, blue: 255/255)
+    static let bhWhiteShadow = Color(red: 128/255, green: 128/255, blue: 128/255)
+    static let bhBlueLight = Color(red: 72/255, green: 174/255, blue: 254/255)
+    static let bhBlueShadow = Color(red: 0/255, green: 55/255, blue: 90/255)
+    static let bhBlueDigitShadow = Color(red: 75/255, green: 112/255, blue: 136/255)
+    static let bhBlueDigitLight = Color(red: 212/255, green: 238/255, blue: 255/255)
 }

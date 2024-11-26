@@ -16,7 +16,7 @@ struct BauhausToggleStyle: ToggleStyle {
 
                 ZStack {
                     RoundedRectangle(cornerRadius: 15) // Hintergrund
-                        .fill(.white)
+                        .fill(Color.bhWhite)
                         .frame(width: 96, height: 48)
                         .overlay(
                             RoundedRectangle(cornerRadius: 15)

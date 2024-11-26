@@ -12,26 +12,23 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @State private var showTimer = false
     @State private var showHistory = false
-
-    @StateObject private var initializer = Initializer(viewContext: PersistenceController.shared.container.viewContext) // Initializer verwenden
-
+    
+    @StateObject private var initializer = Initializer(viewContext: PersistenceController.shared.container.viewContext)
 
     var body: some View {
         ZStack {
             Color.bhWhite.ignoresSafeArea()
-
+            
             VStack {
                 HStack {
                     Spacer()
-                    Toggle(isOn: $showHistory) {
-                        // Leere Beschriftung, nur Icons
-                    }
-                    .toggleStyle(BauhausToggleStyle())
-                    .labelsHidden()
+                    
+                    CustomToggle(width: 120, height: 60, toggleWidthOffset: 8, cornerRadius: 8, padding: 8, isToggled: $showHistory)
+                    
                     Spacer()
                 }
                 .padding()
-
+                
                 GeometryReader { geometry in
                     HStack(spacing: 0) {
                         StartseiteView(initializer: initializer, showTimer: $showTimer, viewContext: viewContext)
