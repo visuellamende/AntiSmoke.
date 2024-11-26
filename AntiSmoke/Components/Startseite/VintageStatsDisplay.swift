@@ -8,18 +8,39 @@
 import Foundation
 import SwiftUI
 
+/// Eine View, die Statistiken im Vintage-Stil anzeigt.
 struct VintageStatsDisplay: View {
+    /// Der Eckenradius des Displays.
     var cornerRadius: CGFloat
+    
+    /// Der Eckenradius des Rahmens.
     var frameCornerRadius: CGFloat
+    
+    /// Die Hauptfarbe des Hintergrunds.
     var mainColor: Color
+    
+    /// Die Farbe des dunklen Schattens.
     var darkShadowColor: Color
+    
+    /// Die Farbe des hellen Schattens.
     var lightShadowColor: Color
+    
+    /// Die Breite des Displays.
     var width: CGFloat
+    
+    /// Die Höhe des Displays.
     var height: CGFloat
+    
+    /// Das aktuelle Level.
     var level: Int
+    
+    /// Die aktuellen Punkte.
     var points: Int
+    
+    /// Der Highscore.
     var highscore: Int
     
+    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             // Basis Licht und Schatten außen
@@ -28,12 +49,12 @@ struct VintageStatsDisplay: View {
                 .shadow(color: lightShadowColor, radius: 8, x: -8, y: -8)
                 .shadow(color: darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8)
                 .frame(width: width, height: height)
-            
+
             // Maske für Licht und Schatten
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(mainColor)
                 .frame(width: width, height: height)
-            
+
             // Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(
@@ -47,12 +68,12 @@ struct VintageStatsDisplay: View {
                     )
                 )
                 .frame(width: width, height: height)
-            
+
             // Maske für Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(mainColor)
                 .frame(width: width - 12, height: height - 12)
-            
+
             // Display und Tiefeneffekte
             ZStack {
                 // Punkteanzeige
@@ -60,11 +81,11 @@ struct VintageStatsDisplay: View {
                     VStack {
                         Spacer()
                         ZStack {
-                            HStack(spacing: 20) { // HStack ersetzt die ZStacks
-                                    VintageStatView(value: level, label: "Level")
-                                    VintageStatView(value: points, label: "Punkte")
-                                    VintageStatView(value: highscore, label: "Highscore")
-                                }
+                            HStack(spacing: 20) {
+                                VintageStatView(value: level, label: "Level") // Anzeige des Levels
+                                VintageStatView(value: points, label: "Punkte") // Anzeige der Punkte
+                                VintageStatView(value: highscore, label: "Highscore") // Anzeige des Highscores
+                            }
                             .frame(width: geometry.size.width, alignment: .center)
 
                         }
@@ -73,13 +94,11 @@ struct VintageStatsDisplay: View {
                 }
                 .frame(width: width - 12, height: height - 12)
 
-                
-                
                 // Glaseffekt in Grün
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(Color.bhGreen.opacity(0.3))
                     .frame(width: width - 12, height: height - 12)
-                
+
                 // Leichte Spiegelung vom Licht
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(
@@ -93,7 +112,7 @@ struct VintageStatsDisplay: View {
                         )
                     )
                     .frame(width: width - 12, height: height - 12)
-                
+
                     .overlay(
                         ZStack {
                             // RoundedRectangles für den Tiefeneffekt

@@ -8,17 +8,36 @@
 import Foundation
 import SwiftUI
 
+/// Eine View, die Text im Vintage-Stil mit Reflektionen anzeigt.
 struct VintageTextView: View {
+    /// Der Eckenradius des Displays.
     var cornerRadius: CGFloat
+    
+    /// Der Eckenradius des Rahmens.
     var frameCornerRadius: CGFloat
+    
+    /// Die Hauptfarbe des Hintergrunds.
     var mainColor: Color
+    
+    /// Die Farbe des dunklen Schattens.
     var darkShadowColor: Color
+    
+    /// Die Farbe des hellen Schattens.
     var lightShadowColor: Color
+    
+    /// Die Breite des Displays.
     var width: CGFloat
+    
+    /// Die Höhe des Displays.
     var height: CGFloat
+    
+    /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
+    
+    /// Der GameState, der die aktuellen Punkte enthält.
     @ObservedObject var gameState: GameState
     
+    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             // Basis Licht und Schatten außen
@@ -27,13 +46,12 @@ struct VintageTextView: View {
                 .shadow(color: lightShadowColor, radius: 8, x: -8, y: -8)
                 .shadow(color: darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8)
                 .frame(width: width, height: height)
-            
+
             // Maske für Licht und Schatten
             RoundedRectangle(cornerRadius: frameCornerRadius)
-                .fill(mainColor) // Hier wird fill angewendet
+                .fill(mainColor)
                 .frame(width: width, height: height)
-            
-            
+
             // Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(
@@ -47,13 +65,12 @@ struct VintageTextView: View {
                     )
                 )
                 .frame(width: width, height: height)
-            
+
             // Maske für Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
-                .fill(mainColor) // Hier wird fill angewendet
+                .fill(mainColor)
                 .frame(width: width - 12, height: height - 12)
-            
-            
+
             // Display und Tiefeneffekte
             ZStack {
                 // Textanzeige
@@ -62,19 +79,19 @@ struct VintageTextView: View {
                     .frame(width: width - 12, height: height - 12)
                     .overlay(
                         VStack(alignment: .leading) {
-                            MotivationTextView(textModell: textModell, gameState: gameState)
+                            MotivationTextView(textModell: textModell, gameState: gameState) // Anzeige des Motivationstextes
                                 .padding(20)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Spacer()
                         }
                     )
-                // Glaseffekt in Grün
+                    // Glaseffekt in Grün
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius)
                             .fill(Color.bhGreen.opacity(0.3))
                             .frame(width: width - 12, height: height - 12)
                     )
-                // Leichte Spiegelung vom Licht
+                    // Leichte Spiegelung vom Licht
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius)
                             .fill(

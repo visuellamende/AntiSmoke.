@@ -8,16 +8,33 @@
 import Foundation
 import SwiftUI
 
+/// Eine View, die eine Anzeige im Vintage-Stil mit Punkten darstellt.
 struct VintageDisplayView: View {
+    /// Der Eckenradius des Displays.
     var cornerRadius: CGFloat
+    
+    /// Der Eckenradius des Rahmens.
     var frameCornerRadius: CGFloat
+    
+    /// Die Hauptfarbe des Hintergrunds.
     var mainColor: Color
+    
+    /// Die Farbe des dunklen Schattens.
     var darkShadowColor: Color
+    
+    /// Die Farbe des hellen Schattens.
     var lightShadowColor: Color
+    
+    /// Die Breite des Displays.
     var width: CGFloat
+    
+    /// Die Höhe des Displays.
     var height: CGFloat
+    
+    /// Die anzuzeigenden Punkte.
     var points: Int
     
+    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             // Basis Licht und Schatten außen
@@ -26,12 +43,12 @@ struct VintageDisplayView: View {
                 .shadow(color: lightShadowColor, radius: 8, x: -8, y: -8)
                 .shadow(color: darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8)
                 .frame(width: width, height: height)
-            
+
             // Maske für Licht und Schatten
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(mainColor)
                 .frame(width: width, height: height)
-            
+
             // Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(
@@ -45,12 +62,12 @@ struct VintageDisplayView: View {
                     )
                 )
                 .frame(width: width, height: height)
-            
+
             // Maske für Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(mainColor)
                 .frame(width: width - 12, height: height - 12)
-            
+
             // Display und Tiefeneffekte
             ZStack {
                 // Punkteanzeige
@@ -60,7 +77,7 @@ struct VintageDisplayView: View {
                         ZStack {
                             HStack(spacing: 0) {
                                 ForEach(0..<String(points).count, id: \.self) { _ in
-                                    Text("0")
+                                    Text("0") // Platzhalter für jede Ziffer
                                         .font(.custom("DigitalNumbers-Regular", size: 60))
                                         .foregroundColor(.bhBlack.opacity(0.1))
                                 }
@@ -68,12 +85,12 @@ struct VintageDisplayView: View {
                             .frame(width: geometry.size.width, alignment: .center)
 
                             ZStack { // Zusätzlicher ZStack für die Punkteanzeige
-                                Text("\(points)")
+                                Text("\(points)") // Anzeige der Punkte
                                     .font(.custom("DigitalNumbers-Regular", size: 60))
                                     .foregroundColor(.bhBlack)
                                     .frame(alignment: .trailing)
                             }
-                            .frame(width: geometry.size.width, alignment: .center) // Zentriert den zusätzlichen ZStack
+                            .frame(width: geometry.size.width, alignment: .center)
                         }
                         Spacer()
                     }
@@ -81,12 +98,11 @@ struct VintageDisplayView: View {
                 .frame(width: width - 12, height: height - 12)
                 .offset(y: -4)
                 
-                
                 // Glaseffekt in Grün
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(Color.bhGreen.opacity(0.3))
                     .frame(width: width - 12, height: height - 12)
-                
+
                 // Leichte Spiegelung vom Licht
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(
@@ -100,7 +116,7 @@ struct VintageDisplayView: View {
                         )
                     )
                     .frame(width: width - 12, height: height - 12)
-                
+
                     .overlay(
                         ZStack {
                             // RoundedRectangles für den Tiefeneffekt

@@ -8,15 +8,26 @@
 import SwiftUI
 import CoreData
 
+/// Verwaltet die Historie-Einträge der Anwendung.
 class HistoryEntryManager: ObservableObject {
+    /// Der aktuell bearbeitete HistoryEntry.
     @Published var currentHistoryEntry: HistoryEntry?
+    
+    /// Der ViewContext für Core Data Operationen.
     private let viewContext: NSManagedObjectContext
+    
+    /// Die ID des letzten HistoryEntry, gespeichert in AppStorage.
     @AppStorage("lastHistoryEntryID") private var lastHistoryEntryID: Int = 0
 
+    /// Initialisiert den HistoryEntryManager.
+    /// - Parameter viewContext: Der ViewContext für Core Data Operationen.
     init(viewContext: NSManagedObjectContext) {
         self.viewContext = viewContext
         lastHistoryEntryID = loadLastHistoryEntryID() + 1
     }
+
+    /// Setzt die Punkte eines HistoryEntry zurück und speichert die Änderungen.
+    /// - Parameter points: Die neuen Punkte für den HistoryEntry.
     func resetPoints(with points: Int) {
         if let currentEntry = currentHistoryEntry {
             currentEntry.score = Int32(points)
@@ -25,13 +36,15 @@ class HistoryEntryManager: ObservableObject {
             do {
                 try viewContext.save()
             } catch {
-                print("Fehler beim Speichern des HistoryEntry in resetPoints: \(error)")
+                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
             }
 
-            currentHistoryEntry = nil  // currentHistoryEntry zurücksetzen
+            currentHistoryEntry = nil
         }
     }
 
+    /// Erstellt einen neuen HistoryEntry und speichert ihn.
+    /// - Parameter points: Die Punkte für den neuen HistoryEntry.
     func createNewHistoryEntry(with points: Int) {
         let newEntry = HistoryEntry(context: viewContext)
         newEntry.timestamp = Date()
@@ -42,12 +55,13 @@ class HistoryEntryManager: ObservableObject {
             lastHistoryEntryID += 1
             currentHistoryEntry = newEntry
             try viewContext.save()
-            print("Neuer HistoryEntry erstellt und gespeichert mit ID: \(newEntry.entryID) und Punktzahl: \(newEntry.score)")
         } catch {
-            print("Fehler beim Speichern des HistoryEntry in createNewHistoryEntry: \(error)") // Fehlermeldung ausgeben
+            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
         }
     }
 
+    /// Aktualisiert den aktuellen HistoryEntry und speichert die Änderungen.
+    /// - Parameter points: Die neuen Punkte für den HistoryEntry.
     func updateHistoryEntry(with points: Int) {
         if let currentEntry = currentHistoryEntry {
             currentEntry.endTime = Date()
@@ -55,16 +69,17 @@ class HistoryEntryManager: ObservableObject {
 
             do {
                 try viewContext.save()
-                print("HistoryEntry aktualisiert mit Endzeit: \(currentEntry.endTime!) und Score: \(currentEntry.score)")
-                currentHistoryEntry = nil // currentHistoryEntry zurücksetzen
+                currentHistoryEntry = nil
             } catch {
-                print("Fehler beim Aktualisieren des HistoryEntry in updateHistoryEntry: \(error)") // Fehlermeldung ausgeben
+                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
             }
         } else {
-            print("Kein aktueller HistoryEntry zum Aktualisieren gefunden.")
+            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
         }
     }
     
+    /// Lädt die ID des letzten HistoryEntry aus Core Data.
+    /// - Returns: Die ID des letzten HistoryEntry.
     private func loadLastHistoryEntryID() -> Int {
         let fetchRequest: NSFetchRequest<HistoryEntry> = HistoryEntry.fetchRequest()
         fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \HistoryEntry.entryID, ascending: false)]
@@ -78,14 +93,16 @@ class HistoryEntryManager: ObservableObject {
                 return 0
             }
         } catch {
-            print("Fehler beim Laden der letzten HistoryEntryID: \(error)")
+            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
             return 0
         }
     }
     
+    /// Beendet eine Serie und speichert den aktuellen HistoryEntry.
+    /// - Parameters:
+    ///   - grund: Der Grund für das Beenden der Serie.
+    ///   - punkte: Die erreichten Punkte.
     func beendeSerie(grund: String, punkte: Int) {
-        print("beendeSerie Funktion aufgerufen")
-
         if let currentEntry = currentHistoryEntry {
             currentEntry.endTime = Date()
             currentEntry.note = grund
@@ -93,10 +110,9 @@ class HistoryEntryManager: ObservableObject {
 
             do {
                 try viewContext.save()
-                print("HistoryEntry aktualisiert und gespeichert")
                 currentHistoryEntry = nil
             } catch {
-                print("Fehler beim Speichern des HistoryEntry in beendeSerie: \(error)")
+                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
             }
         } else {
             // Überprüfe, ob bereits ein Eintrag mit endTime == nil existiert
@@ -105,12 +121,12 @@ class HistoryEntryManager: ObservableObject {
             do {
                 let existingEntries = try viewContext.fetch(fetchRequest)
                 if existingEntries.isEmpty {
-                    createNewHistoryEntry(with: punkte)  // Neuen Eintrag erstellen, nur wenn keiner mit endTime == nil existiert
+                    createNewHistoryEntry(with: punkte)
                 }
-                currentHistoryEntry?.note = grund  // Note im neuen Eintrag setzen
+                currentHistoryEntry?.note = grund
             } catch {
-                print("Fehler beim Abrufen von HistoryEntry in beendeSerie: \(error)")
+                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
             }
         }
     }
-    }
+}

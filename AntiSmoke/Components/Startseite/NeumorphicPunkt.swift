@@ -8,14 +8,19 @@
 import Foundation
 import SwiftUI
 
+/// Eine View, die einen Punkt im neumorphischen Stil darstellt.
 struct NeumorphicPunkt: View {
+    /// Die Größe des Punktes.
     let size: CGFloat
+    
+    /// Die Farbe des Punktes.
     let color: Color
 
+    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             Circle() // Hintergrundkreis
-                .fill(color == .bhBlack ? .bhWhite : color)
+                .fill(color == .bhBlack ? .bhWhite : color) // Weißen Hintergrund für schwarze Punkte verwenden
                 .frame(width: size, height: size)
 
             // Schattenfarben basierend auf der Punktfarbe auswählen

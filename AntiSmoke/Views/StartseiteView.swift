@@ -8,116 +8,132 @@
 import SwiftUI
 import CoreData
 
+/// Die View für die Startseite der Anwendung.
 struct StartseiteView: View {
+    /// Der GameState, der den Spielzustand verwaltet.
     @StateObject var gameState: GameState
-    @StateObject private var textModell: TextModell
-    @StateObject private var historyEntryManager: HistoryEntryManager
-    @State private var highscore: Int = 0
-    @State private var showReflectionsView = false
-    @State private var showMotivationsView = false
-    @Environment(\.managedObjectContext) private var viewContext
-    @State private var punkteGridHeight: CGFloat = 0
     
+    /// Das TextModell, das die Texte enthält.
+    @StateObject private var textModell: TextModell
+    
+    /// Der HistoryEntryManager, der die History-Einträge verwaltet.
+    @StateObject private var historyEntryManager: HistoryEntryManager
+    
+    /// Der Highscore des Spielers.
+    @State private var highscore: Int = 0
+    
+    /// Gibt an, ob die ReflectionsView angezeigt werden soll.
+    @State private var showReflectionsView = false
+    
+    /// Gibt an, ob die MotivationsView angezeigt werden soll.
+    @State private var showMotivationsView = false
+    
+    /// Der Umgebungs-ViewContext für Core Data Operationen.
+    @Environment(\.managedObjectContext) private var viewContext
+    
+    /// Die Höhe des oberen Bereichs mit den Statistiken.
     private let topSectionHeight: CGFloat = 60
     
+    /// Initialisiert die StartseiteView.
+    /// - Parameters:
+    ///   - initializer: Der Initializer für den GameState und HistoryEntryManager.
+    ///   - showTimer: Ein Binding, das angibt, ob der Timer angezeigt werden soll.
+    ///   - viewContext: Der ViewContext für Core Data Operationen.
     init(initializer: Initializer, showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
         self._gameState = StateObject(wrappedValue: initializer.gameState)
         self._textModell = StateObject(wrappedValue: TextModell())
         self._historyEntryManager = StateObject(wrappedValue: initializer.historyEntryManager)
-        print("TextModell wurde initialisiert.")
     }
     
+    /// Erstellt den Body der View.
     var body: some View {
-            ZStack {
-                Color.bhWhite.ignoresSafeArea()
+        ZStack {
+            Color.bhWhite.ignoresSafeArea() // Hintergrundfarbe festlegen
 
-                GeometryReader { geometry in
-                    VStack(spacing: 5) {
-
-                        VStack(spacing: 0) {
-                            VintageStatsDisplay(
-                                cornerRadius: 8,
-                                frameCornerRadius: 12,
-                                mainColor: .bhWhite,
-                                darkShadowColor: .bhWhiteShadow,
-                                lightShadowColor: .bhWhiteLight,
-                                width: geometry.size.width * 0.8,
-                                height: 100,
-                                level: gameState.currentLevel,
-                                points: gameState.points,
-                                highscore: gameState.highscore
-                            )
-                            .frame(height: topSectionHeight) // Höhe des oberen Bereichs festlegen
-                            .padding()
-                        }
-                        .frame(height: 100)
-                        .frame(maxWidth: .infinity)
-                        .padding(.bottom, 8)
-                        
-                        Spacer()
-
-                        VStack(spacing: 0) {
-                            PunkteGrid(gameState: gameState, gridWidth: geometry.size.width * 0.8)
-                        }
-                        .frame(height: geometry.size.width * 0.8)
-                        .frame(maxWidth: .infinity)
-                        
-                        Spacer()
-
-                        VStack {
-                            ButtonBereich(
-                                gameState: gameState,
-                                showMotivationsView: $showMotivationsView,
-                                onIncrementPoints: {
-                                    print("incrementPoints() in StartseiteView wird aufgerufen")
-                                    gameState.incrementPoints()
-                                },
-                                onRauchenEingabe: {
-                                    showReflectionsView = true
-                                },
-                                buttonWidth: geometry.size.width * 0.8
-                            )
-                            .padding()
-                            .background(GeometryReader { buttonGeometry in
-                                Color.clear.preference(key: ViewHeightKey.self, value: buttonGeometry.size.height)
-                            })
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.bottom)
-                        .onPreferenceChange(ViewHeightKey.self) { buttonHeight in
-                            // Hier die Höhe des PunkteGrid nicht mehr explizit setzen
-                            print("buttonHeight: \(buttonHeight)") // Zur Überprüfung
-                        }
+            GeometryReader { geometry in
+                VStack(spacing: 5) {
+                    VStack(spacing: 0) {
+                        VintageStatsDisplay(
+                            cornerRadius: 8,
+                            frameCornerRadius: 12,
+                            mainColor: .bhWhite,
+                            darkShadowColor: .bhWhiteShadow,
+                            lightShadowColor: .bhWhiteLight,
+                            width: geometry.size.width * 0.8,
+                            height: 100,
+                            level: gameState.currentLevel,
+                            points: gameState.points,
+                            highscore: gameState.highscore
+                        ) // Anzeige der Statistiken im Vintage-Stil
+                        .frame(height: topSectionHeight)
+                        .padding()
                     }
-                }
-                .fullScreenCover(isPresented: $showReflectionsView) {
-                    ReflectionsView(gameState: gameState)
-                        .environmentObject(historyEntryManager)
-                }
-                .fullScreenCover(isPresented: $showMotivationsView) {
-                    MotivationsView(textModell: textModell, gameState: gameState)
-                }
-                .onAppear {
-                    highscore = gameState.loadHighscore()
-                    if let currentEntry = historyEntryManager.currentHistoryEntry {
-                        gameState.updateHighscoreIfNecessary(entry: currentEntry) // Aufruf über gameState
+                    .frame(height: 100)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 8)
+                    
+                    Spacer()
+
+                    VStack(spacing: 0) {
+                        PunkteGrid(gameState: gameState, gridWidth: geometry.size.width * 0.8) // Anzeige des Punkte-Grids
                     }
-                    ladeFortschritt()
-                }
-                .onChange(of: gameState.points) { _, newPoints in
-                    print("onChange triggered with newPoints: \(newPoints)")
-                    speichereFortschritt()
+                    .frame(height: geometry.size.width * 0.8)
+                    .frame(maxWidth: .infinity)
+                    
+                    Spacer()
+
+                    VStack {
+                        ButtonBereich(
+                            gameState: gameState,
+                            showMotivationsView: $showMotivationsView,
+                            onIncrementPoints: {
+                                gameState.incrementPoints() // Aktion für den "Nicht Rauchen"-Button
+                            },
+                            onRauchenEingabe: {
+                                showReflectionsView = true // Aktion für den "Rauchen"-Button
+                            },
+                            buttonWidth: geometry.size.width * 0.8
+                        ) // Anzeige der Buttons
+                        .padding()
+                        .background(GeometryReader { buttonGeometry in
+                            Color.clear.preference(key: ViewHeightKey.self, value: buttonGeometry.size.height) // Höhe des ButtonBereichs messen
+                        })
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom)
+                    .onPreferenceChange(ViewHeightKey.self) { buttonHeight in
+                        // Hier die Höhe des PunkteGrid nicht mehr explizit setzen
+                    }
                 }
             }
+            .fullScreenCover(isPresented: $showReflectionsView) {
+                ReflectionsView(gameState: gameState) // Anzeige der ReflectionsView
+                    .environmentObject(historyEntryManager)
+            }
+            .fullScreenCover(isPresented: $showMotivationsView) {
+                MotivationsView(textModell: textModell, gameState: gameState) // Anzeige der MotivationsView
+            }
+            .onAppear {
+                highscore = gameState.loadHighscore() // Highscore laden
+                if let currentEntry = historyEntryManager.currentHistoryEntry {
+                    gameState.updateHighscoreIfNecessary(entry: currentEntry)
+                }
+                ladeFortschritt() // Fortschritt laden
+            }
+            .onChange(of: gameState.points) { _, newPoints in
+                speichereFortschritt() // Fortschritt speichern
+            }
         }
+    }
     
-    
+    /// Speichert den aktuellen Fortschritt (Punkte und Level) in UserDefaults.
     func speichereFortschritt() {
         let defaults = UserDefaults.standard
         defaults.set(gameState.points, forKey: "gespeicherterPunktestand")
         defaults.set(gameState.currentLevel, forKey: "gespeichertesLevel")
     }
     
+    /// Lädt den gespeicherten Fortschritt (Punkte und Level) aus UserDefaults.
     func ladeFortschritt() {
         let defaults = UserDefaults.standard
         let gespeicherterPunktestand = defaults.integer(forKey: "gespeicherterPunktestand")
@@ -125,23 +141,19 @@ struct StartseiteView: View {
 
         gameState.points = gespeicherterPunktestand
 
-        // currentLevel nur laden, wenn der gespeicherte Wert größer als 0 ist
         if gespeichertesLevel > 0 {
             gameState.currentLevel = gespeichertesLevel
         }
     }
     
-    
+    /// Ein PreferenceKey, um die Höhe einer View zu messen.
     struct ViewHeightKey: PreferenceKey {
         static var defaultValue: CGFloat { 0 }
         static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
             value = nextValue()
-            
         }
     }
-    
 }
-
 
 
 

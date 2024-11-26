@@ -7,16 +7,23 @@
 
 import SwiftUI
 
+/// Eine View, die ein Grid aus Punkten im neumorphischen Stil darstellt.
 struct PunkteGrid: View {
+    /// Der GameState, der die Anzahl der Punkte und die Zielpunktzahl enthält.
     @ObservedObject var gameState: GameState
-    let gridWidth: CGFloat // Übergebene Breite
-    private let maxPunktGroesse: CGFloat = 150 // Maximale Punktgröße
+    
+    /// Die Breite des Grids.
+    let gridWidth: CGFloat
+    
+    /// Die maximale Größe eines Punktes.
+    private let maxPunktGroesse: CGFloat = 150
 
+    /// Erstellt den Body der View.
     var body: some View {
-        let numColumns = Int(floor(sqrt(Double(gameState.targetPoints))))
-        let numRows = numColumns
+        let numColumns = Int(floor(sqrt(Double(gameState.targetPoints)))) // Anzahl der Spalten berechnen
+        let numRows = numColumns // Anzahl der Zeilen entspricht der Anzahl der Spalten
 
-        let gridSpacing = calculateGridSpacing(numColumns: numColumns, gridWidth: gridWidth)
+        let gridSpacing = calculateGridSpacing(numColumns: numColumns, gridWidth: gridWidth) // Abstand zwischen den Punkten berechnen
 
         // Berechne die tatsächliche verfügbare Breite für das Grid,
         // unter Berücksichtigung des horizontalen Spacing
@@ -36,15 +43,21 @@ struct PunkteGrid: View {
         let gridHeight = CGFloat(numRows) * itemHeight
 
         VStack(spacing: 0) {
-                   LazyVGrid(columns: Array(repeating: GridItem(.fixed(itemSize), spacing: gridSpacing), count: numColumns), spacing: gridSpacing) {
-                       ForEach(0..<gameState.targetPoints, id: \.self) { index in
-                           NeumorphicPunkt(size: itemSize, color: index < gameState.points ? .bhBlue : .bhBlack)
-                       }
-                   }
-                   .frame(width: gridWidth, height: gridHeight)
-               }
-               .padding()
-           }
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(itemSize), spacing: gridSpacing), count: numColumns), spacing: gridSpacing) {
+                ForEach(0..<gameState.targetPoints, id: \.self) { index in
+                    NeumorphicPunkt(size: itemSize, color: index < gameState.points ? .bhBlue : .bhBlack) // Punkte anzeigen
+                }
+            }
+            .frame(width: gridWidth, height: gridHeight) // Größe des Grids festlegen
+        }
+        .padding() // Padding hinzufügen
+    }
+
+    /// Berechnet den Abstand zwischen den Punkten im Grid.
+    /// - Parameters:
+    ///   - numColumns: Die Anzahl der Spalten im Grid.
+    ///   - gridWidth: Die Breite des Grids.
+    /// - Returns: Den berechneten Abstand.
     private func calculateGridSpacing(numColumns: Int, gridWidth: CGFloat) -> CGFloat {
         // Berechne den Abstand basierend auf der Anzahl der Spalten und der Grid-Breite
         if numColumns <= 5 {

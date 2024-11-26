@@ -8,29 +8,39 @@
 import Foundation
 import SwiftUI
 
+/// Repräsentiert einen Punkt mit zugehörigen Textvarianten.
 struct Punkt: Decodable, Identifiable {
-    var id: UUID = UUID()  // Initialwert hier setzen
+    /// Die eindeutige ID des Punktes.
+    var id: UUID = UUID()
+    
+    /// Die Punktzahl.
     let punkte: Int
+    
+    /// Die Textvarianten für diesen Punkt.
     let varianten: [String]
 
+    /// Die CodingKeys für die Dekodierung aus JSON.
     enum CodingKeys: String, CodingKey {
         case punkte
         case varianten
     }
 }
 
+/// Verwaltet die Texte für das Spiel.
 class TextModell: ObservableObject {
+    /// Die geladenen Punkte mit Textvarianten.
     @Published var punkte: [Punkt] = []
 
-    // Statische Variable zum Speichern der geladenen Texte
+    /// Ein Cache für die geladenen Punkte.
     private static var cachedPunkte: [Punkt]?
 
+    /// Initialisiert das TextModell und lädt die Texte.
     init() {
         ladeTexte()
     }
 
+    /// Lädt die Texte aus der JSON-Datei.
     func ladeTexte() {
-
         // Überprüfen, ob die Texte bereits im Cache vorhanden sind
         if let cachedPunkte = TextModell.cachedPunkte {
             self.punkte = cachedPunkte
@@ -38,40 +48,34 @@ class TextModell: ObservableObject {
         }
 
         if let url = Bundle.main.url(forResource: "Texte", withExtension: "json") {
-            print("URL gefunden: \(url)") // URL ausgeben
-
             if let data = try? Data(contentsOf: url) {
-                print("Daten geladen") // Bestätigung des Ladens
-
                 let decoder = JSONDecoder()
                 do {
                     let jsonData = try decoder.decode([String: [Punkt]].self, from: data)
                     if let punkteData = jsonData["punkte"] {
                         self.punkte = punkteData
-
                         // Texte im Cache speichern
                         TextModell.cachedPunkte = punkteData
-                        print("Texte wurden geladen: \(punkte)")
                     }
                 } catch {
-                    print("Fehler beim Dekodieren der JSON-Daten: \(error)") // Fehler ausgeben
+                    // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
                 }
             } else {
-                print("Fehler beim Laden der Daten") // Fehlermeldung, falls Daten nicht geladen werden können
+                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
             }
         } else {
-            print("URL nicht gefunden") // Fehlermeldung, falls die URL nicht gefunden wird
+            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
         }
     }
 
+    /// Liefert einen zufälligen Text für die aktuelle Punktzahl.
+    /// - Parameter gameState: Der aktuelle Spielzustand.
+    /// - Returns: Einen zufälligen Text.
     func textFuerAktuelleStufe(gameState: GameState) -> String {
         let aktuelleStufe = gameState.points
-        print("textFuerAktuelleStufe called with gameState.points: \(aktuelleStufe)")
         if aktuelleStufe > 0 && aktuelleStufe <= punkte.count {
             let varianten = punkte[aktuelleStufe - 1].varianten
-            let text = varianten.randomElement() ?? "Bleib stark!"
-            print("Ausgewählter Text: \(text)")
-            return text
+            return varianten.randomElement() ?? "Bleib stark!"
         } else {
             return "Du bist ein Vorbild!"
         }

@@ -9,12 +9,18 @@ import Foundation
 import CoreData
 import SwiftUI
 
+/// Eine Klasse, die den `GameState` und den `HistoryEntryManager` initialisiert.
 class Initializer: ObservableObject {
+    /// Der initialisierte GameState.
     @Published var gameState: GameState
-    let historyEntryManager: HistoryEntryManager // Property für historyEntryManager hinzufügen
+    
+    /// Der initialisierte HistoryEntryManager.
+    let historyEntryManager: HistoryEntryManager
 
+    /// Initialisiert den `Initializer`.
+    /// - Parameter viewContext: Der ViewContext für Core Data Operationen.
     init(viewContext: NSManagedObjectContext) {
-        self.historyEntryManager = HistoryEntryManager(viewContext: viewContext) // historyEntryManager erstellen
+        self.historyEntryManager = HistoryEntryManager(viewContext: viewContext)
         gameState = GameState(historyEntryManager: historyEntryManager, viewContext: viewContext)
     }
 }
