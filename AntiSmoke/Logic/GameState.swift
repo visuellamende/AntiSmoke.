@@ -56,13 +56,15 @@ class GameState: ObservableObject {
     
     func incrementPoints() {
         points += 1
-        
         print("Current points: \(points), Target points: \(targetPoints)")
-        
+
         if points >= targetPoints {
-            currentLevel += 1
+            currentLevel += 1 // Level erhöhen, wenn targetPoints erreicht sind
             print("Level up! New level: \(currentLevel)")
         }
+
+        print("After - Current points: \(points), Target points: \(targetPoints), Current Level: \(currentLevel)")
+
         
         // Highscore Logik
         if points > highscore {
