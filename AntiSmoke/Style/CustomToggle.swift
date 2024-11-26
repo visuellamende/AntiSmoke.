@@ -8,26 +8,41 @@
 import Foundation
 import SwiftUI
 
+/// Ein benutzerdefinierter Toggle-Schalter mit animiertem Icon.
 struct CustomToggle: View {
+    /// Die Breite des Toggles.
     let width: CGFloat
+    
+    /// Die Höhe des Toggles.
     let height: CGFloat
+    
+    /// Der Offset für die Breite des Schalters.
     let toggleWidthOffset: CGFloat
+    
+    /// Der Eckenradius des Toggles.
     let cornerRadius: CGFloat
-    let padding:
- CGFloat
+    
+    /// Der Padding-Wert innerhalb des Schalters.
+    let padding: CGFloat
 
+    /// Ein Binding, das den Zustand des Toggles angibt.
     @Binding var isToggled: Bool
+    
+    /// Die Breite des Schalters.
     @State var switchWidth: CGFloat = 0.0
+    
+    /// Gibt an, ob das Icon angezeigt werden soll.
     @State private var showIcon: Bool = false
 
+    /// Erstellt den Body des Toggles.
     var body: some View {
         ZStack {
-            // DeepConcaveView als Hintergrund
+            // Hintergrund mit Tiefeneffekt
             DeepConcaveView(cornerRadius: cornerRadius, mainColor: .bhWhite, darkShadowColor: .bhWhiteShadow, lightShadowColor: .bhWhiteLight)
                 .frame(width: width, height: height)
 
             HStack {
-                // Icons mit angepasster Farbe und Opacity
+                // Icons für die beiden Zustände
                 Image(systemName: "house.fill")
                     .foregroundColor(.bhBlack.opacity(0.5))
                     .padding(3)
@@ -52,19 +67,19 @@ struct CustomToggle: View {
                     RoundedRectangle(cornerRadius: cornerRadius)
                         .padding(padding)
                         .frame(width: switchWidth + toggleWidthOffset, height: height)
-                        .animation(.easeInOut(duration:
- 0.3), value: isToggled)
+                        .animation(.easeInOut(duration: 0.3), value: isToggled)
                         .foregroundColor(.bhWhite)
                         .shadow(color: Color.bhWhiteLight, radius: 1, x: -2, y: -2)
                         .shadow(color: Color.bhWhiteShadow, radius: 1, x: 2, y: 2)
                         .onChange(of: isToggled) { _, _ in
-                                                    showIcon = false
-                                                    // Passe den Wert hier an, bis das Timing passt
-                                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                                                        showIcon = true
-                                                    }
+                            showIcon = false
+                            // Verzögerung, bevor das Icon angezeigt wird
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                                showIcon = true
+                            }
                         }
 
+                    // Anzeige des entsprechenden Icons
                     if isToggled {
                         Image(systemName: "list.bullet.rectangle.portrait.fill")
                             .foregroundColor(.bhBlack)
@@ -97,10 +112,11 @@ struct CustomToggle: View {
     }
 }
 
+/// Ein Modifier, der eine Aktion ausführt, wenn eine Animation abgeschlossen ist.
 struct AnimationCompletionObserver: AnimatableModifier {
     @State private var animationProgress: CGFloat = 0
     private let onCompletion: () -> Void
-    @State private var hasCompleted = false // Variable, um zu verfolgen, ob die Animation abgeschlossen wurde
+    @State private var hasCompleted = false
 
     var animatableData: CGFloat {
         get { animationProgress }
@@ -114,15 +130,15 @@ struct AnimationCompletionObserver: AnimatableModifier {
     func body(content: Content) -> some View {
         content
             .onAppear {
-                hasCompleted = false // Zurücksetzen beim Start der Animation
+                hasCompleted = false
                 withAnimation(.easeInOut(duration: 0.3)) {
                     animationProgress = 1
                 }
             }
             .onChange(of: animationProgress) { _, newValue in
-                if newValue > 0.95 && newValue < 1 && !hasCompleted { // Überprüfen, ob die Animation abgeschlossen wurde und noch nicht ausgelöst wurde
+                if newValue > 0.95 && newValue < 1 && !hasCompleted {
                     onCompletion()
-                    hasCompleted = true // Markieren, dass die Animation abgeschlossen wurde
+                    hasCompleted = true
                 }
             }
     }

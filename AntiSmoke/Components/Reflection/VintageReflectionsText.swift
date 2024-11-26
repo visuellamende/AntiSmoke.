@@ -8,16 +8,33 @@
 import Foundation
 import SwiftUI
 
+/// Eine View, die Text im Vintage-Stil mit Reflektionen anzeigt.
 struct VintageReflectionsText: View {
+    /// Der Eckenradius des Displays.
     var cornerRadius: CGFloat
+    
+    /// Der Eckenradius des Rahmens.
     var frameCornerRadius: CGFloat
+    
+    /// Die Hauptfarbe des Hintergrunds.
     var mainColor: Color
+    
+    /// Die Farbe des dunklen Schattens.
     var darkShadowColor: Color
+    
+    /// Die Farbe des hellen Schattens.
     var lightShadowColor: Color
+    
+    /// Die Breite des Displays.
     var width: CGFloat
+    
+    /// Die Höhe des Displays.
     var height: CGFloat
+    
+    /// Der GameState, der die aktuellen Punkte enthält.
     @ObservedObject var gameState: GameState
 
+    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             // Basis Licht und Schatten außen
@@ -59,7 +76,7 @@ struct VintageReflectionsText: View {
                     .frame(width: width - 12, height: height - 12)
                     .overlay(
                         VStack(alignment: .leading) {
-                            Text("Bist du dir sicher?") // Überschrift hinzufügen
+                            Text("Bist du dir sicher?")
                                 .font(.custom("PixeloidSans", size: 18))
                                 .foregroundColor(Color.bhBlack)
                                 .padding(EdgeInsets(top: 20, leading: 20, bottom: 0, trailing: 20))
@@ -76,7 +93,7 @@ struct VintageReflectionsText: View {
                             Spacer()
                         }
                     )
-                
+                    
                 // Glaseffekt in Grün
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius)

@@ -7,16 +7,22 @@
 
 import Foundation
 
+/// Eine Klasse, die den Zugriff auf UserDefaults für die App Group "group.eriklolies.AntiSmoke" verwaltet.
 class UserDefaultsManager {
-    static let shared = UserDefaultsManager() // Singleton-Instanz
+    /// Die Singleton-Instanz des UserDefaultsManagers.
+    static let shared = UserDefaultsManager()
 
-    private let userDefaults = UserDefaults(suiteName: "group.eriklolies.AntiSmoke")! // Force-Unwrap, da App Group vorhanden sein muss
+    /// Die UserDefaults für die App Group.
+    private let userDefaults = UserDefaults(suiteName: "group.eriklolies.AntiSmoke")!
 
-    // Funktionen zum Speichern und Laden von Werten
+    /// Speichert die Punkte in den UserDefaults.
+    /// - Parameter points: Die zu speichernden Punkte.
     func savePoints(points: Int) {
         userDefaults.set(points, forKey: "points")
     }
 
+    /// Lädt die Punkte aus den UserDefaults.
+    /// - Returns: Die geladenen Punkte.
     func loadPoints() -> Int {
         return userDefaults.integer(forKey: "points")
     }

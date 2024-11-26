@@ -8,20 +8,36 @@
 import SwiftUI
 import CoreData
 
+/// Eine View, die den Spielverlauf im Vintage-Stil anzeigt.
 struct VintageHistoryDisplay: View {
+    /// Der Eckenradius des Displays.
     var cornerRadius: CGFloat
+    
+    /// Der Eckenradius des Rahmens.
     var frameCornerRadius: CGFloat
+    
+    /// Die Hauptfarbe des Hintergrunds.
     var mainColor: Color
+    
+    /// Die Farbe des dunklen Schattens.
     var darkShadowColor: Color
+    
+    /// Die Farbe des hellen Schattens.
     var lightShadowColor: Color
+    
+    /// Die Breite des Displays.
     var width: CGFloat
+    
+    /// Die Höhe des Displays.
     var height: CGFloat
 
+    /// Eine FetchRequest, die alle HistoryEntries abruft.
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
 
+    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             // Basis Licht und Schatten außen
@@ -58,21 +74,30 @@ struct VintageHistoryDisplay: View {
             // Display und Tiefeneffekte
             ZStack {
                 // HistoryEntries anzeigen
-                    ScrollView {
-                        VStack(alignment: .leading) {
-                            Text("Verlauf") // Überschrift hinzugefügt
-                                .font(.custom("PixeloidSans", size: 32))
-                                .foregroundColor(.bhBlack)
-                                .padding(16) // Abstand zur ersten Entry
+                ScrollView {
+                    VStack(alignment: .leading) {
+                        Text("Verlauf")
+                            .font(.custom("PixeloidSans", size: 32))
+                            .foregroundColor(.bhBlack)
+                            .padding(16)
 
+                        // Placeholder, falls keine HistoryEntries vorhanden sind
+                        if historyEntries.isEmpty {
+                            Text("Noch keine Einträge im Verlauf vorhanden.")
+                                .font(.custom("PixeloidSans", size: 18))
+                                .lineSpacing(10)
+                                .foregroundColor(.bhBlack.opacity(0.5))
+                                .padding(.horizontal)
+                        } else {
                             ForEach(historyEntries) { entry in
-                                HistoryEntryView(entry: entry)
+                                HistoryEntryView(entry: entry) // Hier wird die HistoryEntryView verwendet
                             }
-                            Spacer()
                         }
-                        .frame(maxWidth: .infinity)
+                        Spacer()
                     }
-                    .frame(width: width - 12, height: height - 12)
+                    .frame(maxWidth: .infinity)
+                }
+                .frame(width: width - 12, height: height - 12)
 
                 // Glaseffekt in Grün
                 RoundedRectangle(cornerRadius: cornerRadius)

@@ -8,16 +8,19 @@
 import Foundation
 import SwiftUI
 
+/// Eine SwiftUI-View, die einen `UITextView` mit einem Placeholder darstellt.
 struct TextEditorWithPlaceholder: UIViewRepresentable {
+    /// Ein Binding für den Text, der im Text View angezeigt wird.
     @Binding var text: String
 
+    /// Erstellt die zugrunde liegende `UITextView`.
+    /// - Parameter context: Der Kontext der View.
+    /// - Returns: Die erstellte `UITextView`.
     func makeUIView(context: Context) -> UITextView {
         let textView = UITextView()
-        textView.delegate
- = context.coordinator
+        textView.delegate = context.coordinator
         textView.isScrollEnabled = true
-        textView.backgroundColor
- = UIColor(Color.bhWhite)
+        textView.backgroundColor = UIColor(Color.bhWhite)
         textView.font = UIFont(name: "PixeloidSans", size: 18)
         textView.textColor = UIColor(Color.bhBlack)
         textView.textContainerInset = .zero
@@ -29,8 +32,7 @@ struct TextEditorWithPlaceholder: UIViewRepresentable {
         placeholderLabel.textColor = UIColor(Color.bhBlack.opacity(0.5))
         placeholderLabel.numberOfLines = 0
         placeholderLabel.lineBreakMode = .byWordWrapping
-        placeholderLabel.translatesAutoresizingMaskIntoConstraints
- = false
+        placeholderLabel.translatesAutoresizingMaskIntoConstraints = false
 
         // Placeholder dem Text View hinzufügen
         textView.addSubview(placeholderLabel)
@@ -57,6 +59,10 @@ struct TextEditorWithPlaceholder: UIViewRepresentable {
         return textView
     }
 
+    /// Aktualisiert die `UITextView`.
+    /// - Parameters:
+    ///   - uiView: Die zu aktualisierende `UITextView`.
+    ///   - context: Der Kontext der View.
     func updateUIView(_ uiView: UITextView, context: Context) {
         uiView.text = text
 
@@ -66,17 +72,25 @@ struct TextEditorWithPlaceholder: UIViewRepresentable {
         }
     }
 
+    /// Erstellt den Koordinator für die View.
+    /// - Returns: Der erstellte Koordinator.
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
 
+    /// Der Koordinator für die View.
     class Coordinator: NSObject, UITextViewDelegate {
+        /// Die übergeordnete `TextEditorWithPlaceholder`-View.
         var parent: TextEditorWithPlaceholder
 
+        /// Initialisiert den Koordinator.
+        /// - Parameter parent: Die übergeordnete `TextEditorWithPlaceholder`-View.
         init(_ parent: TextEditorWithPlaceholder) {
             self.parent = parent
         }
 
+        /// Wird aufgerufen, wenn sich der Text im Text View ändert.
+        /// - Parameter textView: Der Text View, dessen Text sich geändert hat.
         func textViewDidChange(_ textView: UITextView) {
             parent.text = textView.text
         }

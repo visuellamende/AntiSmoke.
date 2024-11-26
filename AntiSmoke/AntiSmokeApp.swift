@@ -7,14 +7,17 @@
 
 import SwiftUI
 
+/// Die Hauptanwendung.
 @main
 struct AntiSmokeApp: App {
+    /// Der PersistenceController für Core Data.
     let persistenceController = PersistenceController.shared
 
+    /// Erstellt die Szene der Anwendung.
     var body: some Scene {
         WindowGroup {
-            ContentView() // Kein viewContext als Parameter
-                .environment(\.managedObjectContext, persistenceController.container.viewContext) // viewContext über environment
+            ContentView()
+                .environment(\.managedObjectContext, persistenceController.container.viewContext) // Umgebungs-ViewContext bereitstellen
         }
     }
 }
