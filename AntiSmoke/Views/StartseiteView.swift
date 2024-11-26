@@ -120,8 +120,15 @@ struct StartseiteView: View {
     
     func ladeFortschritt() {
         let defaults = UserDefaults.standard
-        gameState.points = defaults.integer(forKey: "gespeicherterPunktestand")
-        gameState.currentLevel = defaults.integer(forKey: "gespeichertesLevel")
+        let gespeicherterPunktestand = defaults.integer(forKey: "gespeicherterPunktestand")
+        let gespeichertesLevel = defaults.integer(forKey: "gespeichertesLevel")
+
+        gameState.points = gespeicherterPunktestand
+
+        // currentLevel nur laden, wenn der gespeicherte Wert größer als 0 ist
+        if gespeichertesLevel > 0 {
+            gameState.currentLevel = gespeichertesLevel
+        }
     }
     
     

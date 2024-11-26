@@ -112,7 +112,6 @@
 		03F773242C5521190068151A /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
 		03F7732F2C5521190068151A /* IntentsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IntentsUI.framework; path = System/Library/Frameworks/IntentsUI.framework; sourceTree = SDKROOT; };
 		03F773492C5529340068151A /* AntiSmoke.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AntiSmoke.entitlements; sourceTree = "<group>"; };
-		03F7734A2C5529820068151A /* AntiSmokeWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AntiSmokeWidgetExtension.entitlements; sourceTree = "<group>"; };
 		03F7734B2C552A770068151A /* UserDefaultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsManager.swift; sourceTree = "<group>"; };
 		03F7734F2C5530B40068151A /* StartseiteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartseiteView.swift; sourceTree = "<group>"; };
 		03F773522C5531570068151A /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
@@ -186,7 +185,6 @@
 			isa = PBXGroup;
 			children = (
 				033932DA2CF3427B00ED2990 /* LaunchScreen.storyboard */,
-				03F7734A2C5529820068151A /* AntiSmokeWidgetExtension.entitlements */,
 				03F772B42C4EE9DE0068151A /* AntiSmoke */,
 				03F772CA2C4EE9E00068151A /* AntiSmokeTests */,
 				03F772D42C4EE9E00068151A /* AntiSmokeUITests */,
@@ -672,7 +670,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"AntiSmoke/Preview Content\"";
-				DEVELOPMENT_TEAM = 67PM36PA38;
+				DEVELOPMENT_TEAM = 8G3K746Y58;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AntiSmoke/Info.plist;
@@ -688,7 +686,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmoke;
+				PRODUCT_BUNDLE_IDENTIFIER = eriklolies.AntiSmoke;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -706,7 +704,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"AntiSmoke/Preview Content\"";
-				DEVELOPMENT_TEAM = 67PM36PA38;
+				DEVELOPMENT_TEAM = 8G3K746Y58;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AntiSmoke/Info.plist;
@@ -722,7 +720,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = visuellamende.AntiSmoke;
+				PRODUCT_BUNDLE_IDENTIFIER = eriklolies.AntiSmoke;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
