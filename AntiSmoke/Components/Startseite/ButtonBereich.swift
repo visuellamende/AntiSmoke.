@@ -33,8 +33,8 @@ struct ButtonBereich: View {
                 onIncrementPoints()
                 showMotivationsView = true
             }) {
-                Text("Ich werde nicht rauchen")
-                    .font(.custom("Staatliches-Regular", size: 18))
+                Text("Rauchfrei bleiben")
+                    .font(.custom("NunitoSans7pt-Medium", size: 16))
                     .foregroundColor(.bhBlue)
             }
             .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
@@ -46,9 +46,9 @@ struct ButtonBereich: View {
                 // Aktion für den "Rauchen"-Button
                 onRauchenEingabe()
             }) {
-                Text("Ich werde eine rauchen")
-                    .font(.custom("Staatliches-Regular", size: 18))
-                    .foregroundColor(.bhBlack)
+                Text("Ich möchte rauchen")
+                    .font(.custom("NunitoSans7pt-Medium", size: 16))
+                    .foregroundColor(.bhBlack.opacity(0.8))
             }
             .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
             .compositingGroup() // Compositing Group für bessere Performance

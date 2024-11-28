@@ -79,7 +79,7 @@ struct MotivationsView: View {
                         // Button zum Schließen der View
                         Button(action: { dismiss() }) {
                             Text("Schließen")
-                                .font(.custom("Staatliches-Regular", size: 18))
+                                .font(.custom("DidactGothic-Regular", size: 18))
                                 .foregroundColor(.bhBlack)
                         }
                         .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil

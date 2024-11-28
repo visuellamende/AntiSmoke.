@@ -50,7 +50,7 @@ struct ButtonPrimary<S: Shape>: ButtonStyle {
             .background(
                 ButtonBackground(isPressed: configuration.isPressed, shape: shape, backgroundColor: backgroundColor)
             )
-            .font(.custom("Staatliches-Regular", size: 18))
+            .font(.custom("NunitoSans_7pt-Medium", size: 16))
             .foregroundColor(.bhWhite)
     }
 }

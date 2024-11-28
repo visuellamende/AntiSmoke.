@@ -14,6 +14,7 @@
 		03B056932CEF54A500291BAC /* VintageReflectionsText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B056922CEF54A500291BAC /* VintageReflectionsText.swift */; };
 		03B056952CEF5CAC00291BAC /* NeumorphicCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B056942CEF5CAC00291BAC /* NeumorphicCard.swift */; };
 		03B056982CF0A23800291BAC /* VintageHistoryDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B056972CF0A23800291BAC /* VintageHistoryDisplay.swift */; };
+		03B1B1F92CF876FA00F1C70C /* NunitoSans_7pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03B1B1F82CF876FA00F1C70C /* NunitoSans_7pt-Medium.ttf */; };
 		03F772B62C4EE9DE0068151A /* AntiSmokeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */; };
 		03F772B82C4EE9DE0068151A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772B72C4EE9DE0068151A /* ContentView.swift */; };
 		03F772BA2C4EE9E00068151A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 03F772B92C4EE9E00068151A /* Assets.xcassets */; };
@@ -33,7 +34,6 @@
 		03F7735C2C5535640068151A /* PunkteGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7735B2C5535640068151A /* PunkteGrid.swift */; };
 		03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7735D2C5535810068151A /* ButtonBereich.swift */; };
 		03F773702C6F5F930068151A /* HistoryEntryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7736F2C6F5F930068151A /* HistoryEntryManager.swift */; };
-		03F773752C71FA840068151A /* Staatliches-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03F773742C71FA830068151A /* Staatliches-Regular.ttf */; };
 		03F773792C761F460068151A /* ReflectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F773782C761F460068151A /* ReflectionsView.swift */; };
 		03F7737D2CAD5A360068151A /* TextEditorWithPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7737C2CAD5A350068151A /* TextEditorWithPlaceholder.swift */; };
 		03F7737F2CBD11910068151A /* ButtonPrimary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7737E2CBD11900068151A /* ButtonPrimary.swift */; };
@@ -88,6 +88,7 @@
 		03B056922CEF54A500291BAC /* VintageReflectionsText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageReflectionsText.swift; sourceTree = "<group>"; };
 		03B056942CEF5CAC00291BAC /* NeumorphicCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeumorphicCard.swift; sourceTree = "<group>"; };
 		03B056972CF0A23800291BAC /* VintageHistoryDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageHistoryDisplay.swift; sourceTree = "<group>"; };
+		03B1B1F82CF876FA00F1C70C /* NunitoSans_7pt-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NunitoSans_7pt-Medium.ttf"; sourceTree = "<group>"; };
 		03F772B22C4EE9DE0068151A /* AntiSmoke.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AntiSmoke.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeApp.swift; sourceTree = "<group>"; };
 		03F772B72C4EE9DE0068151A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -116,7 +117,6 @@
 		03F7735B2C5535640068151A /* PunkteGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PunkteGrid.swift; sourceTree = "<group>"; };
 		03F7735D2C5535810068151A /* ButtonBereich.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonBereich.swift; sourceTree = "<group>"; };
 		03F7736F2C6F5F930068151A /* HistoryEntryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntryManager.swift; sourceTree = "<group>"; };
-		03F773742C71FA830068151A /* Staatliches-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Staatliches-Regular.ttf"; path = "../../../../../Downloads/Staatliches/Staatliches-Regular.ttf"; sourceTree = "<group>"; };
 		03F773782C761F460068151A /* ReflectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflectionsView.swift; sourceTree = "<group>"; };
 		03F7737C2CAD5A350068151A /* TextEditorWithPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorWithPlaceholder.swift; sourceTree = "<group>"; };
 		03F7737E2CBD11900068151A /* ButtonPrimary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonPrimary.swift; sourceTree = "<group>"; };
@@ -297,8 +297,8 @@
 			isa = PBXGroup;
 			children = (
 				03F772EA2C4EF3E20068151A /* ColorExtensions.swift */,
-				03F773742C71FA830068151A /* Staatliches-Regular.ttf */,
 				03F773AA2CDB9A260068151A /* PixeloidSans.ttf */,
+				03B1B1F82CF876FA00F1C70C /* NunitoSans_7pt-Medium.ttf */,
 				03F773982CDA34850068151A /* DigitalNumbers-Regular.ttf */,
 				03F7737E2CBD11900068151A /* ButtonPrimary.swift */,
 				03F7738C2CCB97440068151A /* CustomToggle.swift */,
@@ -442,7 +442,7 @@
 				033932DB2CF3427C00ED2990 /* LaunchScreen.storyboard in Resources */,
 				03F772BD2C4EE9E00068151A /* Preview Assets.xcassets in Resources */,
 				03F772BA2C4EE9E00068151A /* Assets.xcassets in Resources */,
-				03F773752C71FA840068151A /* Staatliches-Regular.ttf in Resources */,
+				03B1B1F92CF876FA00F1C70C /* NunitoSans_7pt-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
