@@ -25,7 +25,7 @@ struct NeumorphicPunkt: View {
 
             // Schattenfarben basierend auf der Punktfarbe auswählen
             let darkShadowColor = color == .bhBlue ? Color.bhBlueShadow : Color.bhWhiteShadow
-            let lightShadowColor = color == .bhBlue ? Color.bhBlueLight : Color.bhWhiteLight
+            let lightShadowColor = color == .bhBlue ? Color.bhWhiteLight.opacity(0.7) : Color.bhWhiteLight
 
             // Dunkler Schatten (oben links)
             Circle()
@@ -42,7 +42,7 @@ struct NeumorphicPunkt: View {
 
             // Heller Schatten (unten rechts)
             Circle()
-                .stroke(lightShadowColor, lineWidth: 2)
+                .stroke(lightShadowColor, lineWidth: 1)
                 .blur(radius: 0.5)
                 .offset(x: -1, y: -1)
                 .mask(Circle().fill(LinearGradient(colors: [Color.clear, lightShadowColor], startPoint: .top, endPoint: .bottom)))

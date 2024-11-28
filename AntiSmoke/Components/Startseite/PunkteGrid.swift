@@ -60,12 +60,16 @@ struct PunkteGrid: View {
     /// - Returns: Den berechneten Abstand.
     private func calculateGridSpacing(numColumns: Int, gridWidth: CGFloat) -> CGFloat {
         // Berechne den Abstand basierend auf der Anzahl der Spalten und der Grid-Breite
-        if numColumns <= 5 {
-            return 20 // Großer Abstand für wenige Punkte
+        if numColumns <= 3 {
+            return 24 // Großer Abstand für wenige Punkte
+        } else if numColumns <= 5 {
+            return 12
+        } else if numColumns <= 8 {
+            return 8
         } else if numColumns <= 10 {
-            return 10
+            return 6
         } else if numColumns <= 15 {
-            return 5
+            return 4
         } else {
             // Für mehr als 15 Spalten wird der Abstand dynamisch berechnet,
             // um sicherzustellen, dass die Punkte nicht zu klein werden.

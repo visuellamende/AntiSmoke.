@@ -82,7 +82,7 @@ struct CustomToggle: View {
                     // Anzeige des entsprechenden Icons
                     if isToggled {
                         Image(systemName: "list.bullet.rectangle.portrait.fill")
-                            .foregroundColor(.bhBlack)
+                            .foregroundColor(.bhBlack.opacity(0.8))
                             .opacity(showIcon ? 1 : 0)
                             .animation(.easeInOut(duration: 0.3), value: showIcon)
                     } else {

@@ -82,8 +82,8 @@ struct ReflectionsView: View {
                             historyEntryManager.updateHistoryEntry(with: gameState.points) // History-Eintrag aktualisieren
                             dismiss() // View schließen
                         }) {
-                            Text("Ich rauche doch nicht")
-                                .font(.custom("Staatliches-Regular", size: 18))
+                            Text("Doch nicht rauchen")
+                                .font(.custom("NunitoSans7pt-Medium", size: 16))
                                 .foregroundColor(.bhBlue)
                         }
                         .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
@@ -99,8 +99,8 @@ struct ReflectionsView: View {
                             gameState.serieBeendet(punkte: gameState.points) // Spielzustand zurücksetzen
                             dismiss() // View schließen
                         }) {
-                            Text("Ja, ich rauche eine")
-                                .font(.custom("Staatliches-Regular", size: 18))
+                            Text("Tatsächlich rauchen")
+                                .font(.custom("NunitoSans7pt-Medium", size: 16))
                                 .foregroundColor(.bhRed)
                         }
                         .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
