@@ -18,6 +18,10 @@ struct NeumorphicCard<Content: View>: View {
     
     /// Die Breite der Karte (optional).
     var cardWidth: CGFloat?
+    
+    /// Umgebungsvariable für das Farbschema
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false  // State Variable hinzufügen
 
     /// Initialisiert die Karte.
     /// - Parameters:
@@ -33,10 +37,14 @@ struct NeumorphicCard<Content: View>: View {
     /// Erstellt den Body der View.
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius)
-            .fill(Color.bhWhite)
-            .shadow(color: .bhWhiteShadow, radius: 2, x: 2, y: 2)
-            .shadow(color: .bhWhiteLight, radius: 2, x: -2, y: -2)
+            .fill(colorScheme == .dark ? Color.dmWhite : .bhWhite) // Füllfarbe an Farbschema anpassen
+            .shadow(color: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, radius: 2, x: 2, y: 2) // Schattenfarbe an Farbschema anpassen
+            .shadow(color: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight, radius: 2, x: -2, y: -2) // Schattenfarbe an Farbschema anpassen
             .overlay(content)
             .frame(width: cardWidth)
+            .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+            .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+                appearanceChanged.toggle()  // State Variable ändern
+            }
     }
 }

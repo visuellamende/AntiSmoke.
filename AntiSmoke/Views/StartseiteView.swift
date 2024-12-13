@@ -31,6 +31,10 @@ struct StartseiteView: View {
     /// Der Umgebungs-ViewContext für Core Data Operationen.
     @Environment(\.managedObjectContext) private var viewContext
     
+    // Umgebungsvariable für das Farbschema
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false  // State Variable hinzufügen
+    
     /// Die Höhe des oberen Bereichs mit den Statistiken.
     private let topSectionHeight: CGFloat = 60
     
@@ -48,17 +52,17 @@ struct StartseiteView: View {
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
-            Color.bhWhite.ignoresSafeArea() // Hintergrundfarbe festlegen
-
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
+            
             GeometryReader { geometry in
                 VStack(spacing: 5) {
                     VStack(spacing: 0) {
                         VintageStatsDisplay(
-                            cornerRadius: 8,
-                            frameCornerRadius: 12,
-                            mainColor: .bhWhite,
-                            darkShadowColor: .bhWhiteShadow,
-                            lightShadowColor: .bhWhiteLight,
+                            cornerRadius: 7,
+                            frameCornerRadius: 10,
+                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                             width: geometry.size.width * 0.8,
                             height: 100,
                             level: gameState.currentLevel,
@@ -73,7 +77,7 @@ struct StartseiteView: View {
                     .padding(.bottom, 8)
                     
                     Spacer()
-
+                    
                     VStack(spacing: 0) {
                         PunkteGrid(gameState: gameState, gridWidth: geometry.size.width * 0.8) // Anzeige des Punkte-Grids
                     }
@@ -81,7 +85,7 @@ struct StartseiteView: View {
                     .frame(maxWidth: .infinity)
                     
                     Spacer()
-
+                    
                     VStack {
                         ButtonBereich(
                             gameState: gameState,
@@ -124,6 +128,11 @@ struct StartseiteView: View {
                 speichereFortschritt() // Fortschritt speichern
             }
         }
+        .environment(\.managedObjectContext, viewContext) // Umgebungs-ViewContext bereitstellen
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
+        }
     }
     
     /// Speichert den aktuellen Fortschritt (Punkte und Level) in UserDefaults.
@@ -138,9 +147,9 @@ struct StartseiteView: View {
         let defaults = UserDefaults.standard
         let gespeicherterPunktestand = defaults.integer(forKey: "gespeicherterPunktestand")
         let gespeichertesLevel = defaults.integer(forKey: "gespeichertesLevel")
-
+        
         gameState.points = gespeicherterPunktestand
-
+        
         if gespeichertesLevel > 0 {
             gameState.currentLevel = gespeichertesLevel
         }

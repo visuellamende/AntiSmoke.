@@ -13,6 +13,10 @@ struct MotivationsView: View {
     /// Eine Funktion zum Schließen der View.
     @Environment(\.dismiss) var dismiss
     
+    /// Umgebungsvariable für das Farbschema
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false  // State Variable hinzufügen
+    
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
     
@@ -34,14 +38,19 @@ struct MotivationsView: View {
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
-            Color.bhWhite.ignoresSafeArea() // Hintergrundfarbe festlegen
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
 
             GeometryReader { geometry in
                 VStack(spacing: 20) {
                     
                     VStack { // Divider
-                        Divider(width: geometry.size.width * 0.2, height: 12, cornerRadius: 25, mainColor: .bhWhite, darkShadowColor: .bhWhiteShadow, lightShadowColor: .bhWhiteLight) // Anzeige eines Dividers
-                            .padding(.top, 40)
+                        Divider(width: geometry.size.width * 0.2,
+                               height: 12,
+                               cornerRadius: 25,
+                               mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                               darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                               lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
+                        .padding(.top, 40)
                     }
                     
                     Spacer()
@@ -49,9 +58,9 @@ struct MotivationsView: View {
                     VintageDisplayView( // Anzeige der Punkte im Vintage-Stil
                         cornerRadius: 8,
                         frameCornerRadius: 12,
-                        mainColor: .bhWhite,
-                        darkShadowColor: .bhWhiteShadow,
-                        lightShadowColor: .bhWhiteLight,
+                        mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                        darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                        lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                         width: geometry.size.width * 0.8,
                         height: 96,
                         points: gameState.points
@@ -64,9 +73,9 @@ struct MotivationsView: View {
                         VintageTextView(
                             cornerRadius: 8,
                             frameCornerRadius: 12,
-                            mainColor: .bhWhite,
-                            darkShadowColor: .bhWhiteShadow,
-                            lightShadowColor: .bhWhiteLight,
+                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                             width: geometry.size.width * 0.8,
                             height: 300,
                             textModell: textModell,
@@ -80,9 +89,9 @@ struct MotivationsView: View {
                         Button(action: { dismiss() }) {
                             Text("Schließen")
                                 .font(.custom("DidactGothic-Regular", size: 18))
-                                .foregroundColor(.bhBlack)
+                                .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
                         }
-                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil an Farbschema anpassen
                         .compositingGroup()
                         .padding(.bottom, 16)
                         .frame(height: 60)
@@ -100,6 +109,10 @@ struct MotivationsView: View {
         .onAppear {
             showText = true // Text anzeigen, wenn die View erscheint
         }
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
+        }
     }
 }
 
@@ -110,6 +123,9 @@ struct MotivationTextView: View {
     
     /// Der GameState, der den Spielzustand verwaltet.
     @ObservedObject var gameState: GameState
+
+    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
+    @State private var appearanceChanged = false  // State Variable hinzufügen
     
     /// Erstellt den Body der View.
     var body: some View {
@@ -117,11 +133,15 @@ struct MotivationTextView: View {
         
         Text(motivationText) // Anzeige des Motivationstextes
             .font(.custom("PixeloidSans", size: 18))
-            .foregroundColor(Color.bhBlack)
+            .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
             .multilineTextAlignment(.leading)
             .minimumScaleFactor(0.5)
             .lineSpacing(10)
             .lineLimit(nil)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+            .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+                appearanceChanged.toggle()  // State Variable ändern
+            }
     }
 }

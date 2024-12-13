@@ -32,11 +32,14 @@ struct ReflectionsView: View {
         predicate: NSPredicate(format: "endTime == nil"),
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
-    
+
+    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
+    @State private var appearanceChanged = false  // State Variable hinzufügen
+
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
-            Color.bhWhite.ignoresSafeArea() // Hintergrundfarbe festlegen
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
 
             GeometryReader { geometry in
                 VStack(spacing: 20) {
@@ -44,9 +47,9 @@ struct ReflectionsView: View {
                         VintageReflectionsText(
                             cornerRadius: 8,
                             frameCornerRadius: 12,
-                            mainColor: .bhWhite,
-                            darkShadowColor: .bhWhiteShadow,
-                            lightShadowColor: .bhWhiteLight,
+                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                             width: geometry.size.width * 0.8,
                             height: 240,
                             gameState: gameState
@@ -55,9 +58,14 @@ struct ReflectionsView: View {
                     .padding(.top, 20)
 
                     VStack { // Divider
-                        Divider(width: geometry.size.width * 0.2, height: 12, cornerRadius: 25, mainColor: .bhWhite, darkShadowColor: .bhWhiteShadow, lightShadowColor: .bhWhiteLight) // Anzeige eines Dividers
-                            .padding(.top, 6)
-                            .padding(.bottom, 6)
+                        Divider(width: geometry.size.width * 0.2,
+                               height: 12,
+                               cornerRadius: 25,
+                               mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                               darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                               lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
+                        .padding(.top, 6)
+                        .padding(.bottom, 6)
                     }
                     
                     VStack(spacing: 0) { // TextEditor
@@ -68,7 +76,7 @@ struct ReflectionsView: View {
                                 .padding(20)
                                 .background(
                                     RoundedRectangle(cornerRadius: 8)
-                                        .fill(Color.bhWhite)
+                                        .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Farbe an Farbschema anpassen
                                 )
                         }
                         .frame(maxWidth: .infinity)
@@ -84,9 +92,9 @@ struct ReflectionsView: View {
                         }) {
                             Text("Doch nicht rauchen")
                                 .font(.custom("NunitoSans7pt-Medium", size: 16))
-                                .foregroundColor(.bhBlue)
+                                .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue) // Farbe an Farbschema anpassen
                         }
-                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil an Farbschema anpassen
                         .compositingGroup()
                         .frame(width: geometry.size.width * 0.8)
 
@@ -101,9 +109,9 @@ struct ReflectionsView: View {
                         }) {
                             Text("Tatsächlich rauchen")
                                 .font(.custom("NunitoSans7pt-Medium", size: 16))
-                                .foregroundColor(.bhRed)
+                                .foregroundColor(colorScheme == .dark ? .dmRed : .bhRed) // Farbe an Farbschema anpassen
                         }
-                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil an Farbschema anpassen
                         .compositingGroup()
                         .frame(width: geometry.size.width * 0.8)
                     }
@@ -115,6 +123,10 @@ struct ReflectionsView: View {
                 // Tastatur ausblenden, wenn der Benutzer außerhalb des TextEditors tippt
                 UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             }
+        }
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
         }
     }
 }

@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		033932DB2CF3427C00ED2990 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 033932DA2CF3427B00ED2990 /* LaunchScreen.storyboard */; };
 		03654DED2CE29F2E003120DD /* Divider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03654DEC2CE29F2E003120DD /* Divider.swift */; };
 		03654DEF2CE3D717003120DD /* VintageStatsDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03654DEE2CE3D717003120DD /* VintageStatsDisplay.swift */; };
 		03654DF22CE3D9B9003120DD /* VintageStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03654DF12CE3D9B9003120DD /* VintageStatView.swift */; };
@@ -48,6 +47,8 @@
 		03F7739B2CDA3A630068151A /* VintageDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7739A2CDA3A630068151A /* VintageDisplayView.swift */; };
 		03F7739F2CDB78070068151A /* VintageTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7739E2CDB78070068151A /* VintageTextView.swift */; };
 		03F773AB2CDB9A260068151A /* PixeloidSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03F773AA2CDB9A260068151A /* PixeloidSans.ttf */; };
+		6B5B044E2D02420E00178878 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 6B5B044D2D02420E00178878 /* Settings.bundle */; };
+		6B5B04542D0AEE5000178878 /* LaunchScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,7 +82,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		033932DA2CF3427B00ED2990 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		03654DEC2CE29F2E003120DD /* Divider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Divider.swift; sourceTree = "<group>"; };
 		03654DEE2CE3D717003120DD /* VintageStatsDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageStatsDisplay.swift; sourceTree = "<group>"; };
 		03654DF12CE3D9B9003120DD /* VintageStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageStatView.swift; sourceTree = "<group>"; };
@@ -131,6 +131,8 @@
 		03F7739A2CDA3A630068151A /* VintageDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageDisplayView.swift; sourceTree = "<group>"; };
 		03F7739E2CDB78070068151A /* VintageTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageTextView.swift; sourceTree = "<group>"; };
 		03F773AA2CDB9A260068151A /* PixeloidSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PixeloidSans.ttf; sourceTree = "<group>"; };
+		6B5B044D2D02420E00178878 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
+		6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreenView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -180,7 +182,6 @@
 		03F772A92C4EE9DE0068151A = {
 			isa = PBXGroup;
 			children = (
-				033932DA2CF3427B00ED2990 /* LaunchScreen.storyboard */,
 				03F772B42C4EE9DE0068151A /* AntiSmoke */,
 				03F772CA2C4EE9E00068151A /* AntiSmokeTests */,
 				03F772D42C4EE9E00068151A /* AntiSmokeUITests */,
@@ -215,6 +216,7 @@
 				03F772BB2C4EE9E00068151A /* Preview Content */,
 				03F7734B2C552A770068151A /* UserDefaultsManager.swift */,
 				03F773822CBD21EA0068151A /* Texte.json */,
+				6B5B044D2D02420E00178878 /* Settings.bundle */,
 			);
 			path = AntiSmoke;
 			sourceTree = "<group>";
@@ -264,6 +266,7 @@
 				03F773522C5531570068151A /* HistoryView.swift */,
 				03F773782C761F460068151A /* ReflectionsView.swift */,
 				03F773862CBD42220068151A /* MotivationsView.swift */,
+				6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -439,10 +442,10 @@
 				03F773832CBD21EA0068151A /* Texte.json in Resources */,
 				03F773AB2CDB9A260068151A /* PixeloidSans.ttf in Resources */,
 				03F773992CDA34850068151A /* DigitalNumbers-Regular.ttf in Resources */,
-				033932DB2CF3427C00ED2990 /* LaunchScreen.storyboard in Resources */,
 				03F772BD2C4EE9E00068151A /* Preview Assets.xcassets in Resources */,
 				03F772BA2C4EE9E00068151A /* Assets.xcassets in Resources */,
 				03B1B1F92CF876FA00F1C70C /* NunitoSans_7pt-Medium.ttf in Resources */,
+				6B5B044E2D02420E00178878 /* Settings.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -474,6 +477,7 @@
 				03F772C22C4EE9E00068151A /* AntiSmoke.xcdatamodeld in Sources */,
 				03F773702C6F5F930068151A /* HistoryEntryManager.swift in Sources */,
 				03F773532C5531570068151A /* HistoryView.swift in Sources */,
+				6B5B04542D0AEE5000178878 /* LaunchScreenView.swift in Sources */,
 				03F7738B2CC27EF20068151A /* Initializer.swift in Sources */,
 				03654DEF2CE3D717003120DD /* VintageStatsDisplay.swift in Sources */,
 				03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */,

@@ -21,11 +21,14 @@ struct ContentView: View {
     
     /// Der Initializer für den GameState und HistoryEntryManager.
     @StateObject private var initializer = Initializer(viewContext: PersistenceController.shared.container.viewContext)
+    
+    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
+    @State private var appearanceChanged = false  // State Variable hinzufügen
 
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
-            Color.bhWhite.ignoresSafeArea() // Hintergrundfarbe festlegen
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
             
             VStack {
                 HStack {
@@ -60,5 +63,9 @@ struct ContentView: View {
             }
         }
         .environment(\.managedObjectContext, viewContext) // Umgebungs-ViewContext bereitstellen
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
+        }
     }
 }

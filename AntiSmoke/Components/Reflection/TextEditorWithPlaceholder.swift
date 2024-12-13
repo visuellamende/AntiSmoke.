@@ -12,6 +12,9 @@ import SwiftUI
 struct TextEditorWithPlaceholder: UIViewRepresentable {
     /// Ein Binding für den Text, der im Text View angezeigt wird.
     @Binding var text: String
+    
+    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
+    @State private var appearanceChanged = false  // State Variable hinzufügen
 
     /// Erstellt die zugrunde liegende `UITextView`.
     /// - Parameter context: Der Kontext der View.
@@ -20,16 +23,16 @@ struct TextEditorWithPlaceholder: UIViewRepresentable {
         let textView = UITextView()
         textView.delegate = context.coordinator
         textView.isScrollEnabled = true
-        textView.backgroundColor = UIColor(Color.bhWhite)
+        textView.backgroundColor = UIColor(colorScheme == .dark ? .dmWhite : .bhWhite) // Hintergrundfarbe an Farbschema anpassen
         textView.font = UIFont(name: "PixeloidSans", size: 18)
-        textView.textColor = UIColor(Color.bhBlack)
+        textView.textColor = UIColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Textfarbe an Farbschema anpassen
         textView.textContainerInset = .zero
 
         // Placeholder-Label erstellen
         let placeholderLabel = UILabel()
         placeholderLabel.text = "Notiere dir, warum du eine rauchst..."
         placeholderLabel.font = UIFont(name: "PixeloidSans", size: 18)
-        placeholderLabel.textColor = UIColor(Color.bhBlack.opacity(0.5))
+        placeholderLabel.textColor = UIColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5)) // Farbe an Farbschema anpassen
         placeholderLabel.numberOfLines = 0
         placeholderLabel.lineBreakMode = .byWordWrapping
         placeholderLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -52,7 +55,7 @@ struct TextEditorWithPlaceholder: UIViewRepresentable {
         let textAttributes: [NSAttributedString.Key: Any] = [
             .paragraphStyle: paragraphStyle,
             .font: UIFont(name: "PixeloidSans", size: 18)!,
-            .foregroundColor: UIColor(Color.bhBlack)
+            .foregroundColor: UIColor(colorScheme == .dark ? .dmBlack : .bhBlack)
         ]
         textView.typingAttributes = textAttributes
 
