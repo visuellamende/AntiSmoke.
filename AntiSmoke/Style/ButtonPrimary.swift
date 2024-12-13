@@ -39,6 +39,9 @@ struct ButtonPrimary<S: Shape>: ButtonStyle {
     
     /// Die Deckkraft des Lichts.
     let lightOpacity: Double = 0.3
+    
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false // State Variable hinzufügen
 
     /// Erstellt den Body des Buttons.
     /// - Parameter configuration: Die Konfiguration des Buttons.
@@ -51,7 +54,11 @@ struct ButtonPrimary<S: Shape>: ButtonStyle {
                 ButtonBackground(isPressed: configuration.isPressed, shape: shape, backgroundColor: backgroundColor)
             )
             .font(.custom("NunitoSans_7pt-Medium", size: 16))
-            .foregroundColor(.bhWhite)
+            .foregroundColor(colorScheme == .dark ? .dmWhite : .bhWhite)
+            .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+            .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+                appearanceChanged.toggle()  // State Variable ändern
+            }
     }
 }
 
@@ -65,33 +72,40 @@ struct ButtonBackground<S: Shape>: View {
     
     /// Die Hintergrundfarbe.
     let backgroundColor: Color
+    
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false // State Variable hinzufügen
 
     /// Erstellt den Body des Hintergrunds.
     var body: some View {
         ZStack {
             if isPressed {
                 shape
-                    .fill(Color.bhWhite)
+                    .fill(colorScheme == .dark ? Color.dmWhite : .bhWhite) // Füllfarbe an Farbschema anpassen
                     .overlay(
                         shape
                             .stroke(Color.gray, lineWidth: 3)
                             .blur(radius: 2)
                             .offset(x: 2, y: 2)
-                            .mask(shape.fill(LinearGradient(colors: [Color.bhWhiteShadow, Color.clear], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                            .mask(shape.fill(LinearGradient(colors: [colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, Color.clear], startPoint: .topLeading, endPoint: .bottomTrailing))) // Schattenfarbe an Farbschema anpassen
                     )
                     .overlay(
                         shape
                             .stroke(Color.white, lineWidth: 3)
                             .blur(radius: 2)
                             .offset(x: -2, y: -2)
-                            .mask(shape.fill(LinearGradient(colors: [Color.bhWhiteShadow, Color.black], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                            .mask(shape.fill(LinearGradient(colors: [colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, Color.black], startPoint: .topLeading, endPoint: .bottomTrailing))) // Schattenfarbe an Farbschema anpassen
                     )
             } else {
                 shape
-                    .fill(backgroundColor)
-                    .shadow(color: .bhWhiteShadow, radius: 2, x: 2, y: 2)
-                    .shadow(color: .bhWhiteLight, radius: 2, x: -2, y: -2)
+                    .fill(colorScheme == .dark ? (backgroundColor == .bhBlue ? .dmBlue : backgroundColor) : backgroundColor) // Hintergrundfarbe an Farbschema anpassen
+                    .shadow(color: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, radius: 2, x: 2, y: 2) // Schattenfarbe an Farbschema anpassen
+                    .shadow(color: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight, radius: 2, x: -2, y: -2) // Lichtfarbe an Farbschema anpassen
             }
+        }
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
         }
     }
 }

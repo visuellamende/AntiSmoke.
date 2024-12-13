@@ -24,7 +24,10 @@ struct ButtonBereich: View {
     
     /// Die Breite der Buttons.
     let buttonWidth: CGFloat
-    
+
+    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
+    @State private var appearanceChanged = false  // State Variable hinzufügen
+
     /// Erstellt den Body der View.
     var body: some View {
         VStack(spacing: 0) {
@@ -35,9 +38,9 @@ struct ButtonBereich: View {
             }) {
                 Text("Rauchfrei bleiben")
                     .font(.custom("NunitoSans7pt-Medium", size: 16))
-                    .foregroundColor(.bhBlue)
+                    .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue) // Textfarbe an Farbschema anpassen
             }
-            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
+            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil und -Farbe an Farbschema anpassen
             .compositingGroup() // Compositing Group für bessere Performance
             .frame(width: buttonWidth) // Breite des Buttons festlegen
             .padding(.bottom, 30) // Padding unten hinzufügen
@@ -48,14 +51,16 @@ struct ButtonBereich: View {
             }) {
                 Text("Ich möchte rauchen")
                     .font(.custom("NunitoSans7pt-Medium", size: 16))
-                    .foregroundColor(.bhBlack.opacity(0.8))
+                    .foregroundColor(colorScheme == .dark ? .dmBlack.opacity(0.8) : .bhBlack.opacity(0.8)) // Textfarbe an Farbschema anpassen
             }
-            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: .bhWhite)) // Primärer Button-Stil
+            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil und -Farbe an Farbschema anpassen
             .compositingGroup() // Compositing Group für bessere Performance
             .frame(width: buttonWidth) // Breite des Buttons festlegen
             .padding(.horizontal, 16) // Padding links und rechts hinzufügen
         }
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
+        }
     }
 }
-
-

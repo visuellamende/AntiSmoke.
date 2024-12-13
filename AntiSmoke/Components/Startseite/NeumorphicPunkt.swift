@@ -16,22 +16,32 @@ struct NeumorphicPunkt: View {
     /// Die Farbe des Punktes.
     let color: Color
 
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false  // State Variable hinzufügen
+
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             Circle() // Hintergrundkreis
-                .fill(color == .bhBlack ? .bhWhite : color) // Weißen Hintergrund für schwarze Punkte verwenden
+                .fill(color == .bhBlack
+                      ? (colorScheme == .dark ? .dmWhite : .bhWhite)
+                      : (colorScheme == .dark ? (color == .bhBlue ? .dmBlue : .dmBlack) : color)) // Dynamischen Hintergrund und Farbe für Punkte
                 .frame(width: size, height: size)
 
-            // Schattenfarben basierend auf der Punktfarbe auswählen
-            let darkShadowColor = color == .bhBlue ? Color.bhBlueShadow : Color.bhWhiteShadow
-            let lightShadowColor = color == .bhBlue ? Color.bhWhiteLight.opacity(0.7) : Color.bhWhiteLight
+            // Schattenfarben basierend auf der Punktfarbe und dem Farbschema auswählen
+            let darkShadowColor = color == .bhBlue
+            ? (colorScheme == .dark ? Color.dmBlueShadow : .bhBlueShadow)
+            : (colorScheme == .dark ? Color.dmWhiteShadow : .bhWhiteShadow)
+            
+            let lightShadowColor = color == .bhBlue
+            ? (colorScheme == .dark ? Color.dmBlueLight.opacity(0.7) : .bhWhiteLight.opacity(0.7))
+            : (colorScheme == .dark ? Color.dmWhiteLight : .bhWhiteLight)
 
             // Dunkler Schatten (oben links)
             Circle()
                 .stroke(darkShadowColor, lineWidth: 2)
-                .blur(radius: 0.5)
-                .offset(x: 1, y: 1)
+                .blur(radius: 1)
+                .offset(x: 0, y: 0)
                 .mask(Circle().fill(LinearGradient(colors: [darkShadowColor, Color.clear], startPoint: .top, endPoint: .bottom)))
 
             Circle()
@@ -42,9 +52,9 @@ struct NeumorphicPunkt: View {
 
             // Heller Schatten (unten rechts)
             Circle()
-                .stroke(lightShadowColor, lineWidth: 1)
-                .blur(radius: 0.5)
-                .offset(x: -1, y: -1)
+                .stroke(lightShadowColor, lineWidth: 2)
+                .blur(radius: 1)
+                .offset(x: 0, y: 0)
                 .mask(Circle().fill(LinearGradient(colors: [Color.clear, lightShadowColor], startPoint: .top, endPoint: .bottom)))
 
             Circle()
@@ -52,6 +62,10 @@ struct NeumorphicPunkt: View {
                 .blur(radius: 2)
                 .offset(x: -2, y: -2)
                 .mask(Circle().fill(LinearGradient(colors: [Color.clear, lightShadowColor], startPoint: .top, endPoint: .bottom)))
+        }
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
+            appearanceChanged.toggle()  // State Variable ändern
         }
     }
 }
