@@ -18,11 +18,15 @@ class HistoryEntryManager: ObservableObject {
     
     /// Die ID des letzten HistoryEntry, gespeichert in AppStorage.
     @AppStorage("lastHistoryEntryID") private var lastHistoryEntryID: Int = 0
+    
+    /// Der NSPersistentCloudKitContainer für Core Data und CloudKit.
+    let container: NSPersistentCloudKitContainer
 
     /// Initialisiert den HistoryEntryManager.
     /// - Parameter viewContext: Der ViewContext für Core Data Operationen.
     init(viewContext: NSManagedObjectContext) {
         self.viewContext = viewContext
+        self.container = PersistenceController.shared.container // Container zuweisen
         lastHistoryEntryID = loadLastHistoryEntryID() + 1
     }
 
