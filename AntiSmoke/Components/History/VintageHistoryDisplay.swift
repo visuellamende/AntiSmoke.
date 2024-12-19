@@ -107,6 +107,7 @@ struct VintageHistoryDisplay: View {
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(colorScheme == .dark ? Color.dmGreen.opacity(0.2) : .bhGreen.opacity(0.4)) // Farbe an Farbschema anpassen
                     .frame(width: width - 12, height: height - 12)
+                    .allowsHitTesting(false)
                 
                 // Leichte Spiegelung vom Licht
                 RoundedRectangle(cornerRadius: cornerRadius)

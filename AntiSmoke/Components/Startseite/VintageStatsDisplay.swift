@@ -44,6 +44,13 @@ struct VintageStatsDisplay: View {
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false  // State Variable hinzufügen
     
+    /// GameState als ObservedObject hinzufügen
+    @ObservedObject var gameState: GameState
+        
+    @State private var highscoreState: Int = 0 // State-Variable für den Highscore
+    
+    
+    
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
@@ -149,8 +156,13 @@ struct VintageStatsDisplay: View {
             }
         }
         .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
-        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
-            appearanceChanged.toggle()  // State Variable ändern
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
+            appearanceChanged.toggle()
         }
+        .onReceive(gameState.objectWillChange) { _ in
+                    highscoreState = gameState.highscore
+                    print("Highscore in VintageStatsDisplay aktualisiert: \(gameState.highscore)")
+                }
+        
     }
 }

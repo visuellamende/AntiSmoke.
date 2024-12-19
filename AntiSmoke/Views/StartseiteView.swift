@@ -67,7 +67,8 @@ struct StartseiteView: View {
                             height: 100,
                             level: gameState.currentLevel,
                             points: gameState.points,
-                            highscore: gameState.highscore
+                            highscore: gameState.highscore,
+                            gameState: gameState
                         ) // Anzeige der Statistiken im Vintage-Stil
                         .frame(height: topSectionHeight)
                         .padding()

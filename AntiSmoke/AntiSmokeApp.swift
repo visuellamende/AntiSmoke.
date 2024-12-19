@@ -8,27 +8,25 @@
 import SwiftUI
 import CoreData
 
-/// Die Hauptanwendung.
 @main
 struct AntiSmokeApp: App {
-    /// Der PersistenceController für Core Data.
     let persistenceController = PersistenceController.shared
+    @StateObject var gameState: GameState
 
-    /// Erstellt die Szene der Anwendung.
+    init() {
+        let managedObjectContext = persistenceController.container.viewContext
+        let historyEntryManager = HistoryEntryManager(viewContext: managedObjectContext)
+        _gameState = StateObject(wrappedValue: GameState(historyEntryManager: historyEntryManager, viewContext: managedObjectContext))
+    }
+
     var body: some Scene {
-            WindowGroup {
+        WindowGroup {
+            // Verwende NavigationStack als Root-View
+            NavigationStack {
                 LaunchScreenView()
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                            let contentView = ContentView().environment(\.managedObjectContext, persistenceController.container.viewContext)
-                            
-                            // Bestehendes Fenster verwenden
-                            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                               let window = windowScene.windows.first {
-                                window.rootViewController = UIHostingController(rootView: contentView)
-                            }
-                        }
             }
+            .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            .environmentObject(gameState)
         }
     }
-    }
+}
