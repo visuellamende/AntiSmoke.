@@ -9,52 +9,54 @@ import SwiftUI
 import Combine
 
 struct LaunchScreenView: View {
-    @Environment(\.managedObjectContext) private var viewContext
     @EnvironmentObject var gameState: GameState
     @Environment(\.colorScheme) var colorScheme
 
-    @State private var showContentView = false
-    @State private var launchScreenState: LaunchScreenState = .firstStep
-
-    // Enum für die Status des Launch-Screens
-    private enum LaunchScreenState {
-        case firstStep, secondStep
-    }
+    @State private var showLaunchScreen = true
+    @State private var contentViewOpacity = 0.0 // Starte mit vollständiger Transparenz
 
     var body: some View {
         ZStack {
             // Launchscreen-Design
-            (colorScheme == .dark ? Color.dmWhite : .bhWhite) // Deine Farben
-                .ignoresSafeArea()
+            if showLaunchScreen {
+                (colorScheme == .dark ? Color.dmWhite : .bhWhite)
+                    .ignoresSafeArea()
 
-            Image("Splash_Screen") // Dein Bild
-                .resizable()
-                .scaledToFit()
-                .frame(width: UIScreen.main.bounds.width * 0.33)
-                .opacity(launchScreenState == .firstStep ? 1 : 0) // Macht das Bild unsichtbar, wenn der zweite Schritt erreicht ist
-                .scaleEffect(launchScreenState == .firstStep ? 1 : 0.1) // Verkleinert das Bild, wenn der zweite Schritt erreicht ist
-                .animation(.easeInOut(duration: 0.5), value: launchScreenState)
-
-            // ContentView wird angezeigt, wenn der Status auf secondStep wechselt
-            if launchScreenState == .secondStep {
-                ContentView()
-                    .environment(\.managedObjectContext, viewContext)
-                    .environmentObject(gameState)
-                    .transition(.move(edge: .trailing)) // Fügt eine Übergangsanimation hinzu
+                Image("Splash_Screen")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: UIScreen.main.bounds.width * 0.33)
+                    .transition(.opacity)
             }
+
+            // ContentView (sofort anzeigen, aber anfangs transparent)
+            ContentView()
+                .environmentObject(gameState)
+                .opacity(contentViewOpacity) // Steuere die Opacity
         }
         .onAppear {
-            // Nach 3 Sekunden, wechselt der Status zu secondStep und die ContentView wird angezeigt
-            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                withAnimation {
-                    launchScreenState = .secondStep
+            // Verzögerung für den Launchscreen
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                // ContentView einblenden
+                withAnimation(.easeInOut(duration: 0.5)) {
+                    contentViewOpacity = 1.0
+                }
+            }
+
+            // Schaut, ob die Daten von der Cloud schon geladen sind, und falls ja, die ContentView anzeigen.
+            DispatchQueue.main.async {
+                if gameState.dataImportedFromiCloud {
+                    withAnimation {
+                        contentViewOpacity = 1.0
+                    }
                 }
             }
         }
+        // Überwacht Änderungen in gameState.dataImportedFromiCloud
         .onChange(of: gameState.dataImportedFromiCloud) { newValue in
-            if newValue && launchScreenState == .firstStep {
+            if newValue {
                 withAnimation {
-                    launchScreenState = .secondStep
+                    contentViewOpacity = 1.0
                 }
             }
         }

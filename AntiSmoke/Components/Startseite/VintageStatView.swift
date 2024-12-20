@@ -26,7 +26,7 @@ struct VintageStatView: View {
                 ZStack {
                     HStack(spacing: 0) {
                         ForEach(0..<String(value).count, id: \.self) { _ in
-                            Text("0") // Platzhalter für jede Ziffer
+                            Text("8") // Platzhalter für jede Ziffer
                                 .font(.custom("DigitalNumbers-Regular", size: 40))
                                 .foregroundColor(colorScheme == .dark ? .dmBlack.opacity(0.1) : .bhBlack.opacity(0.1)) // Farbe an Farbschema anpassen
                         }

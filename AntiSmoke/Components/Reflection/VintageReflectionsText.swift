@@ -44,15 +44,22 @@ struct VintageReflectionsText: View {
             // Basis Licht und Schatten außen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Füllfarbe an Farbschema anpassen
-                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 8, x: -8, y: -8) // Schattenfarbe an Farbschema anpassen
+                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 10, x: -10, y: -10) // Schattenfarbe an Farbschema anpassen
                 .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8) // Schattenfarbe an Farbschema anpassen
                 .frame(width: width, height: height)
-
+            
+            // Basis Licht und Schatten außen
+            RoundedRectangle(cornerRadius: frameCornerRadius)
+                .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Füllfarbe an Farbschema anpassen
+                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 2, x: -2, y: -2) // Schattenfarbe an Farbschema anpassen
+                .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 2, x: 2, y: 2) // Schattenfarbe an Farbschema anpassen
+                .frame(width: width, height: height)
+            
             // Maske für Licht und Schatten
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(mainColor) // mainColor wird bereits dynamisch übergeben
                 .frame(width: width, height: height)
-
+            
             // Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(

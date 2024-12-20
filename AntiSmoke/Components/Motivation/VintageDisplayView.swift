@@ -44,15 +44,22 @@ struct VintageDisplayView: View {
             // Basis Licht und Schatten außen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Füllfarbe an Farbschema anpassen
-                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 8, x: -8, y: -8) // Schattenfarbe an Farbschema anpassen
+                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 10, x: -10, y: -10) // Schattenfarbe an Farbschema anpassen
                 .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8) // Schattenfarbe an Farbschema anpassen
                 .frame(width: width, height: height)
-
+            
+            // Basis Licht und Schatten außen
+            RoundedRectangle(cornerRadius: frameCornerRadius)
+                .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Füllfarbe an Farbschema anpassen
+                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 2, x: -2, y: -2) // Schattenfarbe an Farbschema anpassen
+                .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 2, x: 2, y: 2) // Schattenfarbe an Farbschema anpassen
+                .frame(width: width, height: height)
+            
             // Maske für Licht und Schatten
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(mainColor) // mainColor wird bereits dynamisch übergeben
                 .frame(width: width, height: height)
-
+            
             // Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(
@@ -81,7 +88,7 @@ struct VintageDisplayView: View {
                         ZStack {
                             HStack(spacing: 0) {
                                 ForEach(0..<String(points).count, id: \.self) { _ in
-                                    Text("0") // Platzhalter für jede Ziffer
+                                    Text("8") // Platzhalter für jede Ziffer
                                         .font(.custom("DigitalNumbers-Regular", size: 60))
                                         .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.1)) // Farbe an Farbschema anpassen
                                 }
@@ -104,7 +111,7 @@ struct VintageDisplayView: View {
                 
                 // Glaseffekt in Grün
                 RoundedRectangle(cornerRadius: cornerRadius)
-                    .fill(colorScheme == .dark ? Color.dmGreen.opacity(0.2) : .bhGreen.opacity(0.4)) // Farbe an Farbschema anpassen
+                    .fill(colorScheme == .dark ? Color.dmGreen.opacity(0.2) : .bhGreen.opacity(0.5)) // Farbe an Farbschema anpassen
                     .frame(width: width - 12, height: height - 12)
 
                 // Leichte Spiegelung vom Licht
