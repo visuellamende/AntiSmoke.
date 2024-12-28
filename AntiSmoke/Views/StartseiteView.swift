@@ -11,49 +11,58 @@ import CoreData
 /// Die View für die Startseite der Anwendung.
 struct StartseiteView: View {
     /// Der GameState, der den Spielzustand verwaltet.
-    @StateObject var gameState: GameState
-    
+    @ObservedObject var gameState: GameState
+
     /// Das TextModell, das die Texte enthält.
     @StateObject private var textModell: TextModell
-    
+
     /// Der HistoryEntryManager, der die History-Einträge verwaltet.
     @StateObject private var historyEntryManager: HistoryEntryManager
-    
+
     /// Der Highscore des Spielers.
     @State private var highscore: Int = 0
-    
+
     /// Gibt an, ob die ReflectionsView angezeigt werden soll.
     @State private var showReflectionsView = false
-    
+
     /// Gibt an, ob die MotivationsView angezeigt werden soll.
     @State private var showMotivationsView = false
-    
+
     /// Der Umgebungs-ViewContext für Core Data Operationen.
     @Environment(\.managedObjectContext) private var viewContext
-    
+
     // Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false  // State Variable hinzufügen
     
+    /// Der StatisticsManager, der die Statistiken verwaltet.
+    @State private var statisticsManager: StatisticsManager
+
     /// Die Höhe des oberen Bereichs mit den Statistiken.
     private let topSectionHeight: CGFloat = 60
     
+    @FetchRequest(
+        sortDescriptors: [NSSortDescriptor(keyPath: \GameStatus.points, ascending: false)],
+        animation: .default)
+    private var gameStatus: FetchedResults<GameStatus>
+
     /// Initialisiert die StartseiteView.
     /// - Parameters:
     ///   - initializer: Der Initializer für den GameState und HistoryEntryManager.
     ///   - showTimer: Ein Binding, das angibt, ob der Timer angezeigt werden soll.
     ///   - viewContext: Der ViewContext für Core Data Operationen.
     init(initializer: Initializer, showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
-        self._gameState = StateObject(wrappedValue: initializer.gameState)
+        self.gameState = initializer.gameState
         self._textModell = StateObject(wrappedValue: TextModell())
         self._historyEntryManager = StateObject(wrappedValue: initializer.historyEntryManager)
+        self._statisticsManager = State(initialValue: StatisticsManager(context: viewContext))
     }
-    
+
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
-            
+
             GeometryReader { geometry in
                 VStack(spacing: 5) {
                     VStack(spacing: 0) {
@@ -78,21 +87,24 @@ struct StartseiteView: View {
                     .padding(.bottom, 8)
                     
                     Spacer()
-                    
+
                     VStack(spacing: 0) {
                         PunkteGrid(gameState: gameState, gridWidth: geometry.size.width * 0.8) // Anzeige des Punkte-Grids
                     }
                     .frame(height: geometry.size.width * 0.8)
                     .frame(maxWidth: .infinity)
-                    
+
                     Spacer()
-                    
+
                     VStack {
                         ButtonBereich(
                             gameState: gameState,
                             showMotivationsView: $showMotivationsView,
                             onIncrementPoints: {
-                                gameState.incrementPoints() // Aktion für den "Nicht Rauchen"-Button
+                                // Aktion für den "Nicht Rauchen"-Button
+                                if let currentGameStatus = gameStatus.first {
+                                    statisticsManager.handlePointIncrement(forGameStatus: currentGameStatus)
+                                }
                             },
                             onRauchenEingabe: {
                                 showReflectionsView = true // Aktion für den "Rauchen"-Button
@@ -135,27 +147,27 @@ struct StartseiteView: View {
             appearanceChanged.toggle()  // State Variable ändern
         }
     }
-    
+
     /// Speichert den aktuellen Fortschritt (Punkte und Level) in UserDefaults.
     func speichereFortschritt() {
         let defaults = UserDefaults.standard
         defaults.set(gameState.points, forKey: "gespeicherterPunktestand")
         defaults.set(gameState.currentLevel, forKey: "gespeichertesLevel")
     }
-    
+
     /// Lädt den gespeicherten Fortschritt (Punkte und Level) aus UserDefaults.
     func ladeFortschritt() {
         let defaults = UserDefaults.standard
         let gespeicherterPunktestand = defaults.integer(forKey: "gespeicherterPunktestand")
         let gespeichertesLevel = defaults.integer(forKey: "gespeichertesLevel")
-        
+
         gameState.points = gespeicherterPunktestand
-        
+
         if gespeichertesLevel > 0 {
             gameState.currentLevel = gespeichertesLevel
         }
     }
-    
+
     /// Ein PreferenceKey, um die Höhe einer View zu messen.
     struct ViewHeightKey: PreferenceKey {
         static var defaultValue: CGFloat { 0 }
@@ -164,7 +176,6 @@ struct StartseiteView: View {
         }
     }
 }
-
 
 
 

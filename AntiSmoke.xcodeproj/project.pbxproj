@@ -49,6 +49,7 @@
 		03F773AB2CDB9A260068151A /* PixeloidSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03F773AA2CDB9A260068151A /* PixeloidSans.ttf */; };
 		6B5B044E2D02420E00178878 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 6B5B044D2D02420E00178878 /* Settings.bundle */; };
 		6B5B04542D0AEE5000178878 /* LaunchScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */; };
+		6B5B04582D15A64D00178878 /* StatisticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04572D15A64D00178878 /* StatisticsManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -133,6 +134,7 @@
 		03F773AA2CDB9A260068151A /* PixeloidSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PixeloidSans.ttf; sourceTree = "<group>"; };
 		6B5B044D2D02420E00178878 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreenView.swift; sourceTree = "<group>"; };
+		6B5B04572D15A64D00178878 /* StatisticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -292,6 +294,7 @@
 				03F772E62C4EEB540068151A /* Level.swift */,
 				03F772E82C4EEC9A0068151A /* GameState.swift */,
 				03F773842CBD23CB0068151A /* TextManager.swift */,
+				6B5B04572D15A64D00178878 /* StatisticsManager.swift */,
 			);
 			path = Logic;
 			sourceTree = "<group>";
@@ -494,6 +497,7 @@
 				03F7737F2CBD11910068151A /* ButtonPrimary.swift in Sources */,
 				03654DED2CE29F2E003120DD /* Divider.swift in Sources */,
 				03F773852CBD23CB0068151A /* TextManager.swift in Sources */,
+				6B5B04582D15A64D00178878 /* StatisticsManager.swift in Sources */,
 				03F772B62C4EE9DE0068151A /* AntiSmokeApp.swift in Sources */,
 				03B056952CEF5CAC00291BAC /* NeumorphicCard.swift in Sources */,
 				03F7739B2CDA3A630068151A /* VintageDisplayView.swift in Sources */,
