@@ -10,23 +10,14 @@ import CoreData
 
 /// Die View für die Startseite der Anwendung.
 struct StartseiteView: View {
-    /// Der GameState, der den Spielzustand verwaltet.
-    @ObservedObject var gameState: GameState
+    /// Der GameViewModel, der den Spielzustand verwaltet.
+    @ObservedObject var gameViewModel: GameViewModel
 
     /// Das TextModell, das die Texte enthält.
     @StateObject private var textModell: TextModell
 
     /// Der HistoryEntryManager, der die History-Einträge verwaltet.
-    @StateObject private var historyEntryManager: HistoryEntryManager
-
-    /// Der Highscore des Spielers.
-    @State private var highscore: Int = 0
-
-    /// Gibt an, ob die ReflectionsView angezeigt werden soll.
-    @State private var showReflectionsView = false
-
-    /// Gibt an, ob die MotivationsView angezeigt werden soll.
-    @State private var showMotivationsView = false
+    @ObservedObject var historyEntryManager: HistoryEntryManager
 
     /// Der Umgebungs-ViewContext für Core Data Operationen.
     @Environment(\.managedObjectContext) private var viewContext
@@ -34,28 +25,31 @@ struct StartseiteView: View {
     // Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false  // State Variable hinzufügen
-    
+
     /// Der StatisticsManager, der die Statistiken verwaltet.
-    @State private var statisticsManager: StatisticsManager
+    @State private var statisticsManager: StatisticsManager // Geändert zu State
 
     /// Die Höhe des oberen Bereichs mit den Statistiken.
     private let topSectionHeight: CGFloat = 60
-    
+
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \GameStatus.points, ascending: false)],
         animation: .default)
     private var gameStatus: FetchedResults<GameStatus>
+    
+    /// Gibt an, ob die ReflectionsView angezeigt werden soll.
+    @State private var showReflectionsView = false
+    
+    /// Gibt an, ob die MotivationsView angezeigt werden soll.
+    @State private var showMotivationsView = false
 
-    /// Initialisiert die StartseiteView.
-    /// - Parameters:
-    ///   - initializer: Der Initializer für den GameState und HistoryEntryManager.
-    ///   - showTimer: Ein Binding, das angibt, ob der Timer angezeigt werden soll.
-    ///   - viewContext: Der ViewContext für Core Data Operationen.
-    init(initializer: Initializer, showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
-        self.gameState = initializer.gameState
+    init(showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
+        let historyEntryManager = HistoryEntryManager(viewContext: viewContext)
         self._textModell = StateObject(wrappedValue: TextModell())
-        self._historyEntryManager = StateObject(wrappedValue: initializer.historyEntryManager)
-        self._statisticsManager = State(initialValue: StatisticsManager(context: viewContext))
+        self.historyEntryManager = historyEntryManager
+        let gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext)
+        self.gameViewModel = gameViewModel // Initialisierung von gameViewModel
+        _statisticsManager = State(initialValue: StatisticsManager(context: viewContext)) // Initialisierung von statisticsManager
     }
 
     /// Erstellt den Body der View.
@@ -74,10 +68,9 @@ struct StartseiteView: View {
                             lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                             width: geometry.size.width * 0.8,
                             height: 100,
-                            level: gameState.currentLevel,
-                            points: gameState.points,
-                            highscore: gameState.highscore,
-                            gameState: gameState
+                            level: gameViewModel.calculateLevel(from: gameViewModel.points), // Level dynamisch berechnen
+                            points: gameViewModel.points,
+                            gameViewModel: gameViewModel // Nur noch gameViewModel übergeben
                         ) // Anzeige der Statistiken im Vintage-Stil
                         .frame(height: topSectionHeight)
                         .padding()
@@ -85,11 +78,13 @@ struct StartseiteView: View {
                     .frame(height: 100)
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 8)
-                    
+
+                    Text("Klicks letzte 24h: \(statisticsManager.numberOfClicksLast24Hours(forGameStatus: gameStatus.first))")
+
                     Spacer()
 
                     VStack(spacing: 0) {
-                        PunkteGrid(gameState: gameState, gridWidth: geometry.size.width * 0.8) // Anzeige des Punkte-Grids
+                        PunkteGrid(gameViewModel: gameViewModel, gridWidth: geometry.size.width * 0.8) // Umbenannt, Anzeige des Punkte-Grids
                     }
                     .frame(height: geometry.size.width * 0.8)
                     .frame(maxWidth: .infinity)
@@ -98,13 +93,11 @@ struct StartseiteView: View {
 
                     VStack {
                         ButtonBereich(
-                            gameState: gameState,
+                            gameViewModel: gameViewModel, // Umbenannt
                             showMotivationsView: $showMotivationsView,
                             onIncrementPoints: {
                                 // Aktion für den "Nicht Rauchen"-Button
-                                if let currentGameStatus = gameStatus.first {
-                                    statisticsManager.handlePointIncrement(forGameStatus: currentGameStatus)
-                                }
+                                gameViewModel.incrementPoints()
                             },
                             onRauchenEingabe: {
                                 showReflectionsView = true // Aktion für den "Rauchen"-Button
@@ -124,47 +117,28 @@ struct StartseiteView: View {
                 }
             }
             .fullScreenCover(isPresented: $showReflectionsView) {
-                ReflectionsView(gameState: gameState) // Anzeige der ReflectionsView
+                ReflectionsView(gameViewModel: gameViewModel) // Umbenannt, Anzeige der ReflectionsView
                     .environmentObject(historyEntryManager)
+                    .environmentObject(statisticsManager)
             }
             .fullScreenCover(isPresented: $showMotivationsView) {
-                MotivationsView(textModell: textModell, gameState: gameState) // Anzeige der MotivationsView
+                MotivationsView(textModell: textModell, gameViewModel: gameViewModel) // Umbenannt, Anzeige der MotivationsView
+                    .environmentObject(historyEntryManager)
+                    .environmentObject(statisticsManager)
             }
             .onAppear {
-                highscore = gameState.loadHighscore() // Highscore laden
+                gameViewModel.highscore = gameViewModel.loadHighscore() // Highscore laden
                 if let currentEntry = historyEntryManager.currentHistoryEntry {
-                    gameState.updateHighscoreIfNecessary(entry: currentEntry)
+                    gameViewModel.updateHighscoreIfNecessary(entry: currentEntry) // Umbenannt
                 }
-                ladeFortschritt() // Fortschritt laden
-            }
-            .onChange(of: gameState.points) { _, newPoints in
-                speichereFortschritt() // Fortschritt speichern
+                gameViewModel.loadPointsFromCoreData(context: viewContext) // Punkte aus Core Data laden
             }
         }
         .environment(\.managedObjectContext, viewContext) // Umgebungs-ViewContext bereitstellen
+        .environmentObject(statisticsManager) // Füge statisticsManager als EnvironmentObject hinzu
         .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
         .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
             appearanceChanged.toggle()  // State Variable ändern
-        }
-    }
-
-    /// Speichert den aktuellen Fortschritt (Punkte und Level) in UserDefaults.
-    func speichereFortschritt() {
-        let defaults = UserDefaults.standard
-        defaults.set(gameState.points, forKey: "gespeicherterPunktestand")
-        defaults.set(gameState.currentLevel, forKey: "gespeichertesLevel")
-    }
-
-    /// Lädt den gespeicherten Fortschritt (Punkte und Level) aus UserDefaults.
-    func ladeFortschritt() {
-        let defaults = UserDefaults.standard
-        let gespeicherterPunktestand = defaults.integer(forKey: "gespeicherterPunktestand")
-        let gespeichertesLevel = defaults.integer(forKey: "gespeichertesLevel")
-
-        gameState.points = gespeicherterPunktestand
-
-        if gespeichertesLevel > 0 {
-            gameState.currentLevel = gespeichertesLevel
         }
     }
 
@@ -176,6 +150,4 @@ struct StartseiteView: View {
         }
     }
 }
-
-
 

@@ -5,10 +5,10 @@
 //  Created by Erik Lolies on 20.12.24.
 //
 
-import Foundation
 import CoreData
+import Combine
 
-class StatisticsManager {
+class StatisticsManager: ObservableObject { // ObservableObject hinzugefügt
 
     let context: NSManagedObjectContext
 
@@ -60,25 +60,26 @@ class StatisticsManager {
             return numberOfClicks(inLast: 24 * 30, forGameStatus: gameStatus)
         }
 
-        // MARK: - Button-Handling
+    // MARK: - Button-Handling
 
-        func handlePointIncrement(forGameStatus gameStatus: GameStatus) {
-            // Erstelle ein neues ProgressLog-Objekt
-            let newProgressLog = ProgressLog(context: context)
-            newProgressLog.timestamp = Date()
-            newProgressLog.amount = 1 // Der Typ von amount sollte jetzt Int64 sein, wenn du die empfohlene Lösung verwendet hast.
-            newProgressLog.gameStatus = gameStatus
-
+        func handlePointIncrement(forGameViewModel gameViewModel: GameViewModel) {
             // Aktualisiere den GameStatus
-            gameStatus.points += newProgressLog.amount // Keine Typkonvertierung mehr notwendig
-            gameStatus.lastUpdate = Date() // Setze das lastUpdate-Datum
+            gameViewModel.incrementPoints()
+        }
+        
+        // Hilfsfunktion, um den aktuellen GameStatus zu laden (falls noch nicht vorhanden)
+        func fetchCurrentGameStatus(in context: NSManagedObjectContext) -> GameStatus? {
+            let request: NSFetchRequest<GameStatus> = GameStatus.fetchRequest()
+            // Hier können zusätzliche Bedingungen hinzugefügt werden, z.B. ein bestimmtes Attribut,
+            // das den "aktiven" GameStatus kennzeichnet, falls es mehrere geben kann.
+            request.fetchLimit = 1
 
-            // Speichere die Änderungen
             do {
-                try context.save()
-                print("ProgressLog und GameStatus erfolgreich gespeichert")
+                let results = try context.fetch(request)
+                return results.first
             } catch {
-                print("Fehler beim Speichern von ProgressLog oder GameStatus: \(error)")
+                print("Fehler beim Laden des GameStatus: \(error)")
+                return nil
             }
         }
     }

@@ -34,8 +34,8 @@ struct VintageTextView: View {
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
     
-    /// Der GameState, der die aktuellen Punkte enthält.
-    @ObservedObject var gameState: GameState
+    /// Der GameViewModel, der die Anzahl der Punkte und die Zielpunktzahl enthält.
+    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
     
     /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
@@ -90,7 +90,7 @@ struct VintageTextView: View {
                     .frame(width: width - 12, height: height - 12)
                     .overlay(
                         VStack(alignment: .leading) {
-                            MotivationTextView(textModell: textModell, gameState: gameState) // Anzeige des Motivationstextes
+                            MotivationTextView(textModell: textModell, gameViewModel: gameViewModel) // Geändert zu gameViewModel
                                 .padding(20)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Spacer()

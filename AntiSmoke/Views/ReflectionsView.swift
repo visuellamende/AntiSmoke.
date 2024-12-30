@@ -12,19 +12,22 @@ import CoreData
 struct ReflectionsView: View {
     /// Eine Funktion zum Schließen der View.
     @Environment(\.dismiss) var dismiss
-    
+
     /// Der Umgebungs-ViewContext für Core Data Operationen.
     @Environment(\.managedObjectContext) private var viewContext
-    
+
     /// Der vom Benutzer eingegebene Text.
     @State private var userInputText: String = ""
-    
-    /// Der GameState, der den Spielzustand verwaltet.
-    @ObservedObject var gameState: GameState
-    
+
+    /// Der GameViewModel, der den Spielzustand verwaltet.
+    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
+
     /// Der HistoryEntryManager, der die History-Einträge verwaltet.
     @EnvironmentObject var historyEntryManager: HistoryEntryManager
-    
+
+    /// Der StatisticsManager, der die Statistiken verwaltet.
+    @EnvironmentObject var statisticsManager: StatisticsManager
+
     /// Eine FetchRequest, die den aktuellen HistoryEntry abruft.
     @FetchRequest(
         entity: HistoryEntry.entity(),
@@ -52,22 +55,22 @@ struct ReflectionsView: View {
                             lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                             width: geometry.size.width * 0.8,
                             height: 240,
-                            gameState: gameState
+                            gameViewModel: gameViewModel // Geändert zu gameViewModel
                         ) // Anzeige des Reflexionstextes im Vintage-Stil
                     }
                     .padding(.top, 20)
 
                     VStack { // Divider
                         Divider(width: geometry.size.width * 0.2,
-                               height: 12,
-                               cornerRadius: 25,
-                               mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
-                               darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
-                               lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
+                                height: 12,
+                                cornerRadius: 25,
+                                mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                                darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                                lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
                         .padding(.top, 6)
                         .padding(.bottom, 6)
                     }
-                    
+
                     VStack(spacing: 0) { // TextEditor
                         NeumorphicCard(cardWidth: geometry.size.width * 0.8) {
                             TextEditorWithPlaceholder(text: $userInputText) // Anzeige eines TextEditors mit Placeholder
@@ -86,8 +89,7 @@ struct ReflectionsView: View {
                     VStack(spacing: 20) { // Buttons
                         Button(action: {
                             // Aktion für den "Ich rauche doch nicht"-Button
-                            gameState.incrementPoints() // Punkte erhöhen
-                            historyEntryManager.updateHistoryEntry(with: gameState.points) // History-Eintrag aktualisieren
+                            statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel) // Geändert zu forGameViewModel
                             dismiss() // View schließen
                         }) {
                             Text("Doch nicht rauchen")
@@ -100,11 +102,12 @@ struct ReflectionsView: View {
 
                         Button(action: {
                             // Aktion für den "Ja, ich rauche eine"-Button
-                            if let entry = historyEntryManager.currentHistoryEntry {
+                            if let entry = historyEntries.first {
                                 entry.note = userInputText // Notiz zum History-Eintrag hinzufügen
+                                entry.endTime = Date()
                             }
-                            historyEntryManager.beendeSerie(grund: userInputText, punkte: gameState.points) // Serie beenden
-                            gameState.serieBeendet(punkte: gameState.points) // Spielzustand zurücksetzen
+                            historyEntryManager.beendeSerie(grund: userInputText, punkte: gameViewModel.points) // Geändert zu gameViewModel
+                            gameViewModel.serieBeendet(punkte: gameViewModel.points) // Geändert zu gameViewModel
                             dismiss() // View schließen
                         }) {
                             Text("Tatsächlich rauchen")

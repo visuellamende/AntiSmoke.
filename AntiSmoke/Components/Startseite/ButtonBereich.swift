@@ -10,18 +10,18 @@ import CoreData
 
 /// Eine View, die zwei Buttons anzeigt.
 struct ButtonBereich: View {
-    /// Der GameState, der die Punkte verwaltet.
-    @ObservedObject var gameState: GameState
-    
+    /// Der GameViewModel, der die Punkte verwaltet.
+    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
+
     /// Ein Binding, das angibt, ob die Motivationsansicht angezeigt werden soll.
     @Binding var showMotivationsView: Bool
-    
+
     /// Eine Aktion, die ausgeführt wird, wenn der "Nicht Rauchen"-Button gedrückt wird.
     let onIncrementPoints: () -> Void
-    
+
     /// Eine Aktion, die ausgeführt wird, wenn der "Rauchen"-Button gedrückt wird.
     let onRauchenEingabe: () -> Void
-    
+
     /// Die Breite der Buttons.
     let buttonWidth: CGFloat
 

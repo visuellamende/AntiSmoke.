@@ -9,10 +9,13 @@ import SwiftUI
 import Combine
 
 struct LaunchScreenView: View {
-    @EnvironmentObject var gameState: GameState
+    @Environment(\.managedObjectContext) private var viewContext
+    @EnvironmentObject var gameViewModel: GameViewModel
+    @EnvironmentObject var historyEntryManager: HistoryEntryManager
     @Environment(\.colorScheme) var colorScheme
 
     @State private var showLaunchScreen = true
+    @State private var showHistory = false // State-Variable für die Anzeige der HistoryView
     @State private var contentViewOpacity = 0.0 // Starte mit vollständiger Transparenz
 
     var body: some View {
@@ -29,37 +32,68 @@ struct LaunchScreenView: View {
                     .transition(.opacity)
             }
 
-            // ContentView (sofort anzeigen, aber anfangs transparent)
-            ContentView()
-                .environmentObject(gameState)
-                .opacity(contentViewOpacity) // Steuere die Opacity
+            // ContentView-Logik integriert
+            VStack {
+                HStack {
+                    Spacer()
+                    CustomToggle(width: 120, height: 60, toggleWidthOffset: 8, cornerRadius: 8, padding: 8, isToggled: $showHistory)
+                    Spacer()
+                }
+                .padding()
+
+                GeometryReader { geometry in
+                    HStack(spacing: 0) {
+                        StartseiteView(showTimer: .constant(false), viewContext: viewContext)
+                            .environmentObject(gameViewModel)
+                            .environmentObject(historyEntryManager)
+                            .frame(width: geometry.size.width)
+                        HistoryView()
+                            .environment(\.managedObjectContext, viewContext)
+                            .environmentObject(gameViewModel)
+                            .environmentObject(historyEntryManager)
+                            .frame(width: geometry.size.width)
+                    }
+                    .offset(x: showHistory ? -geometry.size.width : 0)
+                    .gesture(
+                        DragGesture()
+                            .onEnded { value in
+                                if value.predictedEndTranslation.width < -geometry.size.width / 2 {
+                                    showHistory = true
+                                } else if value.predictedEndTranslation.width > geometry.size.width / 2 {
+                                    showHistory = false
+                                }
+                            }
+                    )
+                }
+            }
+            .opacity(contentViewOpacity) // Steuere die Opacity der ContentView-Logik
         }
         .onAppear {
             // Verzögerung für den Launchscreen
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                // ContentView einblenden
+                // ContentView-Logik einblenden
                 withAnimation(.easeInOut(duration: 0.5)) {
                     contentViewOpacity = 1.0
                 }
             }
 
-            // Schaut, ob die Daten von der Cloud schon geladen sind, und falls ja, die ContentView anzeigen.
+            // Schaut, ob die Daten von der Cloud schon geladen sind, und falls ja, die ContentView-Logik anzeigen.
             DispatchQueue.main.async {
-                if gameState.dataImportedFromiCloud {
+                if gameViewModel.dataImportedFromiCloud {
                     withAnimation {
                         contentViewOpacity = 1.0
                     }
                 }
             }
         }
-        // Überwacht Änderungen in gameState.dataImportedFromiCloud
-        .onChange(of: gameState.dataImportedFromiCloud) { newValue in
-            if newValue {
-                withAnimation {
-                    contentViewOpacity = 1.0
+        // Überwacht Änderungen in gameViewModel.dataImportedFromiCloud
+        .onChange(of: gameViewModel.dataImportedFromiCloud) { oldValue, newValue in // Geändert
+                    if newValue {
+                        withAnimation {
+                            contentViewOpacity = 1.0
+                        }
+                    }
                 }
-            }
-        }
         .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
         .onAppear {
             print("LaunchScreenView erschien. appearance: \(UserDefaultsManager.shared.getAppearanceMode()), colorScheme: \(colorScheme)")

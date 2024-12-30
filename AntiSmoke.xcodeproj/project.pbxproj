@@ -24,7 +24,7 @@
 		03F772D62C4EE9E00068151A /* AntiSmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772D52C4EE9E00068151A /* AntiSmokeUITests.swift */; };
 		03F772D82C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772D72C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift */; };
 		03F772E72C4EEB540068151A /* Level.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E62C4EEB540068151A /* Level.swift */; };
-		03F772E92C4EEC9A0068151A /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E82C4EEC9A0068151A /* GameState.swift */; };
+		03F772E92C4EEC9A0068151A /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772E82C4EEC9A0068151A /* GameViewModel.swift */; };
 		03F772EB2C4EF3E20068151A /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F772EA2C4EF3E20068151A /* ColorExtensions.swift */; };
 		03F7731A2C551EC40068151A /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03F773192C551EC40068151A /* AppIntents.framework */; };
 		03F7734C2C552A770068151A /* UserDefaultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7734B2C552A770068151A /* UserDefaultsManager.swift */; };
@@ -103,7 +103,7 @@
 		03F772D52C4EE9E00068151A /* AntiSmokeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeUITests.swift; sourceTree = "<group>"; };
 		03F772D72C4EE9E00068151A /* AntiSmokeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSmokeUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		03F772E62C4EEB540068151A /* Level.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level.swift; sourceTree = "<group>"; };
-		03F772E82C4EEC9A0068151A /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		03F772E82C4EEC9A0068151A /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
 		03F772EA2C4EF3E20068151A /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 		03F772F02C5102110068151A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		03F772FD2C51517D0068151A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -209,9 +209,9 @@
 				03F7736E2C6F5F680068151A /* Logic */,
 				03F773542C55348F0068151A /* Components */,
 				03F773512C5530CF0068151A /* Views */,
+				03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */,
 				03F773492C5529340068151A /* AntiSmoke.entitlements */,
 				03F772F02C5102110068151A /* Info.plist */,
-				03F772B52C4EE9DE0068151A /* AntiSmokeApp.swift */,
 				03F772B92C4EE9E00068151A /* Assets.xcassets */,
 				03F772BE2C4EE9E00068151A /* Persistence.swift */,
 				03F772C02C4EE9E00068151A /* AntiSmoke.xcdatamodeld */,
@@ -292,7 +292,7 @@
 			children = (
 				03F7736F2C6F5F930068151A /* HistoryEntryManager.swift */,
 				03F772E62C4EEB540068151A /* Level.swift */,
-				03F772E82C4EEC9A0068151A /* GameState.swift */,
+				03F772E82C4EEC9A0068151A /* GameViewModel.swift */,
 				03F773842CBD23CB0068151A /* TextManager.swift */,
 				6B5B04572D15A64D00178878 /* StatisticsManager.swift */,
 			);
@@ -400,7 +400,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1520;
-				LastUpgradeCheck = 1520;
+				LastUpgradeCheck = 1610;
 				TargetAttributes = {
 					03F772B12C4EE9DE0068151A = {
 						CreatedOnToolsVersion = 15.2;
@@ -484,7 +484,7 @@
 				03F7738B2CC27EF20068151A /* Initializer.swift in Sources */,
 				03654DEF2CE3D717003120DD /* VintageStatsDisplay.swift in Sources */,
 				03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */,
-				03F772E92C4EEC9A0068151A /* GameState.swift in Sources */,
+				03F772E92C4EEC9A0068151A /* GameViewModel.swift in Sources */,
 				03F7738D2CCB97440068151A /* CustomToggle.swift in Sources */,
 				03F773872CBD42220068151A /* MotivationsView.swift in Sources */,
 				03F773792C761F460068151A /* ReflectionsView.swift in Sources */,
@@ -663,7 +663,6 @@
 		03F772DC2C4EE9E00068151A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = AntiSmoke/AntiSmoke.entitlements;
@@ -697,7 +696,6 @@
 		03F772DD2C4EE9E00068151A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = AntiSmoke/AntiSmoke.entitlements;
@@ -731,7 +729,6 @@
 		03F772DF2C4EE9E00068151A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -751,7 +748,6 @@
 		03F772E02C4EE9E00068151A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -771,7 +767,6 @@
 		03F772E22C4EE9E00068151A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 67PM36PA38;
@@ -789,7 +784,6 @@
 		03F772E32C4EE9E00068151A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 67PM36PA38;

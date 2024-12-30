@@ -31,8 +31,7 @@ struct VintageReflectionsText: View {
     /// Die Höhe des Displays.
     var height: CGFloat
     
-    /// Der GameState, der die aktuellen Punkte enthält.
-    @ObservedObject var gameState: GameState
+    @ObservedObject var gameViewModel: GameViewModel
     
     /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
@@ -92,7 +91,7 @@ struct VintageReflectionsText: View {
                                 .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
                                 .padding(EdgeInsets(top: 20, leading: 20, bottom: 0, trailing: 20))
 
-                            Text("Du hast schon \(gameState.points) Mal Nein zu einer Zigarette gesagt, möchtest du jetzt wieder bei 0 anfangen?")
+                            Text("Du hast schon \(gameViewModel.points) Mal Nein zu einer Zigarette gesagt, möchtest du jetzt wieder bei 0 anfangen?")
                                 .font(.custom("PixeloidSans", size: 18))
                                 .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
                                 .multilineTextAlignment(.leading)
