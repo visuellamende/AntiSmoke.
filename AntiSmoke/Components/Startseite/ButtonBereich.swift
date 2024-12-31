@@ -6,12 +6,10 @@
 //
 
 import SwiftUI
-import CoreData
 
-/// Eine View, die zwei Buttons anzeigt.
 struct ButtonBereich: View {
     /// Der GameViewModel, der die Punkte verwaltet.
-    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
+    @ObservedObject var gameViewModel: GameViewModel
 
     /// Ein Binding, das angibt, ob die Motivationsansicht angezeigt werden soll.
     @Binding var showMotivationsView: Bool
@@ -25,10 +23,9 @@ struct ButtonBereich: View {
     /// Die Breite der Buttons.
     let buttonWidth: CGFloat
 
-    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
-    @State private var appearanceChanged = false  // State Variable hinzufügen
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false
 
-    /// Erstellt den Body der View.
     var body: some View {
         VStack(spacing: 0) {
             Button(action: {
@@ -38,12 +35,12 @@ struct ButtonBereich: View {
             }) {
                 Text("Rauchfrei bleiben")
                     .font(.custom("NunitoSans7pt-Medium", size: 16))
-                    .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue) // Textfarbe an Farbschema anpassen
+                    .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue)
             }
-            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil und -Farbe an Farbschema anpassen
-            .compositingGroup() // Compositing Group für bessere Performance
-            .frame(width: buttonWidth) // Breite des Buttons festlegen
-            .padding(.bottom, 30) // Padding unten hinzufügen
+            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite))
+            .compositingGroup()
+            .frame(width: buttonWidth)
+            .padding(.bottom, 30)
 
             Button(action: {
                 // Aktion für den "Rauchen"-Button
@@ -51,16 +48,16 @@ struct ButtonBereich: View {
             }) {
                 Text("Ich möchte rauchen")
                     .font(.custom("NunitoSans7pt-Medium", size: 16))
-                    .foregroundColor(colorScheme == .dark ? .dmBlack.opacity(0.8) : .bhBlack.opacity(0.8)) // Textfarbe an Farbschema anpassen
+                    .foregroundColor(colorScheme == .dark ? .dmBlack.opacity(0.8) : .bhBlack.opacity(0.8))
             }
-            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil und -Farbe an Farbschema anpassen
-            .compositingGroup() // Compositing Group für bessere Performance
-            .frame(width: buttonWidth) // Breite des Buttons festlegen
-            .padding(.horizontal, 16) // Padding links und rechts hinzufügen
+            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite))
+            .compositingGroup()
+            .frame(width: buttonWidth)
+            .padding(.horizontal, 16)
         }
-        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
-        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
-            appearanceChanged.toggle()  // State Variable ändern
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
+            appearanceChanged.toggle()
         }
     }
 }

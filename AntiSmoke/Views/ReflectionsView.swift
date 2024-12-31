@@ -89,7 +89,7 @@ struct ReflectionsView: View {
                     VStack(spacing: 20) { // Buttons
                         Button(action: {
                             // Aktion für den "Ich rauche doch nicht"-Button
-                            statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel) // Geändert zu forGameViewModel
+                            statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel)
                             dismiss() // View schließen
                         }) {
                             Text("Doch nicht rauchen")

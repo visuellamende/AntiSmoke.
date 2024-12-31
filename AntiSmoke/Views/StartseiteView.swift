@@ -27,7 +27,7 @@ struct StartseiteView: View {
     @State private var appearanceChanged = false  // State Variable hinzufügen
 
     /// Der StatisticsManager, der die Statistiken verwaltet.
-    @State private var statisticsManager: StatisticsManager // Geändert zu State
+    @EnvironmentObject var statisticsManager: StatisticsManager // Geändert zu EnvironmentObject
 
     /// Die Höhe des oberen Bereichs mit den Statistiken.
     private let topSectionHeight: CGFloat = 60
@@ -47,9 +47,7 @@ struct StartseiteView: View {
         let historyEntryManager = HistoryEntryManager(viewContext: viewContext)
         self._textModell = StateObject(wrappedValue: TextModell())
         self.historyEntryManager = historyEntryManager
-        let gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext)
-        self.gameViewModel = gameViewModel // Initialisierung von gameViewModel
-        _statisticsManager = State(initialValue: StatisticsManager(context: viewContext)) // Initialisierung von statisticsManager
+        self.gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext)
     }
 
     /// Erstellt den Body der View.
@@ -93,11 +91,11 @@ struct StartseiteView: View {
 
                     VStack {
                         ButtonBereich(
-                            gameViewModel: gameViewModel, // Umbenannt
+                            gameViewModel: gameViewModel,
                             showMotivationsView: $showMotivationsView,
                             onIncrementPoints: {
                                 // Aktion für den "Nicht Rauchen"-Button
-                                gameViewModel.incrementPoints()
+                                statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel) // Hier geändert
                             },
                             onRauchenEingabe: {
                                 showReflectionsView = true // Aktion für den "Rauchen"-Button

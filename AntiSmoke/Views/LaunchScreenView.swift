@@ -54,6 +54,7 @@ struct LaunchScreenView: View {
                             .frame(width: geometry.size.width)
                     }
                     .offset(x: showHistory ? -geometry.size.width : 0)
+                    .animation(.easeInOut, value: showHistory)
                     .gesture(
                         DragGesture()
                             .onEnded { value in
