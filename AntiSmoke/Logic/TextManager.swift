@@ -59,22 +59,25 @@ class TextModell: ObservableObject {
                     }
                 } catch {
                     // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
+                    print("Fehler beim Dekodieren der JSON-Daten: \(error)")
                 }
             } else {
                 // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
+                print("Fehler beim Laden der Daten von der URL: \(url)")
             }
         } else {
             // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
+            print("Fehler: Texte.json nicht gefunden.")
         }
     }
 
     /// Liefert einen zufälligen Text für die aktuelle Punktzahl.
-    /// - Parameter gameState: Der aktuelle Spielzustand.
+    /// - Parameter gameViewModel: Das aktuelle GameViewModel.
     /// - Returns: Einen zufälligen Text.
-    func textFuerAktuelleStufe(gameState: GameState) -> String {
-        let aktuelleStufe = gameState.points
-        if aktuelleStufe > 0 && aktuelleStufe <= punkte.count {
-            let varianten = punkte[aktuelleStufe - 1].varianten
+    func textFuerAktuelleStufe(gameViewModel: GameViewModel) -> String { // Geändert zu GameViewModel
+        let aktuellePunkte = gameViewModel.points // Geändert zu punkte
+        if aktuellePunkte > 0 && aktuellePunkte <= punkte.count {
+            let varianten = punkte[aktuellePunkte - 1].varianten
             return varianten.randomElement() ?? "Bleib stark!"
         } else {
             return "Du bist ein Vorbild!"

@@ -9,8 +9,8 @@ import SwiftUI
 
 /// Eine View, die ein Grid aus Punkten im neumorphischen Stil darstellt.
 struct PunkteGrid: View {
-    /// Der GameState, der die Anzahl der Punkte und die Zielpunktzahl enthält.
-    @ObservedObject var gameState: GameState
+    /// Der GameViewModel, der die Anzahl der Punkte und die Zielpunktzahl enthält.
+    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
     
     /// Die Breite des Grids.
     let gridWidth: CGFloat
@@ -20,8 +20,8 @@ struct PunkteGrid: View {
 
     /// Erstellt den Body der View.
     var body: some View {
-        let numColumns = Int(floor(sqrt(Double(gameState.targetPoints)))) // Anzahl der Spalten berechnen
-        let numRows = numColumns // Anzahl der Zeilen entspricht der Anzahl der Spalten
+        let numColumns = gameViewModel.gridSize // Anzahl der Spalten und Zeilen aus GameViewModel beziehen
+        let numRows = numColumns
 
         let gridSpacing = calculateGridSpacing(numColumns: numColumns, gridWidth: gridWidth) // Abstand zwischen den Punkten berechnen
 
@@ -44,8 +44,8 @@ struct PunkteGrid: View {
 
         VStack(spacing: 0) {
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(itemSize), spacing: gridSpacing), count: numColumns), spacing: gridSpacing) {
-                ForEach(0..<gameState.targetPoints, id: \.self) { index in
-                    NeumorphicPunkt(size: itemSize, color: index < gameState.points ? .bhBlue : .bhBlack) // Punkte anzeigen
+                ForEach(0..<gameViewModel.targetPoints, id: \.self) { index in
+                    NeumorphicPunkt(size: itemSize, color: index < gameViewModel.points ? .bhBlue : .bhBlack) // Punkte anzeigen, Farbe aus GameViewModel beziehen
                 }
             }
             .frame(width: gridWidth, height: gridHeight) // Größe des Grids festlegen

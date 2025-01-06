@@ -12,29 +12,26 @@ import CoreData
 struct MotivationsView: View {
     /// Eine Funktion zum Schließen der View.
     @Environment(\.dismiss) var dismiss
-    
+
     /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false  // State Variable hinzufügen
-    
+
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
-    
-    /// Der GameState, der den Spielzustand verwaltet.
-    @ObservedObject var gameState: GameState
-    
+
+    /// Der GameViewModel, der den Spielzustand verwaltet.
+    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
+
+    /// Der HistoryEntryManager, der die History-Einträge verwaltet.
+    @EnvironmentObject var historyEntryManager: HistoryEntryManager
+
+    /// Der StatisticsManager, der die Statistiken verwaltet.
+    @EnvironmentObject var statisticsManager: StatisticsManager
+
     /// Gibt an, ob der Text angezeigt werden soll.
     @State private var showText = false
-    
-    /// Initialisiert die MotivationsView.
-    /// - Parameters:
-    ///   - textModell: Das TextModell, das die Texte enthält.
-    ///   - gameState: Der GameState, der den Spielzustand verwaltet.
-    init(textModell: TextModell, gameState: GameState) {
-        self.textModell = textModell
-        self.gameState = gameState
-    }
-    
+
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
@@ -45,11 +42,11 @@ struct MotivationsView: View {
                     
                     VStack { // Divider
                         Divider(width: geometry.size.width * 0.2,
-                               height: 12,
-                               cornerRadius: 25,
-                               mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
-                               darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
-                               lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
+                                height: 12,
+                                cornerRadius: 25,
+                                mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
+                                darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
+                                lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
                         .padding(.top, 40)
                     }
                     
@@ -63,7 +60,7 @@ struct MotivationsView: View {
                         lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
                         width: geometry.size.width * 0.8,
                         height: 96,
-                        points: gameState.points
+                        points: gameViewModel.points // Geändert zu gameViewModel
                     )
                     
                     Spacer()
@@ -79,7 +76,7 @@ struct MotivationsView: View {
                             width: geometry.size.width * 0.8,
                             height: 300,
                             textModell: textModell,
-                            gameState: gameState
+                            gameViewModel: gameViewModel // Geändert zu gameViewModel
                         ) // Anzeige des Motivationstextes im Vintage-Stil
                         .padding(.top, 2)
                         
@@ -120,17 +117,17 @@ struct MotivationsView: View {
 struct MotivationTextView: View {
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
-    
-    /// Der GameState, der den Spielzustand verwaltet.
-    @ObservedObject var gameState: GameState
+
+    /// Der GameViewModel, der den Spielzustand verwaltet.
+    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
 
     @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
     @State private var appearanceChanged = false  // State Variable hinzufügen
-    
+
     /// Erstellt den Body der View.
     var body: some View {
-        let motivationText = textModell.textFuerAktuelleStufe(gameState: gameState) // Den passenden Motivationstext abrufen
-        
+        let motivationText = textModell.textFuerAktuelleStufe(gameViewModel: gameViewModel) // Geändert zu gameViewModel
+
         Text(motivationText) // Anzeige des Motivationstextes
             .font(.custom("PixeloidSans", size: 18))
             .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen

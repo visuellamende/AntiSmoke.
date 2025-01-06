@@ -37,20 +37,13 @@ struct VintageStatsDisplay: View {
     /// Die aktuellen Punkte.
     var points: Int
     
-    /// Der Highscore.
-    var highscore: Int
+    /// Der GameViewModel, der die Anzahl der Punkte und die Zielpunktzahl enthält.
+        @ObservedObject var gameViewModel: GameViewModel
     
     /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false  // State Variable hinzufügen
-    
-    /// GameState als ObservedObject hinzufügen
-    @ObservedObject var gameState: GameState
         
-    @State private var highscoreState: Int = 0 // State-Variable für den Highscore
-    
-    
-    
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
@@ -102,7 +95,7 @@ struct VintageStatsDisplay: View {
                             HStack(spacing: 20) {
                                 VintageStatView(value: level, label: "Level") // Anzeige des Levels
                                 VintageStatView(value: points, label: "Punkte") // Anzeige der Punkte
-                                VintageStatView(value: highscore, label: "Highscore") // Anzeige des Highscores
+                                VintageStatView(value: gameViewModel.highscore, label: "Highscore") // Geändert, um highscore aus GameViewModel zu verwenden
                             }
                             .frame(width: geometry.size.width, alignment: .center)
                             
@@ -166,10 +159,5 @@ struct VintageStatsDisplay: View {
         .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
             appearanceChanged.toggle()
         }
-        .onReceive(gameState.objectWillChange) { _ in
-                    highscoreState = gameState.highscore
-                    print("Highscore in VintageStatsDisplay aktualisiert: \(gameState.highscore)")
-                }
-        
     }
 }

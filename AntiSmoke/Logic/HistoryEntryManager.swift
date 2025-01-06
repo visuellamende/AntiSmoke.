@@ -5,132 +5,111 @@
 //  Created by Erik Lolies on 16.08.24.
 //
 
-import SwiftUI
+import Foundation
 import CoreData
+import SwiftUI
 
-/// Verwaltet die Historie-Einträge der Anwendung.
 class HistoryEntryManager: ObservableObject {
-    /// Der aktuell bearbeitete HistoryEntry.
-    @Published var currentHistoryEntry: HistoryEntry?
-    
-    /// Der ViewContext für Core Data Operationen.
-    private let viewContext: NSManagedObjectContext
-    
-    /// Die ID des letzten HistoryEntry, gespeichert in AppStorage.
-    @AppStorage("lastHistoryEntryID") private var lastHistoryEntryID: Int = 0
-    
-    /// Der NSPersistentCloudKitContainer für Core Data und CloudKit.
     let container: NSPersistentCloudKitContainer
+    @Published var currentHistoryEntry: HistoryEntry?
+    @Published var historyEntries: [HistoryEntry] = []
 
-    /// Initialisiert den HistoryEntryManager.
-    /// - Parameter viewContext: Der ViewContext für Core Data Operationen.
-    init(viewContext: NSManagedObjectContext) {
-        self.viewContext = viewContext
-        self.container = PersistenceController.shared.container // Container zuweisen
-        lastHistoryEntryID = loadLastHistoryEntryID() + 1
-    }
-
-    /// Setzt die Punkte eines HistoryEntry zurück und speichert die Änderungen.
-    /// - Parameter points: Die neuen Punkte für den HistoryEntry.
-    func resetPoints(with points: Int) {
-        if let currentEntry = currentHistoryEntry {
-            currentEntry.score = Int32(points)
-            currentEntry.endTime = Date()
-
-            do {
-                try viewContext.save()
-            } catch {
-                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
-            }
-
-            currentHistoryEntry = nil
-        }
-    }
-
-    /// Erstellt einen neuen HistoryEntry und speichert ihn.
-    /// - Parameter points: Die Punkte für den neuen HistoryEntry.
-    func createNewHistoryEntry(with points: Int) {
-        let newEntry = HistoryEntry(context: viewContext)
-        newEntry.timestamp = Date()
-        newEntry.score = Int32(points)
-
-        do {
-            newEntry.entryID = Int32(lastHistoryEntryID)
-            lastHistoryEntryID += 1
-            currentHistoryEntry = newEntry
-            try viewContext.save()
-        } catch {
-            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
-        }
-    }
-
-    /// Aktualisiert den aktuellen HistoryEntry und speichert die Änderungen.
-    /// - Parameter points: Die neuen Punkte für den HistoryEntry.
-    func updateHistoryEntry(with points: Int) {
-        if let currentEntry = currentHistoryEntry {
-            currentEntry.endTime = Date()
-            currentEntry.score = Int32(points)
-
-            do {
-                try viewContext.save()
-                currentHistoryEntry = nil
-            } catch {
-                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
-            }
-        } else {
-            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
-        }
-    }
-    
-    /// Lädt die ID des letzten HistoryEntry aus Core Data.
-    /// - Returns: Die ID des letzten HistoryEntry.
-    private func loadLastHistoryEntryID() -> Int {
-        let fetchRequest: NSFetchRequest<HistoryEntry> = HistoryEntry.fetchRequest()
-        fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \HistoryEntry.entryID, ascending: false)]
-        fetchRequest.fetchLimit = 1
+    init(context: NSManagedObjectContext) {
+        // Verwende den Container aus dem PersistenceController
+        self.container = PersistenceController.shared.container
         
+        loadHistoryEntries(for: context)
+    }
+
+    func loadHistoryEntries(for context: NSManagedObjectContext) {
+        let request: NSFetchRequest<HistoryEntry> = HistoryEntry.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)] // Neueste zuerst
+
         do {
-            let result = try viewContext.fetch(fetchRequest)
-            if let lastEntry = result.first {
-                return Int(lastEntry.entryID)
-            } else {
-                return 0
+            let fetchedEntries = try context.fetch(request)
+            DispatchQueue.main.async {
+                self.historyEntries = fetchedEntries
+                self.currentHistoryEntry = fetchedEntries.first(where: { $0.endTime == nil })
             }
         } catch {
-            // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
-            return 0
+            print("Fehler beim Laden der HistoryEntries: \(error)")
+            // Im Fehlerfall die Arrays leeren
+            DispatchQueue.main.async {
+                self.historyEntries = []
+                self.currentHistoryEntry = nil
+            }
         }
     }
-    
-    /// Beendet eine Serie und speichert den aktuellen HistoryEntry.
-    /// - Parameters:
-    ///   - grund: Der Grund für das Beenden der Serie.
-    ///   - punkte: Die erreichten Punkte.
+
     func beendeSerie(grund: String, punkte: Int) {
+        let context = container.viewContext
+        // Überprüfen, ob ein aktueller Eintrag vorhanden ist
         if let currentEntry = currentHistoryEntry {
             currentEntry.endTime = Date()
             currentEntry.note = grund
             currentEntry.score = Int32(punkte)
+            print("Beende Serie mit \(punkte) Punkten")
 
             do {
-                try viewContext.save()
+                try context.save()
                 currentHistoryEntry = nil
+                loadHistoryEntries(for: context) // Nach dem Speichern neu laden
             } catch {
-                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
+                print("Fehler beim Beenden der Serie: \(error)")
             }
         } else {
-            // Überprüfe, ob bereits ein Eintrag mit endTime == nil existiert
-            let fetchRequest: NSFetchRequest<HistoryEntry> = HistoryEntry.fetchRequest()
-            fetchRequest.predicate = NSPredicate(format: "endTime == nil")
-            do {
-                let existingEntries = try viewContext.fetch(fetchRequest)
-                if existingEntries.isEmpty {
-                    createNewHistoryEntry(with: punkte)
-                }
-                currentHistoryEntry?.note = grund
-            } catch {
-                // Fehlerbehandlung: Hier könnte man den Fehler loggen oder dem Benutzer anzeigen.
-            }
+            print("Kein aktueller Eintrag zum Beenden gefunden.")
+        }
+    }
+
+    func resetPoints(with points: Int) {
+        let context = container.viewContext
+        // Setze den aktuellen Eintrag, falls vorhanden, andernfalls erstelle einen neuen
+        if let currentEntry = currentHistoryEntry {
+            currentEntry.score = Int32(points)
+        } else {
+            createNewHistoryEntry(with: points, in: context) // Korrektur: Kontext hinzufügen
+        }
+
+        do {
+            try context.save()
+            loadHistoryEntries(for: context)
+        } catch {
+            print("Fehler beim Zurücksetzen der Punkte: \(error)")
+        }
+    }
+
+    func updateHistoryEntry(with points: Int) {
+        let context = container.viewContext
+        // Überprüfen, ob bereits ein Eintrag für heute existiert
+        if let existingEntry = historyEntries.first(where: { Calendar.current.isDate($0.timestamp ?? Date(), inSameDayAs: Date()) }) {
+            // Aktualisiere den bestehenden Eintrag
+            existingEntry.score = Int32(points)
+        } else {
+            // Erstelle einen neuen Eintrag
+            createNewHistoryEntry(with: points, in: context) // Korrektur: Kontext hinzufügen
+        }
+
+        do {
+            try context.save()
+            loadHistoryEntries(for: context) // Nach dem Speichern neu laden
+        } catch {
+            print("Fehler beim Aktualisieren des History-Eintrags: \(error)")
+        }
+    }
+
+    // Korrektur: Kontext als Parameter hinzufügen
+    private func createNewHistoryEntry(with points: Int, in context: NSManagedObjectContext) {
+        let newEntry = HistoryEntry(context: context)
+        newEntry.timestamp = Date()
+        newEntry.score = Int32(points)
+        currentHistoryEntry = newEntry
+
+        do {
+            try context.save()
+            loadHistoryEntries(for: context) // Nach dem Speichern neu laden
+        } catch {
+            print("Fehler beim Erstellen eines neuen History-Eintrags: \(error)")
         }
     }
 }
