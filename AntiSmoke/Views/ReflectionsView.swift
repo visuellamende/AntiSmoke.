@@ -8,27 +8,19 @@
 import SwiftUI
 import CoreData
 
-/// Eine View, die dem Benutzer Reflexionsfragen stellt, bevor er eine Zigarette raucht.
 struct ReflectionsView: View {
-    /// Eine Funktion zum Schließen der View.
     @Environment(\.dismiss) var dismiss
-
-    /// Der Umgebungs-ViewContext für Core Data Operationen.
     @Environment(\.managedObjectContext) private var viewContext
-
-    /// Der vom Benutzer eingegebene Text.
-    @State private var userInputText: String = ""
-
-    /// Der GameViewModel, der den Spielzustand verwaltet.
-    @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
-
-    /// Der HistoryEntryManager, der die History-Einträge verwaltet.
     @EnvironmentObject var historyEntryManager: HistoryEntryManager
-
-    /// Der StatisticsManager, der die Statistiken verwaltet.
     @EnvironmentObject var statisticsManager: StatisticsManager
+    @ObservedObject var gameViewModel: GameViewModel
 
-    /// Eine FetchRequest, die den aktuellen HistoryEntry abruft.
+    @Environment(\.colorScheme) var colorScheme
+    @State private var appearanceChanged = false
+    @State private var userInputText: String = ""
+    @FocusState private var isTextFieldFocused: Bool
+    @State private var isKeyboardVisible = false
+
     @FetchRequest(
         entity: HistoryEntry.entity(),
         sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
@@ -36,85 +28,92 @@ struct ReflectionsView: View {
         animation: .default)
     private var historyEntries: FetchedResults<HistoryEntry>
 
-    @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
-    @State private var appearanceChanged = false  // State Variable hinzufügen
-
-    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
-            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea()
 
             GeometryReader { geometry in
                 VStack(spacing: 20) {
-                    VStack(spacing: 0) {
-                        VintageReflectionsText(
-                            cornerRadius: 8,
-                            frameCornerRadius: 12,
-                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
-                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
-                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
-                            width: geometry.size.width * 0.8,
-                            height: 240,
-                            gameViewModel: gameViewModel // Geändert zu gameViewModel
-                        ) // Anzeige des Reflexionstextes im Vintage-Stil
-                    }
-                    .padding(.top, 20)
+                    // Nur anzeigen, wenn die Tastatur nicht sichtbar ist
+                    if !isKeyboardVisible {
+                        VStack(spacing: 0) {
+                            VintageReflectionsText(
+                                cornerRadius: 8,
+                                frameCornerRadius: 12,
+                                mainColor: colorScheme == .dark ? .dmWhite : .bhWhite,
+                                darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow,
+                                lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6),
+                                width: geometry.size.width * 0.8,
+                                height: 240,
+                                gameViewModel: gameViewModel
+                            )
+                        }
+                        .padding(.top, 20)
+                        .transition(.opacity) // Füge eine Transition hinzu
 
-                    VStack { // Divider
-                        Divider(width: geometry.size.width * 0.2,
-                                height: 12,
-                                cornerRadius: 25,
-                                mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
-                                darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
-                                lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
-                        .padding(.top, 6)
-                        .padding(.bottom, 6)
+                        VStack { // Divider
+                            Divider(width: geometry.size.width * 0.2,
+                                    height: 12,
+                                    cornerRadius: 25,
+                                    mainColor: colorScheme == .dark ? .dmWhite : .bhWhite,
+                                    darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow,
+                                    lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight)
+                            .padding(.top, 6)
+                            .padding(.bottom, 6)
+                        }
+                        .transition(.opacity) // Füge eine Transition hinzu
                     }
 
                     VStack(spacing: 0) { // TextEditor
                         NeumorphicCard(cardWidth: geometry.size.width * 0.8) {
-                            TextEditorWithPlaceholder(text: $userInputText) // Anzeige eines TextEditors mit Placeholder
-                                .frame(maxWidth: .infinity)
-                                .frame(minHeight: 120, maxHeight: 240)
-                                .padding(20)
-                                .background(
+                            ZStack {
+                                if !isTextFieldFocused {
+                                    // Hintergrundverlauf und Schatten nur anzeigen, wenn der TextEditor nicht fokussiert ist
                                     RoundedRectangle(cornerRadius: 8)
-                                        .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Farbe an Farbschema anpassen
-                                )
+                                        .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite)
+                                        .shadow(color: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, radius: 2, x: 2, y: 2)
+                                        .shadow(color: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight, radius: 2, x: -2, y: -2)
+                                }
+                                TextEditorWithPlaceholder(text: $userInputText)
+                                    .focused($isTextFieldFocused)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(minHeight: 120, maxHeight: 240)
+                                    .padding(20)
+                            }
                         }
                         .frame(maxWidth: .infinity)
                     }
+                    .padding(.horizontal, 16)
+
                     Spacer()
 
                     VStack(spacing: 20) { // Buttons
                         Button(action: {
-                            // Aktion für den "Ich rauche doch nicht"-Button
                             statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel)
-                            dismiss() // View schließen
+                            dismiss()
                         }) {
                             Text("Doch nicht rauchen")
                                 .font(.custom("NunitoSans7pt-Medium", size: 16))
-                                .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue) // Farbe an Farbschema anpassen
+                                .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue)
                         }
-                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil an Farbschema anpassen
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite))
                         .compositingGroup()
                         .frame(width: geometry.size.width * 0.8)
 
                         Button(action: {
-                            // Aktion für den "Ja, ich rauche eine"-Button
                             if let entry = historyEntries.first {
-                                entry.note = userInputText // Notiz zum History-Eintrag hinzufügen
+                                entry.note = userInputText
                                 entry.endTime = Date()
                             }
-                            historyEntryManager.beendeSerie(grund: userInputText, punkte: gameViewModel.points) // Geändert zu gameViewModel
-                            gameViewModel.serieBeendet(punkte: gameViewModel.points) // Geändert zu gameViewModel
-                            dismiss() // View schließen
+                            historyEntryManager.beendeSerie(grund: userInputText, punkte: gameViewModel.points)
+                            gameViewModel.serieBeendet(punkte: gameViewModel.points)
+                            dismiss()
                         }) {
                             Text("Tatsächlich rauchen")
                                 .font(.custom("NunitoSans7pt-Medium", size: 16))
-                                .foregroundColor(colorScheme == .dark ? .dmRed : .bhRed) // Farbe an Farbschema anpassen
+                                .foregroundColor(colorScheme == .dark ? .dmRed : .bhRed)
                         }
-                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil an Farbschema anpassen
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite))
                         .compositingGroup()
                         .frame(width: geometry.size.width * 0.8)
                     }
@@ -123,13 +122,29 @@ struct ReflectionsView: View {
                 .padding(.horizontal)
             }
             .onTapGesture {
-                // Tastatur ausblenden, wenn der Benutzer außerhalb des TextEditors tippt
+                isTextFieldFocused = false
                 UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             }
+            .onAppear {
+                NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { _ in
+                    withAnimation {
+                        self.isKeyboardVisible = true
+                    }
+                }
+                NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { _ in
+                    withAnimation {
+                        self.isKeyboardVisible = false
+                    }
+                }
+            }
+            .onDisappear {
+                NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillShowNotification, object: nil)
+                NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillHideNotification, object: nil)
+            }
         }
-        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
-        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
-            appearanceChanged.toggle()  // State Variable ändern
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
+            appearanceChanged.toggle()
         }
     }
 }
