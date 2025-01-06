@@ -84,15 +84,15 @@ struct ButtonBackground<S: Shape>: View {
                     .fill(colorScheme == .dark ? Color.dmWhite : .bhWhite) // Füllfarbe an Farbschema anpassen
                     .overlay(
                         shape
-                            .stroke(colorScheme == .dark ? Color.dmWhiteShadow : Color.bhWhiteShadow, lineWidth: 4) // Schattenfarbe an Farbschema anpassen
-                            .blur(radius: 4)
+                            .stroke(colorScheme == .dark ? Color.dmWhiteShadow : Color.bhWhiteShadow, lineWidth: 2) // Schattenfarbe an Farbschema anpassen
+                            .blur(radius: 2)
                             .offset(x: 2, y: 2)
                             .mask(shape.fill(LinearGradient(colors: [colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, Color.clear], startPoint: .topLeading, endPoint: .bottomTrailing))) // Schattenfarbe an Farbschema anpassen
                     )
                     .overlay(
                         shape
-                            .stroke(colorScheme == .dark ? Color.dmWhiteLight : Color.bhWhiteLight, lineWidth: 4) // Lichtfarbe an Farbschema anpassen
-                            .blur(radius: 4)
+                            .stroke(colorScheme == .dark ? Color.dmWhiteLight : Color.bhWhiteLight, lineWidth: 2) // Lichtfarbe an Farbschema anpassen
+                            .blur(radius: 2)
                             .offset(x: -2, y: -2)
                             .mask(shape.fill(LinearGradient(colors: [Color.clear, colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight], startPoint: .topLeading, endPoint: .bottomTrailing))) // Lichtfarbe an Farbschema anpassen
                     )

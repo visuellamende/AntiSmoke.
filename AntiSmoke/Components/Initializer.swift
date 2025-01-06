@@ -20,7 +20,7 @@ class Initializer: ObservableObject {
     /// Initialisiert den `Initializer`.
     /// - Parameter viewContext: Der ViewContext für Core Data Operationen.
     init(viewContext: NSManagedObjectContext) {
-        self.historyEntryManager = HistoryEntryManager(viewContext: viewContext)
+        self.historyEntryManager = HistoryEntryManager(context: viewContext)
         self.gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext) // Geändert zu GameViewModel
     }
 }

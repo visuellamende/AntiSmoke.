@@ -8,59 +8,41 @@
 import SwiftUI
 import CoreData
 
-/// Eine View, die den Spielverlauf im Vintage-Stil anzeigt.
 struct VintageHistoryDisplay: View {
-    /// Der Eckenradius des Displays.
     var cornerRadius: CGFloat
-    
-    /// Der Eckenradius des Rahmens.
     var frameCornerRadius: CGFloat
-    
-    /// Die Hauptfarbe des Hintergrunds.
     var mainColor: Color
-    
-    /// Die Farbe des dunklen Schattens.
     var darkShadowColor: Color
-    
-    /// Die Farbe des hellen Schattens.
     var lightShadowColor: Color
-    
-    /// Die Breite des Displays.
     var width: CGFloat
-    
-    /// Die Höhe des Displays.
     var height: CGFloat
     
-    /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
-    @State private var appearanceChanged = false  // State Variable hinzufügen
+    @Environment(\.managedObjectContext) private var viewContext
+    @State private var appearanceChanged = false
     
-    /// Eine FetchRequest, die alle HistoryEntries abruft.
-    @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \HistoryEntry.timestamp, ascending: false)],
-        animation: .default)
-    private var historyEntries: FetchedResults<HistoryEntry>
+    @ObservedObject var historyEntryManager: HistoryEntryManager
+    @ObservedObject var statisticsManager: StatisticsManager // Hinzugefügt
     
-    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             // Basis Licht und Schatten außen
             RoundedRectangle(cornerRadius: frameCornerRadius)
-                .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Füllfarbe an Farbschema anpassen
-                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 10, x: -10, y: -10) // Schattenfarbe an Farbschema anpassen
-                .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8) // Schattenfarbe an Farbschema anpassen
+                .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite)
+                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 10, x: -10, y: -10)
+                .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 8, x: 8, y: 8)
                 .frame(width: width, height: height)
             
             // Basis Licht und Schatten außen
             RoundedRectangle(cornerRadius: frameCornerRadius)
-                .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite) // Füllfarbe an Farbschema anpassen
-                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 2, x: -2, y: -2) // Schattenfarbe an Farbschema anpassen
-                .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 2, x: 2, y: 2) // Schattenfarbe an Farbschema anpassen
+                .fill(colorScheme == .dark ? Color.dmWhite : Color.bhWhite)
+                .shadow(color: colorScheme == .dark ? .dmWhiteLight.opacity(0.6) : lightShadowColor, radius: 2, x: -2, y: -2)
+                .shadow(color: colorScheme == .dark ? .dmWhiteShadow.opacity(0.6) : darkShadowColor.opacity(0.2), radius: 2, x: 2, y: 2)
                 .frame(width: width, height: height)
             
             // Maske für Licht und Schatten
             RoundedRectangle(cornerRadius: frameCornerRadius)
-                .fill(mainColor) // mainColor wird bereits dynamisch übergeben
+                .fill(mainColor)
                 .frame(width: width, height: height)
             
             // Displayrahmen
@@ -68,8 +50,8 @@ struct VintageHistoryDisplay: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            (colorScheme == .dark ? Color.dmWhiteShadow.opacity(0.4) : .bhWhiteShadow).opacity(0.2), // Farbe an Farbschema anpassen
-                            (colorScheme == .dark ? Color.dmWhiteLight.opacity(0.8) : .bhWhiteLight).opacity(0.3) // Farbe an Farbschema anpassen
+                            (colorScheme == .dark ? Color.dmWhiteShadow.opacity(0.4) : .bhWhiteShadow).opacity(0.2),
+                            (colorScheme == .dark ? Color.dmWhiteLight.opacity(0.8) : .bhWhiteLight).opacity(0.3)
                         ],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
@@ -79,7 +61,7 @@ struct VintageHistoryDisplay: View {
             
             // Maske für Displayrahmen
             RoundedRectangle(cornerRadius: frameCornerRadius)
-                .fill(mainColor) // mainColor wird bereits dynamisch übergeben
+                .fill(mainColor)
                 .frame(width: width - 12, height: height - 12)
             
             // Display und Tiefeneffekte
@@ -87,21 +69,31 @@ struct VintageHistoryDisplay: View {
                 // HistoryEntries anzeigen
                 ScrollView {
                     VStack(alignment: .leading) {
+                        // Statistiken Bereich
+                        Text("Statistiken")
+                            .font(.custom("PixeloidSans", size: 24))
+                            .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack)
+                            .padding(16)
+                        
+                        // Hier die StatisticsView einbetten
+                        StatisticsView(statisticsManager: statisticsManager)
+                        
+                        // Verlauf Bereich
                         Text("Verlauf")
-                            .font(.custom("PixeloidSans", size: 32))
-                            .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
+                            .font(.custom("PixeloidSans", size: 24))
+                            .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack)
                             .padding(16)
                         
                         // Placeholder, falls keine HistoryEntries vorhanden sind
-                        if historyEntries.isEmpty {
+                        if historyEntryManager.historyEntries.isEmpty {
                             Text("Noch keine Einträge im Verlauf vorhanden.")
-                                .font(.custom("PixeloidSans", size: 18))
+                                .font(.custom("PixeloidSans", size: 16))
                                 .lineSpacing(10)
-                                .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5)) // Farbe an Farbschema anpassen
+                                .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5))
                                 .padding(.horizontal)
                         } else {
-                            ForEach(historyEntries) { entry in
-                                HistoryEntryView(entry: entry) // Hier wird die HistoryEntryView verwendet
+                            ForEach(historyEntryManager.historyEntries) { entry in
+                                HistoryEntryView(entry: entry)
                             }
                         }
                         Spacer()
@@ -112,7 +104,7 @@ struct VintageHistoryDisplay: View {
                 
                 // Glaseffekt in Grün
                 RoundedRectangle(cornerRadius: cornerRadius)
-                    .fill(colorScheme == .dark ? Color.dmGreen.opacity(0.2) : .bhGreen.opacity(0.4)) // Farbe an Farbschema anpassen
+                    .fill(colorScheme == .dark ? Color.dmGreen.opacity(0.2) : .bhGreen.opacity(0.4))
                     .frame(width: width - 12, height: height - 12)
                     .allowsHitTesting(false)
                 
@@ -121,8 +113,8 @@ struct VintageHistoryDisplay: View {
                     .fill(
                         LinearGradient(
                             colors: [
-                                (colorScheme == .dark ? Color.dmWhite.opacity(0.3) : .bhWhite).opacity(0.3), // Farbe an Farbschema anpassen
-                                (colorScheme == .dark ? Color.dmWhite.opacity(0) : .bhWhite).opacity(0) // Farbe an Farbschema anpassen
+                                (colorScheme == .dark ? Color.dmWhite.opacity(0.3) : .bhWhite).opacity(0.3),
+                                (colorScheme == .dark ? Color.dmWhite.opacity(0) : .bhWhite).opacity(0)
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -160,9 +152,9 @@ struct VintageHistoryDisplay: View {
                         .frame(width: width - 12, height: height - 12)
                 }
             }
-            .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
-            .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
-                appearanceChanged.toggle()  // State Variable ändern
+            .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
+            .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
+                appearanceChanged.toggle()
             }
         }
     }

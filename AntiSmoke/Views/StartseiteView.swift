@@ -44,7 +44,7 @@ struct StartseiteView: View {
     @State private var showMotivationsView = false
 
     init(showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
-        let historyEntryManager = HistoryEntryManager(viewContext: viewContext)
+        let historyEntryManager = HistoryEntryManager(context: viewContext)
         self._textModell = StateObject(wrappedValue: TextModell())
         self.historyEntryManager = historyEntryManager
         self.gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext)
@@ -77,7 +77,6 @@ struct StartseiteView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 8)
 
-                    Text("Klicks letzte 24h: \(statisticsManager.numberOfClicksLast24Hours(forGameStatus: gameStatus.first))")
 
                     Spacer()
 

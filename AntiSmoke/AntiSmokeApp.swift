@@ -13,14 +13,17 @@ struct AntiSmokeApp: App {
     let persistenceController = PersistenceController.shared
     @StateObject var gameViewModel: GameViewModel
     @StateObject var historyEntryManager: HistoryEntryManager
-    @StateObject var statisticsManager: StatisticsManager // Hinzugefügt
+    @StateObject var statisticsManager: StatisticsManager
 
     init() {
         let managedObjectContext = persistenceController.container.viewContext
-        let historyEntryManager = HistoryEntryManager(viewContext: managedObjectContext)
-        _gameViewModel = StateObject(wrappedValue: GameViewModel(historyEntryManager: historyEntryManager, viewContext: managedObjectContext))
+        // HistoryEntryManager zuerst initialisieren
+        let historyEntryManager = HistoryEntryManager(context: managedObjectContext)
         _historyEntryManager = StateObject(wrappedValue: historyEntryManager)
-        _statisticsManager = StateObject(wrappedValue: StatisticsManager(context: managedObjectContext)) // Initialisiert
+
+        // GameViewModel und StatisticsManager danach initialisieren und historyEntryManager übergeben
+        _gameViewModel = StateObject(wrappedValue: GameViewModel(historyEntryManager: historyEntryManager, viewContext: managedObjectContext))
+        _statisticsManager = StateObject(wrappedValue: StatisticsManager(context: managedObjectContext))
     }
 
     var body: some Scene {
@@ -29,7 +32,7 @@ struct AntiSmokeApp: App {
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environmentObject(gameViewModel)
                 .environmentObject(historyEntryManager)
-                .environmentObject(statisticsManager) // Hinzugefügt
+                .environmentObject(statisticsManager)
         }
     }
 }
