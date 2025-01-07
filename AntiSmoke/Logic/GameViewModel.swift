@@ -28,6 +28,8 @@ class GameViewModel: ObservableObject {
     /// Gibt an, ob die Daten bereits aus iCloud importiert wurden.
     @Published private(set) var dataImportedFromiCloud = false
     
+    @Published var importFinished = false
+    
     /// Initialisiert das GameViewModel.
     /// - Parameters:
     ///   - historyEntryManager: Der HistoryEntryManager.
@@ -87,14 +89,10 @@ class GameViewModel: ObservableObject {
     func incrementPoints() {
         points += 1
         
-        // Highscore Logik
+        // Highscore Logik (direkte Aktualisierung)
         if points > highscore {
             highscore = points
             saveHighscore(newScore: highscore)
-            
-            if let currentEntry = historyEntryManager.currentHistoryEntry {
-                updateHighscoreIfNecessary(entry: currentEntry)
-            }
         }
         
         // History Entry aktualisieren
@@ -108,7 +106,7 @@ class GameViewModel: ObservableObject {
     func loadPointsFromCoreData(context: NSManagedObjectContext) {
         let request: NSFetchRequest<GameStatus> = GameStatus.fetchRequest()
         request.fetchLimit = 1 // Wir erwarten nur ein GameStatus-Objekt
-
+        
         do {
             let results = try context.fetch(request)
             if let gameStatus = results.first {
@@ -126,7 +124,7 @@ class GameViewModel: ObservableObject {
     func savePointsToCoreData(context: NSManagedObjectContext) {
         let request: NSFetchRequest<GameStatus> = GameStatus.fetchRequest()
         request.fetchLimit = 1 // Wir erwarten nur ein GameStatus-Objekt
-
+        
         do {
             let results = try context.fetch(request)
             let gameStatus: GameStatus
@@ -135,9 +133,9 @@ class GameViewModel: ObservableObject {
             } else {
                 gameStatus = GameStatus(context: context)
             }
-
+            
             gameStatus.points = Int64(self.points)
-
+            
             try context.save()
             print("Punkte in Core Data gespeichert: Punkte \(self.points)")
         } catch {
@@ -164,20 +162,18 @@ class GameViewModel: ObservableObject {
     /// Speichert den Highscore in Core Data.
     /// - Parameter newScore: Der neue Highscore.
     func saveHighscore(newScore: Int) {
-        let newHighscore = Highscore(context: viewContext)
-        newHighscore.score = Int64(newScore)
-        
-        do {
-            try viewContext.save()
-            print("Highscore \(newScore) in Core Data gespeichert.")
+        // Zugriff auf den Container über historyEntryManager
+        if historyEntryManager.container.persistentStoreDescriptions.first?.cloudKitContainerOptions != nil {  // Prüfen, ob CloudKit aktiviert ist
+            print("CloudKit ist aktiviert. Highscore wird mit iCloud synchronisiert...")
+            let newHighscore = Highscore(context: viewContext)
+            newHighscore.score = Int64(newScore)
             
-            // Zugriff auf den Container über historyEntryManager
-            if historyEntryManager.container.persistentStoreDescriptions.first?.cloudKitContainerOptions != nil {
-                print("CloudKit ist aktiviert. Highscore wird mit iCloud synchronisiert...")
+            do {
+                try viewContext.save()
+                print("Highscore \(newScore) in Core Data gespeichert.")
+            } catch {
+                print("Fehler beim Speichern des Highscores: \(error)")
             }
-            
-        } catch {
-            print("Fehler beim Speichern des Highscores: \(error)")
         }
     }
     
@@ -187,7 +183,7 @@ class GameViewModel: ObservableObject {
         let request = NSFetchRequest<Highscore>(entityName: "Highscore")
         request.sortDescriptors = [NSSortDescriptor(keyPath: \Highscore.score, ascending: false)]
         request.fetchLimit = 1 // Stelle sicher, dass nur der höchste Wert geholt wird
-
+        
         do {
             let highscores = try viewContext.fetch(request)
             let loadedHighscore = Int(highscores.first?.score ?? 0)
@@ -198,7 +194,7 @@ class GameViewModel: ObservableObject {
             return 0
         }
     }
-
+    
     @objc private func handleCloudKitEvent(notification: Notification) {
         print("CloudKit Event empfangen...")
         guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey] as? NSPersistentCloudKitContainer.Event else {
@@ -211,15 +207,17 @@ class GameViewModel: ObservableObject {
                 self.highscore = self.loadHighscore()
                 self.dataImportedFromiCloud = true
                 print("Highscore nach CloudKit Import: \(self.highscore)")
+                self.importFinished = true // Import abgeschlossen
             }
         }
 
-        if event.error != nil { // Fehlerbehandlung mit detaillierterer Ausgabe
-            print("Fehler beim CloudKit Event (\(event.type)): \(String(describing: event.error))")
-            // Weitere Fehlerbehandlung, z. B. Logging, Fehlermeldung an den Benutzer usw.
+        if let error = event.error as NSError? {  // Fehlerbehandlung mit detaillierterer Ausgabe
+            print("Fehler beim CloudKit Event (\(event.type)): \(error.localizedDescription)")
+            print("Fehlercode: \(error.code)")
+            print("Fehlerdetails: \(error.userInfo)")
         }
     }
-
+    
     /// Aktualisiert den Highscore aus Core Data.
     func refreshHighscore() {
         print("Aktualisiere Highscore manuell...")

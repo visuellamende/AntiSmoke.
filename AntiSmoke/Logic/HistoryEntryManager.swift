@@ -51,7 +51,7 @@ class HistoryEntryManager: ObservableObject {
             do {
                 try context.save()
                 loadHistoryEntries(for: context) // History-Einträge neu laden
-                currentHistoryEntry = nil // currentHistoryEntry nach erfolgreichem Neuladen aktualisieren
+                currentHistoryEntry = historyEntries.first(where: { $0.endTime == nil }) // currentHistoryEntry aktualisieren
             } catch {
                 print("Fehler beim Beenden der Serie: \(error)")
             }
@@ -62,11 +62,10 @@ class HistoryEntryManager: ObservableObject {
 
     func resetPoints(with points: Int) {
         let context = container.viewContext
-        // Setze den aktuellen Eintrag, falls vorhanden, andernfalls erstelle einen neuen
         if let currentEntry = currentHistoryEntry {
             currentEntry.score = Int32(points)
         } else {
-            createNewHistoryEntry(with: points, in: context) // Korrektur: Kontext hinzufügen
+            createNewHistoryEntry(with: points, in: context) // Kontext übergeben
         }
 
         do {
@@ -79,13 +78,10 @@ class HistoryEntryManager: ObservableObject {
 
     func updateHistoryEntry(with points: Int) {
         let context = container.viewContext
-        // Überprüfen, ob bereits ein Eintrag für heute existiert
         if let existingEntry = historyEntries.first(where: { Calendar.current.isDate($0.timestamp ?? Date(), inSameDayAs: Date()) }) {
-            // Aktualisiere den bestehenden Eintrag
             existingEntry.score = Int32(points)
         } else {
-            // Erstelle einen neuen Eintrag
-            createNewHistoryEntry(with: points, in: context) // Korrektur: Kontext hinzufügen
+            createNewHistoryEntry(with: points, in: context) // Kontext übergeben
         }
 
         do {
