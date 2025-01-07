@@ -16,6 +16,7 @@ struct HistoryView: View {
 
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false
+    @State private var dataImportedFromiCloud: Bool = false
 
     var body: some View {
         ZStack {
@@ -32,9 +33,16 @@ struct HistoryView: View {
                         width: geometry.size.width * 0.8,
                         height: geometry.size.height - 24,
                         historyEntryManager: historyEntryManager,
-                        statisticsManager: statisticsManager // Hinzugefügt
+                        statisticsManager: statisticsManager
                     )
                     .frame(maxWidth: .infinity)
+                    .onReceive(gameViewModel.$dataImportedFromiCloud) { newDataImported in // Füge onReceive hinzu
+                        if newDataImported {
+                            // Aktualisiere die HistoryView, wenn die Daten aus iCloud geladen wurden
+                            historyEntryManager.loadHistoryEntries(for: viewContext)
+                            statisticsManager.refreshStatistics()
+                        }
+                    }
 
                     Spacer()
                         .frame(height: 24)

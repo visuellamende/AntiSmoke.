@@ -56,5 +56,8 @@ struct StatisticsView: View {
                         }
         }
         .padding(.horizontal) // Padding links und rechts hinzufügen
+        .onChange(of: statisticsManager.numberOfClicks(inLast: 24)) { _, _ in  // Füge einen onChange-Modifier hinzu
+                    // Aktualisiere die View, wenn sich die Anzahl der Klicks ändert
+                }
     }
 }

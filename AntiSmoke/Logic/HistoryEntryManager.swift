@@ -43,17 +43,15 @@ class HistoryEntryManager: ObservableObject {
 
     func beendeSerie(grund: String, punkte: Int) {
         let context = container.viewContext
-        // Überprüfen, ob ein aktueller Eintrag vorhanden ist
         if let currentEntry = currentHistoryEntry {
             currentEntry.endTime = Date()
             currentEntry.note = grund
             currentEntry.score = Int32(punkte)
-            print("Beende Serie mit \(punkte) Punkten")
 
             do {
                 try context.save()
-                currentHistoryEntry = nil
-                loadHistoryEntries(for: context) // Nach dem Speichern neu laden
+                loadHistoryEntries(for: context) // History-Einträge neu laden
+                currentHistoryEntry = nil // currentHistoryEntry nach erfolgreichem Neuladen aktualisieren
             } catch {
                 print("Fehler beim Beenden der Serie: \(error)")
             }

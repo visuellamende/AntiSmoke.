@@ -156,6 +156,9 @@ struct VintageHistoryDisplay: View {
             .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
                 appearanceChanged.toggle()
             }
+            .onChange(of: historyEntryManager.historyEntries) { _, _ in  // Füge einen onChange-Modifier hinzu
+                        // Aktualisiere die View, wenn sich die History-Einträge ändern
+                    }
         }
     }
 }

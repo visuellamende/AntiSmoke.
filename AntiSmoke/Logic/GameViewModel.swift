@@ -206,18 +206,17 @@ class GameViewModel: ObservableObject {
             return
         }
 
-        // Korrektur: Prüfung des event.type-Wertes
-        if event.type == .import, event.succeeded { // .import statt .importCompleted
-            print("CloudKit Import erfolgreich abgeschlossen. Aktualisiere Highscore...")
+        if event.type == .import {
             DispatchQueue.main.async {
                 self.highscore = self.loadHighscore()
                 self.dataImportedFromiCloud = true
                 print("Highscore nach CloudKit Import: \(self.highscore)")
             }
-        } else if event.type == .import, !event.succeeded {  // .import statt .importCompleted
-            print("Fehler beim CloudKit Import: \(String(describing: event.error))")
-        } else {
-            print("Anderes CloudKit Event: \(event.type), Erfolg: \(event.succeeded)")
+        }
+
+        if event.error != nil { // Fehlerbehandlung mit detaillierterer Ausgabe
+            print("Fehler beim CloudKit Event (\(event.type)): \(String(describing: event.error))")
+            // Weitere Fehlerbehandlung, z. B. Logging, Fehlermeldung an den Benutzer usw.
         }
     }
 
