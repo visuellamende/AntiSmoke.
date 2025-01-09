@@ -51,6 +51,7 @@
 		6B5B04542D0AEE5000178878 /* LaunchScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */; };
 		6B5B04582D15A64D00178878 /* StatisticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04572D15A64D00178878 /* StatisticsManager.swift */; };
 		6B5B045C2D2BD9B600178878 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B045B2D2BD9AF00178878 /* StatisticsView.swift */; };
+		6B5B04622D2FF91600178878 /* HistoryFetchedResultsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04612D2FF90F00178878 /* HistoryFetchedResultsController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -137,6 +138,7 @@
 		6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreenView.swift; sourceTree = "<group>"; };
 		6B5B04572D15A64D00178878 /* StatisticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsManager.swift; sourceTree = "<group>"; };
 		6B5B045B2D2BD9AF00178878 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		6B5B04612D2FF90F00178878 /* HistoryFetchedResultsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryFetchedResultsController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -178,6 +180,7 @@
 		03B056962CF0A1DD00291BAC /* History */ = {
 			isa = PBXGroup;
 			children = (
+				6B5B04612D2FF90F00178878 /* HistoryFetchedResultsController.swift */,
 				6B5B045B2D2BD9AF00178878 /* StatisticsView.swift */,
 				03B056972CF0A23800291BAC /* VintageHistoryDisplay.swift */,
 			);
@@ -504,6 +507,7 @@
 				6B5B04582D15A64D00178878 /* StatisticsManager.swift in Sources */,
 				03F772B62C4EE9DE0068151A /* AntiSmokeApp.swift in Sources */,
 				03B056952CEF5CAC00291BAC /* NeumorphicCard.swift in Sources */,
+				6B5B04622D2FF91600178878 /* HistoryFetchedResultsController.swift in Sources */,
 				03F7739B2CDA3A630068151A /* VintageDisplayView.swift in Sources */,
 				03F773932CCFA4D70068151A /* NeumorphicPunkt.swift in Sources */,
 				03F772EB2C4EF3E20068151A /* ColorExtensions.swift in Sources */,

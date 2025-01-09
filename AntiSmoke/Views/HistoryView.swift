@@ -18,36 +18,41 @@ struct HistoryView: View {
     @State private var appearanceChanged = false
     @State private var dataImportedFromiCloud: Bool = false
     @State private var filteredEntries: [HistoryEntry] = []
+    // Initialisiere den NSFetchedResultsController
+        @StateObject private var fetchedResultsController = HistoryFetchedResultsController()
+
+    
+    
 
     var body: some View {
-        ZStack {
-            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea()
+            ZStack {
+                (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea()
 
-            GeometryReader { geometry in
-                VStack(spacing: 0) {
-                    VintageHistoryDisplay(
-                        cornerRadius: 8,
-                        frameCornerRadius: 12,
-                        mainColor: colorScheme == .dark ? .dmWhite : .bhWhite,
-                        darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow,
-                        lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6),
-                        width: geometry.size.width * 0.8,
-                        height: geometry.size.height - 24,
-                        historyEntryManager: historyEntryManager,
-                        statisticsManager: statisticsManager
-                    )
-                    .frame(maxWidth: .infinity)
-                    .onReceive(gameViewModel.$dataImportedFromiCloud) { newDataImported in // Füge onReceive hinzu
-                        if newDataImported {
-                            // Aktualisiere die HistoryView, wenn die Daten aus iCloud geladen wurden
-                            historyEntryManager.loadHistoryEntries(for: viewContext)
-                            statisticsManager.refreshStatistics()
+                GeometryReader { geometry in
+                    VStack(spacing: 0) {
+                        VintageHistoryDisplay(
+                            cornerRadius: 8,
+                            frameCornerRadius: 12,
+                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite,
+                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow,
+                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6),
+                            width: geometry.size.width * 0.8,
+                            height: geometry.size.height - 24,
+                            historyEntryManager: historyEntryManager,
+                            statisticsManager: statisticsManager,
+                            fetchedResultsController: fetchedResultsController // fetchedResultsController übergeben
+                        )
+                        .frame(maxWidth: .infinity)
+                        .onReceive(gameViewModel.$dataImportedFromiCloud) { newDataImported in // Füge onReceive hinzu
+                            if newDataImported {
+                                // Aktualisiere die HistoryView, wenn die Daten aus iCloud geladen wurden
+                                historyEntryManager.loadHistoryEntries(for: viewContext)
+                                statisticsManager.refreshStatistics()
+                            }
                         }
+                        Spacer()
+                            .frame(height: 24)
                     }
-
-                    Spacer()
-                        .frame(height: 24)
-                }
             }
         }
         .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())

@@ -120,4 +120,12 @@ class HistoryEntryManager: ObservableObject {
                 print("Fehler beim Speichern des HistoryEntries: \(error)")
             }
         }
+    
+    func refreshHistoryEntries() {
+        // Hole den View Context
+        let context = PersistenceController.shared.container.viewContext
+
+        // Lade die HistoryEntries neu aus Core Data
+        loadHistoryEntries(for: context)
+    }
     }

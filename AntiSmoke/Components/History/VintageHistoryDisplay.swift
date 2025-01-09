@@ -23,7 +23,7 @@ struct VintageHistoryDisplay: View {
     
     @ObservedObject var historyEntryManager: HistoryEntryManager
     @ObservedObject var statisticsManager: StatisticsManager
-    @State private var filteredEntries: [HistoryEntry] = []
+    @ObservedObject var fetchedResultsController: HistoryFetchedResultsController
     
     
     var body: some View {
@@ -48,12 +48,6 @@ struct VintageHistoryDisplay: View {
                 // Tiefeneffekte
                 depthEffects()
             }
-        }
-        .onAppear {
-            filteredEntries = historyEntryManager.historyEntries.filter { $0.endTime != nil }
-        }
-        .onChange(of: historyEntryManager.historyEntries) { oldValue, newValue in
-            filteredEntries = newValue.filter { $0.endTime != nil }
         }
         .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
         .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
@@ -115,17 +109,17 @@ struct VintageHistoryDisplay: View {
                     .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack)
                     .padding(16)
                 
-                if filteredEntries.isEmpty {
-                    Text("Noch keine Einträge im Verlauf vorhanden.")
-                        .font(.custom("PixeloidSans", size: 16))
-                        .lineSpacing(10)
-                        .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5))
-                        .padding(.horizontal)
-                } else {
-                    ForEach(filteredEntries) { entry in
-                        HistoryEntryView(entry: entry) 
-                    }
-                }
+                if fetchedResultsController.historyEntries.isEmpty { // Verwende fetchedResultsController.historyEntries
+                                    Text("Noch keine Einträge im Verlauf vorhanden.")
+                                        .font(.custom("PixeloidSans", size: 16))
+                                        .lineSpacing(10)
+                                        .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5))
+                                        .padding(.horizontal)
+                                } else {
+                                    ForEach(fetchedResultsController.historyEntries) { entry in // Verwende fetchedResultsController.historyEntries
+                                        HistoryEntryView(entry: entry)
+                                    }
+                                }
                 Spacer()
             }
             .frame(maxWidth: .infinity)
