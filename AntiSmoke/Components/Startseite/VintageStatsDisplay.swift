@@ -70,13 +70,14 @@ struct VintageStatsDisplay: View {
             RoundedRectangle(cornerRadius: frameCornerRadius)
                 .fill(
                     LinearGradient(
-                        colors: [
-                            (colorScheme == .dark ? Color.dmWhiteShadow.opacity(0.4) : .bhWhiteShadow).opacity(0.2), // Farbe an Farbschema anpassen
-                            (colorScheme == .dark ? Color.dmWhiteLight.opacity(0.8) : .bhWhiteLight).opacity(0.3) // Farbe an Farbschema anpassen
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
+                        stops: [
+                                        Gradient.Stop(color: (colorScheme == .dark ? Color.dmWhiteShadow.opacity(0.4) : .bhWhiteShadow).opacity(0.2), location: 0.0), // Farbe an Farbschema anpassen
+                                        Gradient.Stop(color: (colorScheme == .dark ? Color.dmWhiteLight.opacity(0.6) : .bhWhiteLight).opacity(0.2), location: 0.1), // Farbe an Farbschema anpassen
+                                        Gradient.Stop(color: (colorScheme == .dark ? Color.dmWhiteLight.opacity(0.8) : .bhWhiteLight).opacity(0.3), location: 1.0) // Farbe an Farbschema anpassen
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
                 )
                 .frame(width: width, height: height)
             
