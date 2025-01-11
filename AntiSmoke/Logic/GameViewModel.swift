@@ -49,8 +49,8 @@ class GameViewModel: ObservableObject {
             object: historyEntryManager.container
         )
         
-        // Lade Punkte beim Start
-        loadPointsFromCoreData(context: viewContext)
+        // Lade oder erstelle GameStatus beim Start
+        loadOrCreateGameStatus(context: viewContext) // Korrigierter Aufruf
     }
     
     /// Berechnet das aktuelle Level basierend auf den Punkten.
@@ -102,23 +102,28 @@ class GameViewModel: ObservableObject {
         savePointsToCoreData(context: viewContext)
     }
     
-    /// Lädt den Punktestand aus Core Data.
-    func loadPointsFromCoreData(context: NSManagedObjectContext) {
-        let request: NSFetchRequest<GameStatus> = GameStatus.fetchRequest()
-        request.fetchLimit = 1 // Wir erwarten nur ein GameStatus-Objekt
-        
-        do {
-            let results = try context.fetch(request)
-            if let gameStatus = results.first {
-                self.points = Int(gameStatus.points)
-                print("Punkte aus Core Data geladen: Punkte \(self.points)")
-            } else {
-                print("Kein GameStatus in Core Data gefunden.")
+    
+    /// Lädt den GameStatus aus Core Data oder erstellt einen neuen, falls keiner existiert.
+        public func loadOrCreateGameStatus(context: NSManagedObjectContext) {
+            let request: NSFetchRequest<GameStatus> = GameStatus.fetchRequest()
+            request.fetchLimit = 1 // Wir erwarten nur ein GameStatus-Objekt
+
+            do {
+                let results = try context.fetch(request)
+                if let gameStatus = results.first {
+                    self.points = Int(gameStatus.points)
+                    print("Punkte aus Core Data geladen: Punkte \(self.points)")
+                } else {
+                    // Erstelle einen neuen GameStatus, falls keiner existiert
+                    let newGameStatus = GameStatus(context: context)
+                    newGameStatus.points = 0 // Setze initiale Punktzahl
+                    try context.save()
+                    print("Neuer GameStatus erstellt und gespeichert.")
+                }
+            } catch {
+                print("Fehler beim Laden/Erstellen des GameStatus: \(error)")
             }
-        } catch {
-            print("Fehler beim Laden von Punkten aus Core Data: \(error)")
         }
-    }
     
     /// Speichert den Punktestand in Core Data.
     func savePointsToCoreData(context: NSManagedObjectContext) {
