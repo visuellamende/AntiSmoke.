@@ -12,31 +12,31 @@ import CoreData
 struct MotivationsView: View {
     /// Eine Funktion zum Schließen der View.
     @Environment(\.dismiss) var dismiss
-
+    
     /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false  // State Variable hinzufügen
-
+    
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
-
+    
     /// Der GameViewModel, der den Spielzustand verwaltet.
     @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
-
+    
     /// Der HistoryEntryManager, der die History-Einträge verwaltet.
     @EnvironmentObject var historyEntryManager: HistoryEntryManager
-
+    
     /// Der StatisticsManager, der die Statistiken verwaltet.
     @EnvironmentObject var statisticsManager: StatisticsManager
-
+    
     /// Gibt an, ob der Text angezeigt werden soll.
     @State private var showText = false
-
+    
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
-
+            
             GeometryReader { geometry in
                 VStack(spacing: 20) {
                     
@@ -117,17 +117,26 @@ struct MotivationsView: View {
 struct MotivationTextView: View {
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
-
+    
     /// Der GameViewModel, der den Spielzustand verwaltet.
     @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
-
+    
     @Environment(\.colorScheme) var colorScheme // Umgebungsvariable für das Farbschema
     @State private var appearanceChanged = false  // State Variable hinzufügen
-
+    
+    /// Der zufällig ausgewählte Motivationstext.
+    @State private var motivationText: String
+    
+    /// Initialisiert die View und wählt einen zufälligen Text aus.
+    init(textModell: TextModell, gameViewModel: GameViewModel) {
+        self.textModell = textModell
+        self.gameViewModel = gameViewModel
+        // Wähle den Text im Initialisierer aus und speichere ihn in @State
+        _motivationText = State(initialValue: textModell.textFuerAktuelleStufe(gameViewModel: gameViewModel))
+    }
+    
     /// Erstellt den Body der View.
     var body: some View {
-        let motivationText = textModell.textFuerAktuelleStufe(gameViewModel: gameViewModel) // Geändert zu gameViewModel
-
         Text(motivationText) // Anzeige des Motivationstextes
             .font(.custom("PixeloidSans", size: 18))
             .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
