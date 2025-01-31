@@ -53,6 +53,11 @@ struct VintageHistoryDisplay: View {
         .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
             appearanceChanged.toggle()
         }
+        // Füge onReceive hinzu, um auf Änderungen im HistoryEntryManager zu reagieren
+        .onReceive(historyEntryManager.objectWillChange) { _ in
+            // Diese Aktion wird ausgeführt, wenn sich etwas in historyEntryManager ändert
+            print("HistoryEntryManager hat sich geändert, View wird aktualisiert.")
+        }
     }
     
     // MARK: - Subviews
@@ -110,16 +115,16 @@ struct VintageHistoryDisplay: View {
                     .padding(16)
                 
                 if fetchedResultsController.historyEntries.isEmpty { // Verwende fetchedResultsController.historyEntries
-                                    Text("Noch keine Einträge im Verlauf vorhanden.")
-                                        .font(.custom("PixeloidSans", size: 16))
-                                        .lineSpacing(10)
-                                        .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5))
-                                        .padding(.horizontal)
-                                } else {
-                                    ForEach(fetchedResultsController.historyEntries) { entry in // Verwende fetchedResultsController.historyEntries
-                                        HistoryEntryView(entry: entry)
-                                    }
-                                }
+                    Text("Noch keine Einträge im Verlauf vorhanden.")
+                        .font(.custom("PixeloidSans", size: 16))
+                        .lineSpacing(10)
+                        .foregroundColor((colorScheme == .dark ? Color.dmBlack : .bhBlack).opacity(0.5))
+                        .padding(.horizontal)
+                } else {
+                    ForEach(fetchedResultsController.historyEntries) { entry in // Verwende fetchedResultsController.historyEntries
+                        HistoryEntryView(entry: entry)
+                    }
+                }
                 Spacer()
             }
             .frame(maxWidth: .infinity)

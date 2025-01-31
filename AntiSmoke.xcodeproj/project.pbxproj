@@ -47,6 +47,12 @@
 		03F7739B2CDA3A630068151A /* VintageDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7739A2CDA3A630068151A /* VintageDisplayView.swift */; };
 		03F7739F2CDB78070068151A /* VintageTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F7739E2CDB78070068151A /* VintageTextView.swift */; };
 		03F773AB2CDB9A260068151A /* PixeloidSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03F773AA2CDB9A260068151A /* PixeloidSans.ttf */; };
+		6B3C1DEB2D4B7F130081A73E /* ShakeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3C1DEA2D4B7F070081A73E /* ShakeViewController.swift */; };
+		6B3C1DED2D4B7F460081A73E /* ShakeViewControllerRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3C1DEC2D4B7F420081A73E /* ShakeViewControllerRepresentable.swift */; };
+		6B3C1DEF2D4B97A10081A73E /* UIWindow+Shake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3C1DEE2D4B979E0081A73E /* UIWindow+Shake.swift */; };
+		6B3C1DF12D4B97CB0081A73E /* Notification+Shake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3C1DF02D4B97C80081A73E /* Notification+Shake.swift */; };
+		6B3C1DF32D4B97ED0081A73E /* View+Shake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3C1DF22D4B97E30081A73E /* View+Shake.swift */; };
+		6B3C1DF52D4BA0400081A73E /* ViewFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3C1DF42D4BA0370081A73E /* ViewFinder.swift */; };
 		6B5B044E2D02420E00178878 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 6B5B044D2D02420E00178878 /* Settings.bundle */; };
 		6B5B04542D0AEE5000178878 /* LaunchScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */; };
 		6B5B04582D15A64D00178878 /* StatisticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5B04572D15A64D00178878 /* StatisticsManager.swift */; };
@@ -134,6 +140,12 @@
 		03F7739A2CDA3A630068151A /* VintageDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageDisplayView.swift; sourceTree = "<group>"; };
 		03F7739E2CDB78070068151A /* VintageTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VintageTextView.swift; sourceTree = "<group>"; };
 		03F773AA2CDB9A260068151A /* PixeloidSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PixeloidSans.ttf; sourceTree = "<group>"; };
+		6B3C1DEA2D4B7F070081A73E /* ShakeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeViewController.swift; sourceTree = "<group>"; };
+		6B3C1DEC2D4B7F420081A73E /* ShakeViewControllerRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeViewControllerRepresentable.swift; sourceTree = "<group>"; };
+		6B3C1DEE2D4B979E0081A73E /* UIWindow+Shake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIWindow+Shake.swift"; sourceTree = "<group>"; };
+		6B3C1DF02D4B97C80081A73E /* Notification+Shake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Notification+Shake.swift"; sourceTree = "<group>"; };
+		6B3C1DF22D4B97E30081A73E /* View+Shake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Shake.swift"; sourceTree = "<group>"; };
+		6B3C1DF42D4BA0370081A73E /* ViewFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewFinder.swift; sourceTree = "<group>"; };
 		6B5B044D2D02420E00178878 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		6B5B04532D0AEE5000178878 /* LaunchScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreenView.swift; sourceTree = "<group>"; };
 		6B5B04572D15A64D00178878 /* StatisticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsManager.swift; sourceTree = "<group>"; };
@@ -180,6 +192,7 @@
 		03B056962CF0A1DD00291BAC /* History */ = {
 			isa = PBXGroup;
 			children = (
+				6B3C1DE92D4B7EFC0081A73E /* DeleteData */,
 				6B5B04612D2FF90F00178878 /* HistoryFetchedResultsController.swift */,
 				6B5B045B2D2BD9AF00178878 /* StatisticsView.swift */,
 				03B056972CF0A23800291BAC /* VintageHistoryDisplay.swift */,
@@ -288,6 +301,7 @@
 				03F7739C2CDA5C930068151A /* Startseite */,
 				03F7738A2CC27EF20068151A /* Initializer.swift */,
 				03F7738E2CCBA8CE0068151A /* DeepConcaveView.swift */,
+				6B3C1DF42D4BA0370081A73E /* ViewFinder.swift */,
 				03654DEC2CE29F2E003120DD /* Divider.swift */,
 			);
 			path = Components;
@@ -337,6 +351,18 @@
 				03F7739A2CDA3A630068151A /* VintageDisplayView.swift */,
 			);
 			path = Motivation;
+			sourceTree = "<group>";
+		};
+		6B3C1DE92D4B7EFC0081A73E /* DeleteData */ = {
+			isa = PBXGroup;
+			children = (
+				6B3C1DF22D4B97E30081A73E /* View+Shake.swift */,
+				6B3C1DF02D4B97C80081A73E /* Notification+Shake.swift */,
+				6B3C1DEE2D4B979E0081A73E /* UIWindow+Shake.swift */,
+				6B3C1DEC2D4B7F420081A73E /* ShakeViewControllerRepresentable.swift */,
+				6B3C1DEA2D4B7F070081A73E /* ShakeViewController.swift */,
+			);
+			path = DeleteData;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -483,6 +509,7 @@
 				03F772E72C4EEB540068151A /* Level.swift in Sources */,
 				03F772BF2C4EE9E00068151A /* Persistence.swift in Sources */,
 				03F7734C2C552A770068151A /* UserDefaultsManager.swift in Sources */,
+				6B3C1DED2D4B7F460081A73E /* ShakeViewControllerRepresentable.swift in Sources */,
 				03F772C22C4EE9E00068151A /* AntiSmoke.xcdatamodeld in Sources */,
 				03F773702C6F5F930068151A /* HistoryEntryManager.swift in Sources */,
 				03F773532C5531570068151A /* HistoryView.swift in Sources */,
@@ -492,6 +519,7 @@
 				03F7735E2C5535810068151A /* ButtonBereich.swift in Sources */,
 				03F772E92C4EEC9A0068151A /* GameViewModel.swift in Sources */,
 				03F7738D2CCB97440068151A /* CustomToggle.swift in Sources */,
+				6B3C1DF52D4BA0400081A73E /* ViewFinder.swift in Sources */,
 				03F773872CBD42220068151A /* MotivationsView.swift in Sources */,
 				03F773792C761F460068151A /* ReflectionsView.swift in Sources */,
 				03F773502C5530B40068151A /* StartseiteView.swift in Sources */,
@@ -502,15 +530,19 @@
 				03F7739F2CDB78070068151A /* VintageTextView.swift in Sources */,
 				03654DF22CE3D9B9003120DD /* VintageStatView.swift in Sources */,
 				03F7737F2CBD11910068151A /* ButtonPrimary.swift in Sources */,
+				6B3C1DEF2D4B97A10081A73E /* UIWindow+Shake.swift in Sources */,
 				03654DED2CE29F2E003120DD /* Divider.swift in Sources */,
 				03F773852CBD23CB0068151A /* TextManager.swift in Sources */,
 				6B5B04582D15A64D00178878 /* StatisticsManager.swift in Sources */,
 				03F772B62C4EE9DE0068151A /* AntiSmokeApp.swift in Sources */,
 				03B056952CEF5CAC00291BAC /* NeumorphicCard.swift in Sources */,
 				6B5B04622D2FF91600178878 /* HistoryFetchedResultsController.swift in Sources */,
+				6B3C1DEB2D4B7F130081A73E /* ShakeViewController.swift in Sources */,
 				03F7739B2CDA3A630068151A /* VintageDisplayView.swift in Sources */,
 				03F773932CCFA4D70068151A /* NeumorphicPunkt.swift in Sources */,
 				03F772EB2C4EF3E20068151A /* ColorExtensions.swift in Sources */,
+				6B3C1DF12D4B97CB0081A73E /* Notification+Shake.swift in Sources */,
+				6B3C1DF32D4B97ED0081A73E /* View+Shake.swift in Sources */,
 				03F7737D2CAD5A360068151A /* TextEditorWithPlaceholder.swift in Sources */,
 				03F7735C2C5535640068151A /* PunkteGrid.swift in Sources */,
 			);

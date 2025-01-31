@@ -96,10 +96,29 @@ class StatisticsManager: ObservableObject {
             return nil
         }
     }
-        
-        func refreshStatistics() {
-            DispatchQueue.main.async {
-                self.objectWillChange.send()
-            }
+    
+    func refreshStatistics() {
+        DispatchQueue.main.async {
+            self.objectWillChange.send()
         }
     }
+    
+    // MARK: - Reset-Funktion
+    
+    func reset() {
+        // Lösche alle ProgressLog-Objekte
+        let fetchRequest: NSFetchRequest<NSFetchRequestResult> = ProgressLog.fetchRequest()
+        let batchDeleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
+        
+        do {
+            try context.execute(batchDeleteRequest)
+            try context.save()
+            print("Alle ProgressLogs wurden gelöscht.")
+            
+            // Aktualisiere die Statistiken
+            refreshStatistics()
+        } catch {
+            print("Fehler beim Löschen der ProgressLogs: \(error)")
+        }
+    }
+}

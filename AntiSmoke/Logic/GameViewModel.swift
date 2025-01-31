@@ -228,5 +228,18 @@ class GameViewModel: ObservableObject {
         print("Aktualisiere Highscore manuell...")
         self.highscore = self.loadHighscore()
     }
+    
+    func resetGame() {
+        self.points = 0
+        self.highscore = 0 // Setze auch den Highscore zurück
+
+        // Setze andere Eigenschaften zurück, falls notwendig
+
+        // Rufe `serieBeendet` auf, um den HistoryEntry zu aktualisieren und die Punkte in Core Data zu speichern.
+        serieBeendet(punkte: 0)
+
+        // Speichere den Highscore in Core Data
+        saveHighscore(newScore: 0) // Setze den Highscore auf 0
+    }
 }
 
