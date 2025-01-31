@@ -128,7 +128,7 @@ struct StartseiteView: View {
                 if let currentEntry = historyEntryManager.currentHistoryEntry {
                     gameViewModel.updateHighscoreIfNecessary(entry: currentEntry) // Umbenannt
                 }
-                gameViewModel.loadPointsFromCoreData(context: viewContext) // Punkte aus Core Data laden
+                gameViewModel.loadOrCreateGameStatus(context: viewContext) // Punkte aus Core Data laden
             }
         }
         .environment(\.managedObjectContext, viewContext) // Umgebungs-ViewContext bereitstellen

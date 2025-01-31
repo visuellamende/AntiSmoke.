@@ -72,7 +72,7 @@ struct CustomToggle: View {
 
             ZStack {
                 // Inaktives Icon (immer sichtbar, aber mit niedrigerer Opacity)
-                inactiveIconView(systemName: "chart.bar.horizontal.page.fill")
+                inactiveIconView(systemName: "list.bullet.rectangle.portrait.fill")
 
                 // Aktives Icon (wird über isToggled eingeblendet)
                 activeIconView(for: true)
@@ -101,7 +101,7 @@ struct CustomToggle: View {
     }
 
     private func activeIconView(for toggledState: Bool) -> some View {
-        Image(systemName: toggledState ? "chart.bar.horizontal.page.fill" : "house.fill")
+        Image(systemName: toggledState ? "list.bullet.rectangle.portrait.fill" : "house.fill")
             .foregroundColor(toggledState ? (colorScheme == .dark ? .dmBlack.opacity(0.8) : .bhBlack.opacity(0.8)) : (colorScheme == .dark ? .dmBlue : .bhBlue))
             .opacity(isToggled == toggledState ? 1 : 0) // Nur das aktive Icon ist sichtbar
             .animation(.easeInOut(duration: 0.3), value: isToggled) // Animation hinzufügen, um das aktive Icon ein- und auszublenden
