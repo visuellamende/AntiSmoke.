@@ -8,40 +8,27 @@
 import SwiftUI
 import CoreData
 
-/// Die View für die Startseite der Anwendung.
 struct StartseiteView: View {
-    /// Der GameViewModel, der den Spielzustand verwaltet.
     @ObservedObject var gameViewModel: GameViewModel
-
-    /// Das TextModell, das die Texte enthält.
     @StateObject private var textModell: TextModell
-
-    /// Der HistoryEntryManager, der die History-Einträge verwaltet.
     @ObservedObject var historyEntryManager: HistoryEntryManager
-
-    /// Der Umgebungs-ViewContext für Core Data Operationen.
     @Environment(\.managedObjectContext) private var viewContext
-
-    // Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
-    @State private var appearanceChanged = false  // State Variable hinzufügen
-
-    /// Der StatisticsManager, der die Statistiken verwaltet.
-    @EnvironmentObject var statisticsManager: StatisticsManager // Geändert zu EnvironmentObject
-
-    /// Die Höhe des oberen Bereichs mit den Statistiken.
+    @EnvironmentObject var statisticsManager: StatisticsManager
     private let topSectionHeight: CGFloat = 60
 
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \GameStatus.points, ascending: false)],
         animation: .default)
     private var gameStatus: FetchedResults<GameStatus>
-    
-    /// Gibt an, ob die ReflectionsView angezeigt werden soll.
     @State private var showReflectionsView = false
-    
-    /// Gibt an, ob die MotivationsView angezeigt werden soll.
     @State private var showMotivationsView = false
+
+    // Zustand für Buttonhöhe
+    @State private var buttonHeight: CGFloat = 60 // Standardwert für maximale GESAMT-Buttonhöhe
+    private let smallScreenHeightThreshold: CGFloat = 700 // Schwellenwert
+
+    @State private var appearanceChanged = false  // Für Dark/Light Mode
 
     init(showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
         let historyEntryManager = HistoryEntryManager(context: viewContext)
@@ -50,26 +37,26 @@ struct StartseiteView: View {
         self.gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext)
     }
 
-    /// Erstellt den Body der View.
     var body: some View {
         ZStack {
-            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea()
 
             GeometryReader { geometry in
                 VStack(spacing: 5) {
+                    // Top Section
                     VStack(spacing: 0) {
                         VintageStatsDisplay(
                             cornerRadius: 7,
                             frameCornerRadius: 10,
-                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
-                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
-                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6), // Lichtfarbe an Farbschema anpassen
+                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite,
+                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow,
+                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6),
                             width: geometry.size.width * 0.8,
                             height: 100,
-                            level: gameViewModel.calculateLevel(from: gameViewModel.points), // Level dynamisch berechnen
+                            level: gameViewModel.calculateLevel(from: gameViewModel.points),
                             points: gameViewModel.points,
-                            gameViewModel: gameViewModel // Nur noch gameViewModel übergeben
-                        ) // Anzeige der Statistiken im Vintage-Stil
+                            gameViewModel: gameViewModel
+                        )
                         .frame(height: topSectionHeight)
                         .padding()
                     }
@@ -77,74 +64,72 @@ struct StartseiteView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 8)
 
-
                     Spacer()
 
                     VStack(spacing: 0) {
-                        PunkteGrid(gameViewModel: gameViewModel, gridWidth: geometry.size.width * 0.8) // Umbenannt, Anzeige des Punkte-Grids
+                        PunkteGrid(gameViewModel: gameViewModel, gridWidth: geometry.size.width * 0.8)
+                            .frame(width: geometry.size.width * 0.8, height: geometry.size.width * 0.8) // Standardgröße
+                            .frame(maxWidth: .infinity)
                     }
-                    .frame(height: geometry.size.width * 0.8)
-                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
 
                     Spacer()
 
+                    // Button Bereich
                     VStack {
                         ButtonBereich(
                             gameViewModel: gameViewModel,
                             showMotivationsView: $showMotivationsView,
                             onIncrementPoints: {
-                                // Aktion für den "Nicht Rauchen"-Button
-                                statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel) // Hier geändert
+                                statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel)
                             },
                             onRauchenEingabe: {
-                                showReflectionsView = true // Aktion für den "Rauchen"-Button
+                                showReflectionsView = true
                             },
-                            buttonWidth: geometry.size.width * 0.8
-                        ) // Anzeige der Buttons
+                            buttonWidth: geometry.size.width * 0.8,
+                            maxButtonHeight: buttonHeight
+                        )
                         .padding()
-                        .background(GeometryReader { buttonGeometry in
-                            Color.clear.preference(key: ViewHeightKey.self, value: buttonGeometry.size.height) // Höhe des ButtonBereichs messen
-                        })
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.bottom)
-                    .onPreferenceChange(ViewHeightKey.self) { buttonHeight in
-                        // Hier die Höhe des PunkteGrid nicht mehr explizit setzen
-                    }
+                    //.padding(.bottom)
+
                 }
+                .onAppear {
+                                    print("StartseiteView - onAppear") // Debugging
+                                    let screenHeight = UIScreen.main.bounds.size.height
+                                    print("StartseiteView - Screen Height: \(screenHeight)") // Debugging
+
+                    if screenHeight < 700 {
+                                    buttonHeight = 40
+                                } else {
+                                    buttonHeight = 60
+                                }
+
+                                    gameViewModel.highscore = gameViewModel.loadHighscore()
+                                    if let currentEntry = historyEntryManager.currentHistoryEntry {
+                                        gameViewModel.updateHighscoreIfNecessary(entry: currentEntry)
+                                    }
+                                    gameViewModel.loadOrCreateGameStatus(context: viewContext)
+                                }
+
             }
             .fullScreenCover(isPresented: $showReflectionsView) {
-                ReflectionsView(gameViewModel: gameViewModel) // Umbenannt, Anzeige der ReflectionsView
+                ReflectionsView(gameViewModel: gameViewModel)
                     .environmentObject(historyEntryManager)
                     .environmentObject(statisticsManager)
             }
             .fullScreenCover(isPresented: $showMotivationsView) {
-                MotivationsView(textModell: textModell, gameViewModel: gameViewModel) // Umbenannt, Anzeige der MotivationsView
+                MotivationsView(textModell: textModell, gameViewModel: gameViewModel)
                     .environmentObject(historyEntryManager)
                     .environmentObject(statisticsManager)
             }
-            .onAppear {
-                gameViewModel.highscore = gameViewModel.loadHighscore() // Highscore laden
-                if let currentEntry = historyEntryManager.currentHistoryEntry {
-                    gameViewModel.updateHighscoreIfNecessary(entry: currentEntry) // Umbenannt
-                }
-                gameViewModel.loadOrCreateGameStatus(context: viewContext) // Punkte aus Core Data laden
-            }
         }
-        .environment(\.managedObjectContext, viewContext) // Umgebungs-ViewContext bereitstellen
-        .environmentObject(statisticsManager) // Füge statisticsManager als EnvironmentObject hinzu
-        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
-        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
-            appearanceChanged.toggle()  // State Variable ändern
-        }
-    }
-
-    /// Ein PreferenceKey, um die Höhe einer View zu messen.
-    struct ViewHeightKey: PreferenceKey {
-        static var defaultValue: CGFloat { 0 }
-        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-            value = nextValue()
+        .environment(\.managedObjectContext, viewContext)
+        .environmentObject(statisticsManager)
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
+            appearanceChanged.toggle()
         }
     }
 }
-

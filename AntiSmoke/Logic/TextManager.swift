@@ -30,6 +30,9 @@ struct Punkt: Decodable, Identifiable {
 class TextModell: ObservableObject {
     /// Die geladenen Punkte mit Textvarianten.
     @Published var punkte: [Punkt] = []
+    
+    /// Die zusätzlichen Texte für Punkte ab 101.
+    @Published var zusaetzlicheTexte: [String] = []
 
     /// Ein Cache für die geladenen Punkte.
     private static var cachedPunkte: [Punkt]?
@@ -74,13 +77,54 @@ class TextModell: ObservableObject {
     /// Liefert einen zufälligen Text für die aktuelle Punktzahl.
     /// - Parameter gameViewModel: Das aktuelle GameViewModel.
     /// - Returns: Einen zufälligen Text.
-    func textFuerAktuelleStufe(gameViewModel: GameViewModel) -> String { // Geändert zu GameViewModel
-        let aktuellePunkte = gameViewModel.points // Geändert zu punkte
+    func textFuerAktuelleStufe(gameViewModel: GameViewModel) -> String {
+        let aktuellePunkte = gameViewModel.points
         if aktuellePunkte > 0 && aktuellePunkte <= punkte.count {
             let varianten = punkte[aktuellePunkte - 1].varianten
             return varianten.randomElement() ?? "Bleib stark!"
+        } else if aktuellePunkte >= 101 {
+            // Die zusätzlichen Texte laden, wenn sie noch nicht geladen wurden
+            if zusaetzlicheTexte.isEmpty {
+                zusaetzlicheTexte = ladeZusaetzlicheTexte(gameViewModel: gameViewModel)
+            }
+            // Zufälligen Text aus zusaetzlicheTexte auswählen
+            return zusaetzlicheTexte.randomElement() ?? "Du bist ein Vorbild!"
         } else {
             return "Du bist ein Vorbild!"
         }
+    }
+
+    /// Lädt die zusätzlichen Texte für Punkte ab 101.
+    /// - Returns: Ein Array mit den zusätzlichen Texten.
+    private func ladeZusaetzlicheTexte(gameViewModel: GameViewModel) -> [String] {
+        let zusaetzlicheTexte = [
+            "Du bist unglaublich! Seit deinem Rauchstopp hast du \(gameViewModel.points) Zigaretten nicht geraucht!",
+            "Wahnsinn! Schon \(gameViewModel.points) Zigaretten weniger! Dein Körper dankt es dir.",
+            "\(gameViewModel.points) Zigaretten nicht geraucht! Du bist auf dem besten Weg zu einem gesunden Leben.",
+            "Super! Du hast seit deinem Rauchstopp \(gameViewModel.points) Zigaretten vermieden. Deine Lunge freut sich.",
+            "Stark! \(gameViewModel.points) Zigaretten weniger bedeuten weniger Risiko für viele Krankheiten.",
+            "Mega! \(gameViewModel.points) Zigaretten nicht geraucht. Du hast die Kontrolle über deine Gesundheit.",
+            "Beeindruckend! \(gameViewModel.points) Zigaretten weniger. Du sparst Geld und gewinnst Lebensqualität.",
+            "Top! Mit \(gameViewModel.points) Zigaretten weniger schützt du auch deine Mitmenschen vor Passivrauch.",
+            "Weiter so! \(gameViewModel.points) Zigaretten nicht geraucht zu haben, verbessert deine Fitness spürbar.",
+            "Fantastisch! Du hast \(gameViewModel.points) Zigaretten vermieden. Dein Herz-Kreislauf-System wird es dir danken.",
+            "Du bist ein Vorbild! \(gameViewModel.points) Zigaretten weniger zeigen, dass du es ernst meinst.",
+            "Genial! Mit \(gameViewModel.points) Zigaretten weniger hast du ein neues Lebensgefühl verdient.",
+            "Spitze! \(gameViewModel.points) Zigaretten nicht geraucht. Du investierst in eine gesunde Zukunft.",
+            "Klasse! Du hast \(gameViewModel.points) Zigaretten weniger geraucht und schonst damit die Umwelt.",
+            "Hammer! \(gameViewModel.points) Zigaretten nicht geraucht. Deine Ausdauer wird es dir danken.",
+            "Respekt! Mit \(gameViewModel.points) Zigaretten weniger hast du eine große Herausforderung gemeistert.",
+            "Bärenstark! \(gameViewModel.points) Zigaretten nicht geraucht. Du gewinnst mehr und mehr Lebensqualität.",
+            "Glückwunsch! Du hast \(gameViewModel.points) Zigaretten vermieden und lebst gesünder denn je.",
+            "Hervorragend! \(gameViewModel.points) Zigaretten weniger. Du wirst merken, wie gut dir das tut.",
+            "Perfekt! Mit \(gameViewModel.points) Zigaretten weniger hast du eine gesunde Entscheidung getroffen.",
+            "Ausgezeichnet! \(gameViewModel.points) Zigaretten nicht geraucht. Dein Atem wird es dir danken.",
+            "Exzellent! \(gameViewModel.points) Zigaretten weniger zeigen, wie stark du bist.",
+            "Fabelhaft! Du hast \(gameViewModel.points) Zigaretten vermieden und förderst deine Gesundheit.",
+            "Großartig! \(gameViewModel.points) Zigaretten nicht geraucht. Du bist auf dem besten Weg.",
+            "Einzigartig! Mit \(gameViewModel.points) Zigaretten weniger lebst du gesünder und bist ein Vorbild."
+            // ... 25 verschiedene Texte für Punkte ab 101, die den Nutzer loben und die Anzahl der nicht gerauchten Zigaretten verwenden
+        ]
+        return zusaetzlicheTexte
     }
 }
