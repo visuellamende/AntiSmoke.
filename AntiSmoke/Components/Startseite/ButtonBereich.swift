@@ -8,56 +8,54 @@
 import SwiftUI
 
 struct ButtonBereich: View {
-    /// Der GameViewModel, der die Punkte verwaltet.
     @ObservedObject var gameViewModel: GameViewModel
-
-    /// Ein Binding, das angibt, ob die Motivationsansicht angezeigt werden soll.
     @Binding var showMotivationsView: Bool
-
-    /// Eine Aktion, die ausgeführt wird, wenn der "Nicht Rauchen"-Button gedrückt wird.
     let onIncrementPoints: () -> Void
-
-    /// Eine Aktion, die ausgeführt wird, wenn der "Rauchen"-Button gedrückt wird.
     let onRauchenEingabe: () -> Void
-
-    /// Die Breite der Buttons.
     let buttonWidth: CGFloat
-
+    var maxButtonHeight: CGFloat // Maximale EINZEL-Buttonhöhe
     @Environment(\.colorScheme) var colorScheme
-    @State private var appearanceChanged = false
+
+    var buttonSpacing: CGFloat {
+            if buttonHeight == 60 {
+                return 30
+            } else if buttonHeight == 40 {
+                return 15
+            } else {
+                return 10 // Fallback-Wert, falls die Höhe unerwartet ist
+            }
+        }
+
+    var buttonHeight: CGFloat {
+        return max(0, maxButtonHeight) // Verhindert negative Werte
+    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Button(action: {
-                // Aktion für den "Nicht Rauchen"-Button
-                onIncrementPoints()
-                showMotivationsView = true
-            }) {
-                Text("Rauchfrei bleiben")
-                    .font(.custom("NunitoSans7pt-Medium", size: 16))
-                    .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue)
-            }
-            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite))
-            .compositingGroup()
-            .frame(width: buttonWidth)
-            .padding(.bottom, 30)
+        let _ = print("ButtonBereich - maxButtonHeight: \(maxButtonHeight), buttonHeight: \(buttonHeight), buttonSpacing: \(buttonSpacing)")
+            VStack(spacing: buttonSpacing) {
+                Button(action: {
+                    onIncrementPoints()
+                    showMotivationsView = true
+                }) {
+                    Text("Rauchfrei bleiben")
+                        .font(.custom("NunitoSans7pt-Medium", size: 16))
+                        .foregroundColor(colorScheme == .dark ? .dmBlueButton : .bhBlue)
+                }
+                .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite, targetHeight: buttonHeight)) // targetHeight übergeben
+                .compositingGroup()
+                .frame(width: buttonWidth, height: buttonHeight)
 
-            Button(action: {
-                // Aktion für den "Rauchen"-Button
-                onRauchenEingabe()
-            }) {
-                Text("Ich möchte rauchen")
-                    .font(.custom("NunitoSans7pt-Medium", size: 16))
-                    .foregroundColor(colorScheme == .dark ? .dmBlack.opacity(0.8) : .bhBlack.opacity(0.8))
+                Button(action: {
+                    onRauchenEingabe()
+                }) {
+                    Text("Ich möchte rauchen")
+                        .font(.custom("NunitoSans7pt-Medium", size: 16))
+                        .foregroundColor(colorScheme == .dark ? .dmBlack.opacity(0.8) : .bhBlack.opacity(0.8))
+                }
+                .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite, targetHeight: buttonHeight)) // targetHeight übergeben
+                .compositingGroup()
+                .frame(width: buttonWidth, height: buttonHeight)
             }
-            .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite))
-            .compositingGroup()
-            .frame(width: buttonWidth)
-            .padding(.horizontal, 16)
-        }
-        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
-        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
-            appearanceChanged.toggle()
+            .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
         }
     }
-}

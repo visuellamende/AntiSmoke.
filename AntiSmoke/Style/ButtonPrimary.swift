@@ -12,34 +12,37 @@ import SwiftUI
 struct ButtonPrimary<S: Shape>: ButtonStyle {
     /// Die Form des Buttons.
     var shape: S
-    
+
     /// Die Hintergrundfarbe des Buttons.
     let backgroundColor: Color
-    
+
+    /// Die gewünschte Höhe des Buttons.
+    let targetHeight: CGFloat // Neue Variable für die Höhe
+
     /// Der Radius des Schattens.
     let shadowRadius: CGFloat = 10
-    
+
     /// Der X-Offset des Schattens.
     let shadowOffsetX: CGFloat = 5
-    
+
     /// Der Y-Offset des Schattens.
     let shadowOffsetY: CGFloat = 10
-    
+
     /// Der Radius des Lichts.
     let lightRadius: CGFloat = 20
-    
+
     /// Der X-Offset des Lichts.
     let lightOffsetX: CGFloat = -10
-    
+
     /// Der Y-Offset des Lichts.
     let lightOffsetY: CGFloat = -10
-    
+
     /// Die Deckkraft des Schattens.
     let shadowOpacity: Double = 0.5
-    
+
     /// Die Deckkraft des Lichts.
     let lightOpacity: Double = 0.3
-    
+
     @Environment(\.colorScheme) var colorScheme
     @State private var appearanceChanged = false // State Variable hinzufügen
 
@@ -48,8 +51,8 @@ struct ButtonPrimary<S: Shape>: ButtonStyle {
     /// - Returns: Eine View, die den Body des Buttons darstellt.
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .padding()
-            .frame(maxWidth: .infinity, minHeight: 60)
+            .frame(maxWidth: .infinity, maxHeight: .infinity) // Maximale Breite und Höhe erlauben
+            .frame(height: targetHeight) // Explizite Höhe setzen
             .background(
                 ButtonBackground(isPressed: configuration.isPressed, shape: shape, backgroundColor: backgroundColor)
             )

@@ -12,34 +12,38 @@ import CoreData
 struct MotivationsView: View {
     /// Eine Funktion zum Schließen der View.
     @Environment(\.dismiss) var dismiss
-    
+
     /// Umgebungsvariable für das Farbschema
     @Environment(\.colorScheme) var colorScheme
-    @State private var appearanceChanged = false  // State Variable hinzufügen
-    
+    @State private var appearanceChanged = false   // State Variable hinzufügen
+
     /// Das TextModell, das die Texte enthält.
     @ObservedObject var textModell: TextModell
-    
+
     /// Der GameViewModel, der den Spielzustand verwaltet.
     @ObservedObject var gameViewModel: GameViewModel // Geändert zu GameViewModel
-    
+
     /// Der HistoryEntryManager, der die History-Einträge verwaltet.
     @EnvironmentObject var historyEntryManager: HistoryEntryManager
-    
+
     /// Der StatisticsManager, der die Statistiken verwaltet.
     @EnvironmentObject var statisticsManager: StatisticsManager
-    
+
     /// Gibt an, ob der Text angezeigt werden soll.
     @State private var showText = false
-    
+
+    // Zustand für Buttonhöhe und Schwellenwert
+    @State private var screenHeight: CGFloat = UIScreen.main.bounds.size.height
+    private let smallScreenHeightThreshold: CGFloat = 700
+
     /// Erstellt den Body der View.
     var body: some View {
         ZStack {
             (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea() // Hintergrundfarbe an Farbschema anpassen
-            
+
             GeometryReader { geometry in
                 VStack(spacing: 20) {
-                    
+
                     VStack { // Divider
                         Divider(width: geometry.size.width * 0.2,
                                 height: 12,
@@ -47,11 +51,11 @@ struct MotivationsView: View {
                                 mainColor: colorScheme == .dark ? .dmWhite : .bhWhite, // Hauptfarbe an Farbschema anpassen
                                 darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow, // Schattenfarbe an Farbschema anpassen
                                 lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight) // Lichtfarbe an Farbschema anpassen
-                        .padding(.top, 40)
+                            .padding(.top, screenHeight < smallScreenHeightThreshold ? 20 : 40) // Dynamisches Padding Top
                     }
-                    
+
                     Spacer()
-                    
+
                     VintageDisplayView( // Anzeige der Punkte im Vintage-Stil
                         cornerRadius: 8,
                         frameCornerRadius: 12,
@@ -62,9 +66,9 @@ struct MotivationsView: View {
                         height: 96,
                         points: gameViewModel.points // Geändert zu gameViewModel
                     )
-                    
+
                     Spacer()
-                    
+
                     // Zentrierter Bereich für Text und Button
                     VStack(spacing: 20) {
                         VintageTextView(
@@ -79,25 +83,25 @@ struct MotivationsView: View {
                             gameViewModel: gameViewModel // Geändert zu gameViewModel
                         ) // Anzeige des Motivationstextes im Vintage-Stil
                         .padding(.top, 2)
-                        
+
                         Spacer()
-                        
+
                         // Button zum Schließen der View
                         Button(action: { dismiss() }) {
                             Text("Schließen")
                                 .font(.custom("DidactGothic-Regular", size: 18))
                                 .foregroundColor(colorScheme == .dark ? .dmBlack : .bhBlack) // Farbe an Farbschema anpassen
                         }
-                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite)) // Button-Stil an Farbschema anpassen
+                        .buttonStyle(ButtonPrimary(shape: RoundedRectangle(cornerRadius: 8), backgroundColor: colorScheme == .dark ? .dmWhite : .bhWhite, targetHeight: screenHeight < smallScreenHeightThreshold ? 40 : 60)) // Button-Stil an Farbschema anpassen
                         .compositingGroup()
                         .padding(.bottom, 16)
-                        .frame(height: 60)
+                        // .frame(height: 60) // Diese Zeile wird durch den ButtonStyle gesteuert
                         .frame(width: geometry.size.width * 0.8)
                     }
                     .frame(maxWidth: .infinity)
-                    
+
                     Spacer()
-                    
+
                 } // VStack Ende
                 .padding()
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -105,10 +109,11 @@ struct MotivationsView: View {
         } // ZStack Ende
         .onAppear {
             showText = true // Text anzeigen, wenn die View erscheint
+            screenHeight = UIScreen.main.bounds.size.height // Bildschirmhöhe beim Erscheinen setzen
         }
         .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme()) // preferredColorScheme Modifier hinzufügen
         .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in  // onChange Modifier
-            appearanceChanged.toggle()  // State Variable ändern
+            appearanceChanged.toggle()   // State Variable ändern
         }
     }
 }
