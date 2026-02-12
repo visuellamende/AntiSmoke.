@@ -9,200 +9,127 @@ import SwiftUI
 import CoreData
 
 struct StartseiteView: View {
-    @ObservedObject var gameState: GameState
-    @State private var highscore: Int = 0
-    @Binding var showTimer: Bool
+    @ObservedObject var gameViewModel: GameViewModel
+    @StateObject private var textModell: TextModell
+    @ObservedObject var historyEntryManager: HistoryEntryManager
     @Environment(\.managedObjectContext) private var viewContext
-    @AppStorage("currentHistoryEntryUUIDString") private var currentHistoryEntryUUIDString: String?
-    
-    private let topSectionHeight: CGFloat = 120
-    
+    @Environment(\.colorScheme) var colorScheme
+    @EnvironmentObject var statisticsManager: StatisticsManager
+    private let topSectionHeight: CGFloat = 60
+
+    @FetchRequest(
+        sortDescriptors: [NSSortDescriptor(keyPath: \GameStatus.points, ascending: false)],
+        animation: .default)
+    private var gameStatus: FetchedResults<GameStatus>
+    @State private var showReflectionsView = false
+    @State private var showMotivationsView = false
+
+    // Zustand für Buttonhöhe
+    @State private var buttonHeight: CGFloat = 60 // Standardwert für maximale GESAMT-Buttonhöhe
+    private let smallScreenHeightThreshold: CGFloat = 700 // Schwellenwert
+
+    @State private var appearanceChanged = false  // Für Dark/Light Mode
+
+    init(showTimer: Binding<Bool>, viewContext: NSManagedObjectContext) {
+        let historyEntryManager = HistoryEntryManager(context: viewContext)
+        self._textModell = StateObject(wrappedValue: TextModell())
+        self.historyEntryManager = historyEntryManager
+        self.gameViewModel = GameViewModel(historyEntryManager: historyEntryManager, viewContext: viewContext)
+    }
+
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer()
-                .frame(height: 8)
-            HStack {
-                LevelAnzeige(level: gameState.currentLevel)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                PunkteAnzeige(points: gameState.points)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                HighscoreAnzeige(highscore: highscore)
-                    .frame(maxWidth: .infinity, alignment: .center)
-            }
-            .frame(height: topSectionHeight)
-            .padding()
-            
-            Spacer()
-            
-            ZStack {
-                Color.retroBeige
-                PunkteGrid(gameState: gameState)
-                    .padding()
-            }
-            .frame(maxHeight: .infinity)
-            
-            Spacer()
-            
-            ButtonBereich(
-                           gameState: gameState,
-                           showTimer: $showTimer,
-                           onIncrementPoints: incrementPoints,
-                           onResetPoints: {
-                               resetPoints()
-                           },
-                           onSaveHistoryEntry: {
-                               saveHistoryEntry(startTime: Date())
-                           },
-                           onUpdateHistoryEntry: {
-                               if let uuidString = currentHistoryEntryUUIDString,
-                                  let uuid = UUID(uuidString: uuidString) {
-                                   updateHistoryEntry(uuid: uuid)
-                               }
-                           }
-                       )
-                    .frame(height: 160)
-                    .padding()
-        }
-        .onAppear {
-                    highscore = loadHighscore()
-                    if let uuidString = currentHistoryEntryUUIDString {
-                        currentHistoryEntryUUIDString = nil // Reset UUID beim Start
-                        updateHighscoreIfNecessary(uuidString: uuidString) // Highscore bei App-Start aktualisieren
+        ZStack {
+            (colorScheme == .dark ? Color.dmWhite : .bhWhite).ignoresSafeArea()
+
+            GeometryReader { geometry in
+                VStack(spacing: 5) {
+                    // Top Section
+                    VStack(spacing: 0) {
+                        VintageStatsDisplay(
+                            cornerRadius: 7,
+                            frameCornerRadius: 10,
+                            mainColor: colorScheme == .dark ? .dmWhite : .bhWhite,
+                            darkShadowColor: colorScheme == .dark ? .dmWhiteShadow : .bhWhiteShadow,
+                            lightShadowColor: colorScheme == .dark ? .dmWhiteLight : .bhWhiteLight.opacity(0.6),
+                            width: geometry.size.width * 0.8,
+                            height: 100,
+                            level: gameViewModel.calculateLevel(from: gameViewModel.points),
+                            points: gameViewModel.points,
+                            gameViewModel: gameViewModel
+                        )
+                        .frame(height: topSectionHeight)
+                        .padding()
                     }
-                }
-    }
-    
-    func incrementPoints() {
-        gameState.points += 1
-        if gameState.points >= gameState.targetPoints {
-            levelUp()
-        }
-        if gameState.points > highscore {
-            highscore = gameState.points
-            saveHighscore(newScore: highscore)
-        }
-        showTimer = true
+                    .frame(height: 100)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 8)
 
-        if currentHistoryEntryUUIDString == nil {
-            saveHistoryEntry(startTime: Date())
-        } else {
-            // Wenn bereits ein Eintrag existiert, aktualisieren wir den Punktestand
-            if let uuidString = currentHistoryEntryUUIDString, let uuid = UUID(uuidString: uuidString) { // Platzhalter durch Code ersetzt
-                updateHistoryEntry(uuid: uuid)
-            } else {
-                print("Fehler beim Extrahieren der UUID")
-            }
-        }
-    }
-    
-    func updateHistoryEntry(uuid: UUID) {
-            let fetchRequest = NSFetchRequest<HistoryEntry>(entityName: "HistoryEntry")
-            fetchRequest.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+                    Spacer()
 
-            do {
-                let results = try viewContext.fetch(fetchRequest)
-                if let entry = results.first {
-                    entry.endTime = Date()
-                    entry.score = Int32(gameState.points)
-                    try viewContext.save()
-                }
-            } catch {
-                // Fehlerbehandlung
-            }
-        }
-
-
-    
-    private func saveHistoryEntry(startTime: Date) {
-        let newEntry = HistoryEntry(context: viewContext)
-        newEntry.timestamp = startTime
-        newEntry.score = Int32(gameState.points) // Punktestand direkt setzen
-
-
-        do {
-            try viewContext.save()
-
-            // UUID aus NSManagedObjectID extrahieren (nach dem Speichern)
-            if let uuidString = newEntry.objectID.uriRepresentation().absoluteString.components(separatedBy: "/").last {
-                currentHistoryEntryUUIDString = uuidString
-            } else {
-                print("Fehler beim Extrahieren der UUID")
-            }
-        } catch {
-            print("Fehler beim Speichern des HistoryEntry: \(error)")
-        }
-    }
-    
-    
-    
-    // Öffentlich machen der resetPoints()-Funktion
-    public func resetPoints() {
-        gameState.points = 0
-        gameState.currentLevel = 1
-
-        // Aktuellen Verlaufseintrag aktualisieren und beenden
-        if let uuidString = currentHistoryEntryUUIDString,
-           let uuid = UUID(uuidString: uuidString) {
-            updateHistoryEntry(uuid: uuid) // uuid übergeben
-            currentHistoryEntryUUIDString = nil
-        }
-        do {
-            try viewContext.save() // Kontext speichern
-        } catch {
-            // Fehlerbehandlung
-        }
-    }
-    
-    // Korrigierte levelUp()-Funktion
-    func levelUp() {
-        gameState.currentLevel += 1
-    }
-    
-    func saveHighscore(newScore: Int) {
-        let newHighscore = Highscore(context: viewContext)
-        newHighscore.score = Int64(newScore)
-        
-        do {
-            try viewContext.save()
-        } catch {
-            // Fehlerbehandlung
-        }
-    }
-    
-    func loadHighscore() -> Int {
-        let request = NSFetchRequest<Highscore>(entityName: "Highscore")
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \Highscore.score, ascending: false)]
-        
-        do {
-            let highscores = try viewContext.fetch(request)
-            return Int(highscores.first?.score ?? 0)
-        } catch {
-            // Fehlerbehandlung (z.B. Fehlermeldung anzeigen)
-            print("Fehler beim Laden des Highscores: \(error)")
-            return 0
-        }
-    }
-    
-    
-    
-    private func updateHighscoreIfNecessary(uuidString: String) {
-        // Funktion zum Überprüfen des Scores beim Starten der App und ggfs. updaten des Highscores
-        if let uuid = UUID(uuidString: uuidString) {
-            let fetchRequest = NSFetchRequest<HistoryEntry>(entityName: "HistoryEntry")
-            fetchRequest.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-
-            do {
-                let results = try viewContext.fetch(fetchRequest)
-                if let entry = results.first {
-                    let score = Int(entry.score)
-                    if score > highscore {
-                        saveHighscore(newScore: score)
-                        highscore = score
+                    VStack(spacing: 0) {
+                        PunkteGrid(gameViewModel: gameViewModel, gridWidth: geometry.size.width * 0.8)
+                            .frame(width: geometry.size.width * 0.8, height: geometry.size.width * 0.8) // Standardgröße
+                            .frame(maxWidth: .infinity)
                     }
+                    .padding(.top, 8)
+
+                    Spacer()
+
+                    // Button Bereich
+                    VStack {
+                        ButtonBereich(
+                            gameViewModel: gameViewModel,
+                            showMotivationsView: $showMotivationsView,
+                            onIncrementPoints: {
+                                statisticsManager.handlePointIncrement(forGameViewModel: gameViewModel)
+                            },
+                            onRauchenEingabe: {
+                                showReflectionsView = true
+                            },
+                            buttonWidth: geometry.size.width * 0.8,
+                            maxButtonHeight: buttonHeight
+                        )
+                        .padding()
+                    }
+                    .frame(maxWidth: .infinity)
+                    //.padding(.bottom)
+
                 }
-            } catch {
-                // Fehlerbehandlung
+                .onAppear {
+                                    print("StartseiteView - onAppear") // Debugging
+                                    let screenHeight = UIScreen.main.bounds.size.height
+                                    print("StartseiteView - Screen Height: \(screenHeight)") // Debugging
+
+                    if screenHeight < 700 {
+                                    buttonHeight = 40
+                                } else {
+                                    buttonHeight = 60
+                                }
+
+                                    gameViewModel.highscore = gameViewModel.loadHighscore()
+                                    if let currentEntry = historyEntryManager.currentHistoryEntry {
+                                        gameViewModel.updateHighscoreIfNecessary(entry: currentEntry)
+                                    }
+                                    gameViewModel.loadOrCreateGameStatus(context: viewContext)
+                                }
+
+            }
+            .fullScreenCover(isPresented: $showReflectionsView) {
+                ReflectionsView(gameViewModel: gameViewModel)
+                    .environmentObject(historyEntryManager)
+                    .environmentObject(statisticsManager)
+            }
+            .fullScreenCover(isPresented: $showMotivationsView) {
+                MotivationsView(textModell: textModell, gameViewModel: gameViewModel)
+                    .environmentObject(historyEntryManager)
+                    .environmentObject(statisticsManager)
             }
         }
+        .environment(\.managedObjectContext, viewContext)
+        .environmentObject(statisticsManager)
+        .preferredColorScheme(UserDefaultsManager.shared.getPreferredColorScheme())
+        .onChange(of: UserDefaultsManager.shared.getAppearanceMode()) { _, _ in
+            appearanceChanged.toggle()
+        }
     }
-    }
+}

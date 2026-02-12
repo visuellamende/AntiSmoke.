@@ -2,15 +2,27 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCloudKitUsageDescription</key>
+	<string>StreakFree verwendet iCloud, um deine Rauchfrei-Fortschritte und Notizen sicher zu speichern und auf all deinen Geräten verfügbar zu machen.</string>
+	<key>NSPersistentStoreUbiquitousContainerIdentifier</key>
+	<string>iCloud.eriklolies.AntiSmoke</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>NSUserActivityTypes</key>
 	<array>
+		<string></string>
 		<string>Intent1Intent</string>
 		<string>IntentIntent</string>
 	</array>
 	<key>UIAppFonts</key>
 	<array>
-		<string></string>
-		<string>PlayfairDisplay-Regular.ttf</string>
+		<string>NunitoSans_7pt-Medium.ttf</string>
+		<string>PixeloidSans.ttf</string>
+		<string>DigitalNumbers-Regular.ttf</string>
 	</array>
 </dict>
 </plist>
